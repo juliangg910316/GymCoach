@@ -1,5 +1,5 @@
 # Constitución -- GymCoach
-Estado: borrador (pendiente de aprobación del autor)
+Estado: aprobada (2026-12-04)
 
 Principios innegociables. Si una spec, un plan o una tarea los contradice, gana la constitución. Cambiarla requiere la aprobación del autor.
 

@@ -2,8 +2,8 @@
 
 ## Estado actual (2026-12-04)
 - Proyecto creado con `flutter create` (Android e iOS, `com.juliangg.gym_coach`). Solo la plantilla: sin dependencias ni esqueleto todavía.
-- Documentación SDD lista: `docs/constitution.md` y `docs/ESPECIFICACION.md` en **borrador** (pendientes de aprobación), skill `sdd`, comandos `/sdd-*` y reglas en `.claude/rules/`.
-- No hay specs creadas. Siguiente paso: aprobar la constitución y la especificación (y resolver sus dudas abiertas), y después `/sdd-spec 001-ejercicios-y-ajustes …`.
+- Documentación SDD lista: `docs/constitution.md` y `docs/ESPECIFICACION.md` **aprobadas** (2026-12-04), skill `sdd`, comandos `/sdd-*` y reglas en `.claude/rules/`.
+- No hay specs creadas. Siguiente paso: `/sdd-spec 001-ejercicios-y-ajustes …`.
 - Supabase: **el proyecto aún no existe** (hace falta para la spec 008). `env.json` (ignorado por git) tendrá `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`; plantilla en `env.example.json`.
 - Git: rama `main` en https://github.com/juliangg910316/GymCoach (público). Primer commit `f4c9ce4` (2026-12-04).
 
@@ -16,7 +16,8 @@
 - Supabase solo para Auth anónima + Edge Function `ai-coach`: la clave de la IA no puede ir en la app. NestJS y Firebase descartados (2026-12-04; ver la nota del vault).
 - IA: Claude Opus 5.5 principal, Gemini alternativo tras una interfaz común; se compararán con casos reales.
 - Kg y cm en la base de datos; lb e in solo en la UI.
-- Interfaz en es, pt y en (decisión del autor). Docs y commits en español.
+- Interfaz en es, pt y en; si el móvil está en otro idioma, inglés (decisión del autor). Docs y commits en español.
+- Una sola rutina, semanal (1 semana) o mensual (ciclo de 4 semanas, para progresión y descarga) a elección; mismo modelo con `semana` 1–4 en cada día. Una nueva sustituye a la actual con confirmación y sin borrar el historial. Se puede entrenar algo distinto a lo previsto y registrar o editar cualquier día pasado (2026-12-04).
 - Tests primero (como MeuBolso y DShaddai): además son la red de seguridad de la implementación por bloques.
 
 ## Errores a evitar
@@ -24,7 +25,7 @@
 - (Heredado de Rueda Viva) No controlar el móvil con `adb shell input`; las comprobaciones interactivas las hace el autor.
 
 ## Próximos pasos
-- [ ] Aprobar `docs/constitution.md` y `docs/ESPECIFICACION.md`.
+- [x] Aprobar `docs/constitution.md` y `docs/ESPECIFICACION.md` (2026-12-04).
 - [ ] Spec 001 — ejercicios y ajustes (incluye el esqueleto de arquitectura en su plan).
 - [ ] Specs 002–009 (ver `docs/ESPECIFICACION.md`, sección 7).
 - [ ] Antes de la 008: crear el proyecto de Supabase y la API key de Claude (y de Gemini) siguiendo `docs/setup/supabase-y-ia.md`.

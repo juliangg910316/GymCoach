@@ -1,6 +1,6 @@
 # Especificación funcional — GymCoach
 
-*Versión inicial: 2026-12-04 · Estado: borrador*
+*Versión inicial: 2026-12-04 · Estado: aprobada (2026-12-04)*
 
 > Visión global del producto. Los requisitos de cada funcionalidad (RF en EARS, navegación, casos límite y criterios de finalización) viven en las specs numeradas de `specs/` (ver la sección 7). Aquí solo están los **requisitos comunes**, que aplican a todas (sección 6). Los principios innegociables están en `docs/constitution.md`, y la arquitectura en `AGENTS.md`.
 
@@ -25,7 +25,10 @@ Llevar la rutina en notas o de memoria hace difícil saber si progreso, si soy c
 | Nombre | **GymCoach** (paquete `gym_coach`, `com.juliangg.gym_coach`) |
 | Usuario | Personal (el autor). Sin cuentas visibles |
 | Plataformas | Android e iOS |
-| Idiomas de la interfaz | Español, portugués e inglés, según el idioma del móvil. Si no es ninguno de los tres: inglés *(pendiente de confirmar)* |
+| Idiomas de la interfaz | Español, portugués e inglés, según el idioma del móvil. Si no es ninguno de los tres: **inglés** |
+| Rutina | **Una sola rutina** a la vez. El usuario elige si es **semanal** (1 semana que se repite) o **mensual** (ciclo de **4 semanas** que se repite; cada semana puede ser distinta, p. ej. subir cargas y descargar en la 4.ª). Crear otra (a mano o desde la IA) sustituye a la actual, con confirmación |
+| Entrenamiento del día | Parte de lo previsto en la rutina para ese día, pero se puede registrar un **entrenamiento distinto** (otros ejercicios, o entrenar un día sin nada previsto) |
+| Días pasados | Se puede registrar o editar el entrenamiento de **cualquier día pasado**. Los días futuros no *(por confirmar en la spec 003)* |
 | Datos | **Locales** (drift / SQLite). Sin sincronización en la v1 |
 | Unidades | Peso en kg o lb y medidas en cm o in, a elección del usuario. Se guardan siempre en kg y cm |
 | Backend | **Supabase**: Auth anónima (invisible para el usuario) + Edge Function `ai-coach`. Sin tablas en Postgres en la v1 |
@@ -44,22 +47,22 @@ Llevar la rutina en notas o de memoria hace difícil saber si progreso, si soy c
 | Entidad | Campos principales | Notas |
 | --- | --- | --- |
 | `Ejercicio` | `id`, `nombre`, `grupoMuscular`, `predefinido` | Catálogo: predefinidos (traducidos con su clave) + propios |
-| `Rutina` | `id`, `nombre`, `tipo` (semanal \| mensual), `activa` | Solo una activa a la vez *(por confirmar)* |
-| `DiaRutina` | `id`, `rutinaId`, `orden` / día de la semana, `nombre` | "Lunes – Pecho y tríceps" |
+| `Rutina` | `id`, `nombre`, `tipo` (semanal \| mensual), `fechaInicio` | Una sola. Semanal = 1 semana; mensual = 4. Sustituirla conserva el historial de sesiones |
+| `DiaRutina` | `id`, `rutinaId`, `semana` (1–4), `diaSemana` (L–D), `nombre` | "Semana 2 · Lunes – Pecho y tríceps". En la semanal, siempre `semana = 1` |
 | `EjercicioPlanificado` | `id`, `diaRutinaId`, `ejercicioId`, `orden`, `series`, `repsObjetivo`, `pesoObjetivoKg?` | |
-| `Sesion` | `id`, `dia` (`yyyy-MM-dd`), `diaRutinaId?`, `asistio`, `nota?` | Un día sin sesión o con `asistio = false` cuenta como falta si estaba planificado |
-| `EjercicioRealizado` | `id`, `sesionId`, `ejercicioId`, `hecho` | |
+| `Sesion` | `id`, `dia` (`yyyy-MM-dd`), `diaRutinaId?`, `asistio`, `nota?` | `diaRutinaId` vacío = entrenamiento fuera de la rutina. Un día planificado sin sesión o con `asistio = false` cuenta como falta |
+| `EjercicioRealizado` | `id`, `sesionId`, `ejercicioId`, `hecho`, `planificado` | `planificado = false` si se añadió fuera de lo previsto |
 | `Serie` | `id`, `ejercicioRealizadoId`, `orden`, `pesoKg`, `reps` | Peso 0 permitido (peso corporal) |
 | `RegistroPeso` | `id`, `dia`, `pesoKg` | |
 | `RegistroMedida` | `id`, `dia`, `zona`, `valorCm` | Zonas: pecho, cintura, cadera, brazo, muslo… |
 | `Preferencias` | `unidadPeso`, `unidadMedida`, `objetivo?` | |
 
-**Datos derivados** (se calculan en `domain/`, no se guardan): volumen (peso × reps) por sesión, ejercicio y grupo muscular; récords por ejercicio; adherencia (días asistidos / días planificados); tendencia del peso; evolución de las medidas; resumen para la IA.
+**Datos derivados** (se calculan en `domain/`, no se guardan): semana del ciclo de un día (`(semanas desde fechaInicio) mod nº de semanas` + 1); volumen (peso × reps) por sesión, ejercicio y grupo muscular; récords por ejercicio; adherencia (días asistidos / días planificados); tendencia del peso; evolución de las medidas; resumen para la IA.
 
 ## 4. Coach de IA (visión)
 
 - La app calcula un **resumen** del periodo elegido (p. ej. últimas 4–8 semanas) y lo envía a la Edge Function con el objetivo del usuario y el idioma activo.
-- **Sugerir rutina:** la IA devuelve una rutina en JSON con el mismo esquema que una rutina de la app; el usuario la revisa y puede **importarla** como rutina editable.
+- **Sugerir rutina:** la IA devuelve una rutina en JSON con el mismo esquema que una rutina de la app; el usuario la revisa y puede **importarla**: sustituye a la rutina actual (con confirmación) y queda editable.
 - **Recomendaciones:** la IA devuelve una lista estructurada (título, explicación, prioridad, ejercicio o métrica relacionada).
 - Cada respuesta se valida contra el esquema. Si no es válida o la IA la rechaza, se muestra un error comprensible.
 
@@ -85,8 +88,8 @@ Orden de implementación propuesto: 001 → 002 → … → 009.
 | Spec | Contenido |
 | --- | --- |
 | `001-ejercicios-y-ajustes` | Esqueleto de la app, catálogo de ejercicios (predefinidos + propios) y ajustes de unidades |
-| `002-rutinas` | Crear, editar y activar una rutina semanal o mensual con sus días y ejercicios planificados |
-| `003-entrenamiento` | Entrenamiento del día: ejercicios de la rutina, marcar hecho o no, series con peso y repeticiones |
+| `002-rutinas` | Crear y editar la rutina (semanal o mensual, a elección) con sus días y ejercicios planificados; sustituirla por otra |
+| `003-entrenamiento` | Entrenamiento del día: lo previsto en la rutina o uno distinto, marcar hecho o no, series con peso y repeticiones |
 | `004-asistencia` | Calendario de días asistidos y faltas, y adherencia del periodo |
 | `005-peso-corporal` | Registro del peso y su evolución |
 | `006-medidas` | Registro de medidas por zona y su evolución |
@@ -101,9 +104,8 @@ Orden de implementación propuesto: 001 → 002 → … → 009.
 - Recordatorios de entrenamiento.
 - Conversación libre con el coach.
 
-## 8. Dudas abiertas (se resuelven antes o durante la spec correspondiente)
+## 8. Dudas abiertas (se resuelven en la spec correspondiente)
 
-- [NECESITA ACLARACIÓN] ¿Qué es exactamente una rutina **mensual**: 4 semanas distintas que rotan, o un plan por fechas? (spec 002)
-- [NECESITA ACLARACIÓN] ¿Puede haber varias rutinas guardadas con solo una activa? (spec 002)
-- [NECESITA ACLARACIÓN] Idioma de reserva si el móvil no está en es, pt ni en (propuesto: inglés).
-- [NECESITA ACLARACIÓN] ¿Se puede registrar un entrenamiento fuera de la rutina o de un día pasado? (spec 003)
+Resueltas el 2026-12-04: rutina semanal o mensual (ciclo de 4 semanas) a elección del usuario; una sola rutina; idioma de reserva inglés; se puede registrar un entrenamiento distinto al previsto; se puede registrar o editar cualquier día pasado.
+
+- Ninguna abierta a nivel global. Detalles pendientes para sus specs: cómo se crean las semanas 2–4 (¿copiando la anterior?) y si se puede cambiar la fecha de inicio del ciclo (spec 002); confirmar que no se registran días futuros (spec 003).
