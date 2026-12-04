@@ -1,0 +1,20 @@
+# Experimento: implementación por bloques
+
+**Hipótesis:** implementar seguidas las tareas que no necesitan una prueba manual del autor ahorra tiempo e interrupciones sin perder calidad, porque los tests primero, `flutter analyze` y las paradas por desvío detectan los problemas igual que antes.
+
+**Regla:** `/sdd-implement <spec>` implementa desde la primera tarea pendiente hasta el siguiente `⏸ Punto de control (autor)`. Detalle en `.claude/skills/sdd/SKILL.md`.
+
+**Qué mirar al final de cada spec**
+- ¿Cuántas veces paró antes del `⏸` y por qué? (¿eran paradas útiles?)
+- ¿Cuántos fallos encontró el autor en los puntos de control? ¿Se habrían detectado antes con una parada por tarea?
+- ¿Hubo retrabajo por avanzar varias tareas sobre una decisión equivocada?
+- Sensación del autor: ¿menos interrupciones? ¿el diff del bloque se revisa bien o es demasiado grande?
+
+## Registro
+
+| Fecha | Spec | Bloque | Tareas | ¿Paró antes del ⏸? (motivo) | Tests | Fallos en el punto de control | Notas |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+
+## Conclusiones
+
+*(Se rellena al terminar varias specs. Si funciona, proponer llevar la regla a la plantilla de los otros proyectos.)*
