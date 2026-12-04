@@ -31,6 +31,6 @@
 ## Próximos pasos
 - [x] Aprobar `docs/constitution.md` y `docs/ESPECIFICACION.md` (2026-12-04).
 - [x] Spec 001 — ejercicios y ajustes, implementada (2026-12-04).
-- [ ] Spec 002 — al hacer el plan: `_usado()` del repositorio de ejercicios debe consultar las rutinas (RF-23 de la 001) y se añade su test de archivado en drift.
+- [ ] Spec 002 — `spec.md` **aprobada** (2026-12-04); siguiente: `/sdd-plan 002-rutinas`: pestaña Rutina (primera), mensual con «Copiar la semana anterior», inicio en lunes editable, tipo fijo, series 1–10 / reps 1–100 / peso opcional, nueva y borrar con confirmación. Al hacer el plan: `_usado()` del repositorio de ejercicios debe consultar las rutinas (RF-23 de la 001) y se añade su test de archivado en drift.
 - [ ] Specs 002–009 (ver `docs/ESPECIFICACION.md`, sección 7).
 - [ ] Antes de la 008: crear el proyecto de Supabase y la API key de Claude (y de Gemini) siguiendo `docs/setup/supabase-y-ia.md`.
