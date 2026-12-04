@@ -23,7 +23,7 @@ paths:
 
 - `ui` importa `domain` y `data/repositories`; **nunca** `data/services`, `data/model`, `package:drift` ni `package:supabase_flutter`.
 - `data/repositories` importa `domain`, `data/services`, `data/model` y `utils`.
-- `domain` no importa nada de `ui`, `data`, Flutter ni paquetes externos: solo `dart:` y `package:freezed_annotation`.
+- `domain` no importa nada de `ui`, `data`, Flutter ni paquetes externos: solo `dart:`, `package:freezed_annotation` y `package:characters` (Dart puro, para contar caracteres visibles; aprobado en el plan de la spec 001, D-3).
 - Las filas de drift (`*Row`) y los DTO del coach **solo existen en `data/`**: el repositorio los convierte a modelos de dominio.
 - Los repositorios devuelven `Future<Result<T>>` en lecturas y escrituras; capturan los errores de drift, de red y de la función, y no lanzan excepciones hacia la UI. **Sin streams ni `watch()`**: las vistas se recargan después de cada acción.
 - Repositorio con contrato abstracto + implementación (`_drift`, `_supabase`): hace falta el fake en los tests de Cubits y widgets.
@@ -49,7 +49,7 @@ paths:
 ## Checklist
 
 - [ ] Ningún import de `data/services`, `data/model`, `drift` o `supabase_flutter` desde `lib/ui/`.
-- [ ] `lib/domain/` sin imports de Flutter ni paquetes (salvo `freezed_annotation`).
+- [ ] `lib/domain/` sin imports de Flutter ni paquetes (salvo `freezed_annotation` y `characters`).
 - [ ] Repositorio convierte filas/DTO → modelos y envuelve errores en `Result`.
 - [ ] Nueva regla con su función pura en `domain/` y sus tests.
 - [ ] Cambio de tablas = `schemaVersion` + migración que conserva los datos.
