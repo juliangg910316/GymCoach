@@ -5,7 +5,7 @@
 - Documentación SDD lista: `docs/constitution.md` y `docs/ESPECIFICACION.md` en **borrador** (pendientes de aprobación), skill `sdd`, comandos `/sdd-*` y reglas en `.claude/rules/`.
 - No hay specs creadas. Siguiente paso: aprobar la constitución y la especificación (y resolver sus dudas abiertas), y después `/sdd-spec 001-ejercicios-y-ajustes …`.
 - Supabase: **el proyecto aún no existe** (hace falta para la spec 008). `env.json` (ignorado por git) tendrá `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`; plantilla en `env.example.json`.
-- Git: rama `main`, primer commit local (2026-12-04). Repo remoto en GitHub pendiente (público).
+- Git: rama `main` en https://github.com/juliangg910316/GymCoach (público). Primer commit `f4c9ce4` (2026-12-04).
 
 ## Experimento: implementación por bloques
 - En este proyecto se prueba implementar varias tareas seguidas y parar solo en los puntos de control `⏸` (prueba manual o acción del autor). Registro de cada bloque en `docs/experimento-bloques.md`.
