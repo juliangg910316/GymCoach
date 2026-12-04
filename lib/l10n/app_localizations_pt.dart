@@ -1,0 +1,205 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Portuguese (`pt`).
+class AppLocalizationsPt extends AppLocalizations {
+  AppLocalizationsPt([String locale = 'pt']) : super(locale);
+
+  @override
+  String get appTitle => 'GymCoach';
+
+  @override
+  String get navEjercicios => 'Exercícios';
+
+  @override
+  String get navAjustes => 'Ajustes';
+
+  @override
+  String get comunGuardar => 'Salvar';
+
+  @override
+  String get comunBorrar => 'Excluir';
+
+  @override
+  String get comunCancelar => 'Cancelar';
+
+  @override
+  String get comunErrorGuardar => 'Não foi possível salvar. Tente novamente.';
+
+  @override
+  String get comunErrorBorrar => 'Não foi possível excluir. Tente novamente.';
+
+  @override
+  String get comunErrorCargar => 'Não foi possível carregar os dados.';
+
+  @override
+  String get comunReintentar => 'Tentar novamente';
+
+  @override
+  String get ejerciciosBuscar => 'Buscar exercício';
+
+  @override
+  String get ejerciciosFiltroTodos => 'Todos';
+
+  @override
+  String get ejerciciosEtiquetaPropio => 'Próprio';
+
+  @override
+  String get ejerciciosAnadir => 'Adicionar exercício';
+
+  @override
+  String get ejerciciosSinResultados =>
+      'Nenhum exercício encontrado. Altere a busca ou adicione um próprio.';
+
+  @override
+  String get ajustesUnidadPeso => 'Peso';
+
+  @override
+  String get ajustesUnidadMedida => 'Medidas';
+
+  @override
+  String get unidadKg => 'kg';
+
+  @override
+  String get unidadLb => 'lb';
+
+  @override
+  String get unidadCm => 'cm';
+
+  @override
+  String get unidadIn => 'in';
+
+  @override
+  String get grupoPecho => 'Peito';
+
+  @override
+  String get grupoEspalda => 'Costas';
+
+  @override
+  String get grupoHombros => 'Ombros';
+
+  @override
+  String get grupoBiceps => 'Bíceps';
+
+  @override
+  String get grupoTriceps => 'Tríceps';
+
+  @override
+  String get grupoPiernas => 'Pernas';
+
+  @override
+  String get grupoGluteos => 'Glúteos';
+
+  @override
+  String get grupoAbdomen => 'Abdômen';
+
+  @override
+  String get ejercicioPressBanca => 'Supino reto';
+
+  @override
+  String get ejercicioPressInclinadoMancuernas =>
+      'Supino inclinado com halteres';
+
+  @override
+  String get ejercicioAperturasMancuernas => 'Crucifixo com halteres';
+
+  @override
+  String get ejercicioFondosParalelas => 'Mergulho nas paralelas';
+
+  @override
+  String get ejercicioFlexiones => 'Flexão de braços';
+
+  @override
+  String get ejercicioDominadas => 'Barra fixa';
+
+  @override
+  String get ejercicioJalonPecho => 'Puxada frontal';
+
+  @override
+  String get ejercicioRemoBarra => 'Remada curvada com barra';
+
+  @override
+  String get ejercicioRemoMancuerna => 'Remada unilateral com halter';
+
+  @override
+  String get ejercicioRemoPoleaBaja => 'Remada baixa';
+
+  @override
+  String get ejercicioPressMilitar => 'Desenvolvimento militar';
+
+  @override
+  String get ejercicioElevacionesLaterales => 'Elevação lateral';
+
+  @override
+  String get ejercicioElevacionesFrontales => 'Elevação frontal';
+
+  @override
+  String get ejercicioPajaros => 'Crucifixo invertido';
+
+  @override
+  String get ejercicioCurlBarra => 'Rosca direta';
+
+  @override
+  String get ejercicioCurlMancuernas => 'Rosca alternada';
+
+  @override
+  String get ejercicioCurlMartillo => 'Rosca martelo';
+
+  @override
+  String get ejercicioExtensionTricepsPolea => 'Tríceps na polia';
+
+  @override
+  String get ejercicioPressFrances => 'Tríceps testa';
+
+  @override
+  String get ejercicioExtensionTricepsSobreCabeza => 'Tríceps francês';
+
+  @override
+  String get ejercicioSentadilla => 'Agachamento livre';
+
+  @override
+  String get ejercicioPrensaPiernas => 'Leg press';
+
+  @override
+  String get ejercicioPesoMuerto => 'Levantamento terra';
+
+  @override
+  String get ejercicioExtensionCuadriceps => 'Cadeira extensora';
+
+  @override
+  String get ejercicioCurlFemoral => 'Mesa flexora';
+
+  @override
+  String get ejercicioZancadas => 'Afundo';
+
+  @override
+  String get ejercicioElevacionTalones => 'Panturrilha em pé';
+
+  @override
+  String get ejercicioHipThrust => 'Elevação pélvica';
+
+  @override
+  String get ejercicioPesoMuertoRumano => 'Levantamento terra romeno';
+
+  @override
+  String get ejercicioPatadaGluteoPolea => 'Coice na polia';
+
+  @override
+  String get ejercicioAbduccionCadera => 'Cadeira abdutora';
+
+  @override
+  String get ejercicioPlancha => 'Prancha';
+
+  @override
+  String get ejercicioCrunch => 'Abdominal supra';
+
+  @override
+  String get ejercicioElevacionPiernasColgado => 'Elevação de pernas na barra';
+
+  @override
+  String get ejercicioRuedaAbdominal => 'Roda abdominal';
+}

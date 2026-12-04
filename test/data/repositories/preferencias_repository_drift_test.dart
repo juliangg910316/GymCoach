@@ -1,0 +1,101 @@
+import 'dart:io';
+
+import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gym_coach/data/repositories/ejercicio_repository_drift.dart';
+import 'package:gym_coach/data/repositories/preferencias_repository_drift.dart';
+import 'package:gym_coach/data/services/database/app_database.dart';
+import 'package:gym_coach/domain/models/preferencias.dart';
+import 'package:gym_coach/domain/models/unidades.dart';
+import 'package:gym_coach/utils/result.dart';
+
+T valor<T>(Result<T> resultado) => switch (resultado) {
+  Ok(:final value) => value,
+  Error(:final error) => throw TestFailure('Se esperaba Ok y llegó $error'),
+};
+
+void main() {
+  // Los tests abren varias bases de datos a propósito (p. ej. al reabrir).
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
+
+  test('por defecto, kg y cm', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final repo = PreferenciasRepositoryDrift(database: db);
+    expect(valor(await repo.obtener()), const Preferencias());
+    await db.close();
+  });
+
+  test('guarda cada unidad por separado', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final repo = PreferenciasRepositoryDrift(database: db);
+
+    valor(await repo.guardarUnidadPeso(UnidadPeso.lb));
+    expect(
+      valor(await repo.obtener()),
+      const Preferencias(unidadPeso: UnidadPeso.lb),
+    );
+
+    valor(await repo.guardarUnidadMedida(UnidadMedida.inch));
+    expect(
+      valor(await repo.obtener()),
+      const Preferencias(
+        unidadPeso: UnidadPeso.lb,
+        unidadMedida: UnidadMedida.inch,
+      ),
+    );
+
+    valor(await repo.guardarUnidadPeso(UnidadPeso.kg));
+    expect(
+      valor(await repo.obtener()),
+      const Preferencias(unidadMedida: UnidadMedida.inch),
+    );
+    await db.close();
+  });
+
+  test(
+    'las unidades se conservan al cerrar y reabrir la base de datos',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('gym_coach_test');
+      final archivo = File('${dir.path}/db.sqlite');
+
+      var db = AppDatabase(NativeDatabase(archivo));
+      await PreferenciasRepositoryDrift(database: db)
+          .guardarUnidadPeso(UnidadPeso.lb);
+      await PreferenciasRepositoryDrift(database: db)
+          .guardarUnidadMedida(UnidadMedida.inch);
+      await db.close();
+
+      db = AppDatabase(NativeDatabase(archivo));
+      expect(
+        valor(await PreferenciasRepositoryDrift(database: db).obtener()),
+        const Preferencias(
+          unidadPeso: UnidadPeso.lb,
+          unidadMedida: UnidadMedida.inch,
+        ),
+      );
+      await db.close();
+    },
+  );
+
+  test('cambiar las unidades no toca los ejercicios guardados', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final ejercicios = EjercicioRepositoryDrift(database: db);
+    final antes = valor(await ejercicios.listar());
+
+    await PreferenciasRepositoryDrift(database: db)
+        .guardarUnidadPeso(UnidadPeso.lb);
+    expect(valor(await ejercicios.listar()), antes);
+    await db.close();
+  });
+
+  test('un fallo de la base de datos se convierte en Result.error', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final repo = PreferenciasRepositoryDrift(database: db);
+    await repo.obtener();
+    await db.customStatement('DROP TABLE preferencias');
+    expect(await repo.obtener(), isA<Error<Preferencias>>());
+    expect(await repo.guardarUnidadPeso(UnidadPeso.lb), isA<Error<void>>());
+    await db.close();
+  });
+}

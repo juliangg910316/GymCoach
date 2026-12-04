@@ -1,0 +1,44 @@
+/// Composición de dependencias con get_it.
+///
+/// Único lugar (junto a `routing/app_router.dart`) donde se usa `getIt`.
+library;
+
+import 'package:drift_flutter/drift_flutter.dart';
+import 'package:get_it/get_it.dart';
+
+import '../data/repositories/ejercicio_repository.dart';
+import '../data/repositories/ejercicio_repository_drift.dart';
+import '../data/repositories/preferencias_repository.dart';
+import '../data/repositories/preferencias_repository_drift.dart';
+import '../data/services/database/app_database.dart';
+import '../ui/ajustes/view_model/ajustes_cubit.dart';
+import '../ui/ejercicios/view_model/ejercicios_cubit.dart';
+
+/// Contenedor de dependencias de la app.
+final getIt = GetIt.instance;
+
+/// Registra los servicios, repositorios y Cubits.
+void setupDependencies() {
+  // Servicios
+  getIt.registerLazySingleton<AppDatabase>(
+    () => AppDatabase(driftDatabase(name: 'gym_coach')),
+  );
+
+  // Repositorios
+  getIt
+    ..registerLazySingleton<EjercicioRepository>(
+      () => EjercicioRepositoryDrift(database: getIt()),
+    )
+    ..registerLazySingleton<PreferenciasRepository>(
+      () => PreferenciasRepositoryDrift(database: getIt()),
+    );
+
+  // Cubits (uno nuevo por pantalla)
+  getIt
+    ..registerFactory<EjerciciosCubit>(
+      () => EjerciciosCubit(ejercicioRepository: getIt()),
+    )
+    ..registerFactory<AjustesCubit>(
+      () => AjustesCubit(preferenciasRepository: getIt()),
+    );
+}

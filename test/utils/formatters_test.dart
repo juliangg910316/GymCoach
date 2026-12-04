@@ -1,0 +1,29 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gym_coach/domain/models/unidades.dart';
+import 'package:gym_coach/utils/formatters.dart';
+
+void main() {
+  test('peso en la unidad elegida, 1 decimal y sin decimal si es cero', () {
+    expect(formatearPeso(45.36, UnidadPeso.lb, 'es'), '100 lb');
+    expect(formatearPeso(45.36, UnidadPeso.kg, 'es'), '45,4 kg');
+    expect(formatearPeso(80, UnidadPeso.kg, 'es'), '80 kg');
+  });
+
+  test('medida en la unidad elegida', () {
+    expect(formatearMedida(38.10, UnidadMedida.inch, 'es'), '15 in');
+    expect(formatearMedida(92.55, UnidadMedida.cm, 'es'), '92,6 cm');
+  });
+
+  test('separador decimal del idioma activo y sin separador de miles', () {
+    expect(formatearPeso(22.5, UnidadPeso.kg, 'es'), '22,5 kg');
+    expect(formatearPeso(22.5, UnidadPeso.kg, 'pt'), '22,5 kg');
+    expect(formatearPeso(22.5, UnidadPeso.kg, 'en'), '22.5 kg');
+    expect(formatearPeso(453.59, UnidadPeso.lb, 'en'), '1000 lb');
+    expect(formatearPeso(1000, UnidadPeso.kg, 'es'), '1000 kg');
+  });
+
+  test('peso cero', () {
+    expect(formatearPeso(0, UnidadPeso.kg, 'es'), '0 kg');
+    expect(formatearPeso(0, UnidadPeso.lb, 'en'), '0 lb');
+  });
+}
