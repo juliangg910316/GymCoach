@@ -15,6 +15,7 @@
 | Fecha | Spec | Bloque | Tareas | ¿Paró antes del ⏸? (motivo) | Tests | Fallos en el punto de control | Notas |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-04 | 001 | A | T1–T8 (8) | No | 81 en verde; analyze sin avisos | 0 (confirmado por el autor) | Dos fallos de test corregidos dentro del bloque (espera del stream en el test del Cubit). Desvíos menores del plan, ver la entrega del bloque |
+| 2026-12-04 | 001 | B | T9–T10 (2) | No | 107 en verde; analyze sin avisos | 0 (confirmado por el autor) | Un fallo de test resuelto dentro del bloque (`pageBack` no encuentra el botón de volver; se usa el botón atrás del sistema) |
 
 ## Conclusiones
 

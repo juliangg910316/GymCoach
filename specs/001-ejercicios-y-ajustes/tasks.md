@@ -54,12 +54,12 @@ Spec: `spec.md` (aprobada) · Plan: `plan.md` (aprobado). Cada tarea empieza con
 
 ## Bloque B — Ejercicios propios: crear, editar y borrar
 
-- [ ] **T9. Cubit del formulario de ejercicio.** RF-13, RF-14, RF-15, RF-16, RF-17, RF-18, RF-19, RF-22, RF-23, RF-26, RC-1
+- [x] **T9. Cubit del formulario de ejercicio.** RF-13, RF-14, RF-15, RF-16, RF-17, RF-18, RF-19, RF-22, RF-23, RF-26, RC-1
   - Crear `EjercicioFormState`/`EjercicioFormCubit` (`cargar(id?)`, `cambiarNombre`, `cambiarGrupo`, `guardar(nombresPredefinidos)`, `borrar()`), plan §4.2 y §4.4.
   - Tests: `test/ui/ejercicio_form/view_model/ejercicio_form_cubit_test.dart` (nuevo vacío; edición con datos y `enUso`; errores de nombre y grupo a la vez; editar sin cambiar el nombre no da repetido; guardar con éxito o con error, conservando los campos; borrar → `eliminado` y `archivado`; error al borrar).
   - Hecho cuando: el test pasa.
 
-- [ ] **T10. Pantalla del formulario y navegación desde el catálogo.** RF-12, RF-13, RF-14, RF-16, RF-17, RF-18, RF-19, RF-20, RF-21, RF-22, RF-23, RF-24, RF-25, RF-26, RC-5
+- [x] **T10. Pantalla del formulario y navegación desde el catálogo.** RF-12, RF-13, RF-14, RF-16, RF-17, RF-18, RF-19, RF-20, RF-21, RF-22, RF-23, RF-24, RF-25, RF-26, RC-5
   - Crear `EjercicioFormScreen` (campos, Guardar, Borrar con diálogo y aviso de "en uso", `BlocListener` para cerrar o mostrar el `SnackBar`). Añadir la ruta `/ejercicio` y su Cubit a la DI. En el catálogo, el botón Añadir y tocar un propio abren el formulario y recargan al volver.
   - Tests: `test/ui/ejercicio_form/widgets/ejercicio_form_screen_test.dart` (errores junto a los campos; diálogo con el nombre; aviso de "en uso" solo cuando toca; Cancelar no borra; `SnackBar` sin perder el texto). Ampliar `ejercicios_screen_test.dart`: el botón Añadir y tocar un propio abren el formulario; tocar un predefinido no.
   - Hecho cuando: los tests pasan y `flutter build apk --debug` compila.

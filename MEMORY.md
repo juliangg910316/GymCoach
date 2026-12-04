@@ -3,7 +3,7 @@
 ## Estado actual (2026-12-04)
 - Proyecto Flutter (Android e iOS, `com.juliangg.gym_coach`) con el esqueleto de arquitectura: `Result<T>`, DI (get_it), router, drift (`schemaVersion 1`, esquema en `drift_schemas/`), l10n es/pt/en y tema provisional.
 - Documentación SDD lista: `docs/constitution.md` y `docs/ESPECIFICACION.md` **aprobadas** (2026-12-04), skill `sdd`, comandos `/sdd-*` y reglas en `.claude/rules/`.
-- Spec 001 (`specs/001-ejercicios-y-ajustes/spec.md`) **aprobada** (2026-12-04). `plan.md` **aprobado** (2026-12-04), con sus dependencias (§2), `characters` permitido en `domain/` (D-3) y los textos `comunErrorCargar`/`comunReintentar`. `tasks.md` **aprobado** (2026-12-04): 10 tareas, bloque A (T1–T8, ⏸ catálogo y unidades en el móvil) y bloque B (T9–T10, ⏸ final). **Bloque A (T1–T8) implementado** (2026-12-04): 81 tests en verde; ⏸ de T8 confirmado por el autor. Siguiente: bloque B (T9–T10) con `/sdd-implement 001-ejercicios-y-ajustes`. Decisiones: barra inferior (Ejercicios, Ajustes); predefinidos no editables; propios con borrado → archivado si están en uso; 8 grupos fijos; kg/cm por defecto y unidades independientes; búsqueda + filtro por grupo.
+- Spec 001 (`specs/001-ejercicios-y-ajustes/spec.md`) **aprobada** (2026-12-04). `plan.md` **aprobado** (2026-12-04), con sus dependencias (§2), `characters` permitido en `domain/` (D-3) y los textos `comunErrorCargar`/`comunReintentar`. `tasks.md` **aprobado** (2026-12-04): 10 tareas, bloque A (T1–T8, ⏸ catálogo y unidades en el móvil) y bloque B (T9–T10, ⏸ final). **Bloque A (T1–T8) implementado** (2026-12-04): 81 tests en verde; ⏸ de T8 confirmado por el autor. **Bloque B (T9–T10) implementado** (2026-12-04): 107 tests en verde; ⏸ final de T10 confirmado por el autor. Siguiente: `/sdd-validate 001-ejercicios-y-ajustes`. Decisiones: barra inferior (Ejercicios, Ajustes); predefinidos no editables; propios con borrado → archivado si están en uso; 8 grupos fijos; kg/cm por defecto y unidades independientes; búsqueda + filtro por grupo.
 - Supabase: **el proyecto aún no existe** (hace falta para la spec 008). `env.json` (ignorado por git) tendrá `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`; plantilla en `env.example.json`.
 - Git: rama `main` en https://github.com/juliangg910316/GymCoach (público). Primer commit `f4c9ce4` (2026-12-04).
 
@@ -22,6 +22,7 @@
 
 ## Errores a evitar
 - Tests de Cubit con `cubit.stream.listen`: esperar `Future.delayed(Duration.zero)` antes de cancelar, o se pierde el último estado.
+- En widget tests, `tester.pageBack()` no encuentra el botón de volver en Flutter 3.47: usar `tester.binding.handlePopRoute()` (botón atrás del sistema).
 - `dart format` reindenta los tests: aplicar los reemplazos de texto después de formatear, no antes.
 - (Heredado de Rueda Viva) RC-3 incluye los textos propios de Flutter/Material: hace falta `flutter_localizations`, no solo `intl`.
 - (Heredado de Rueda Viva) No controlar el móvil con `adb shell input`; las comprobaciones interactivas las hace el autor.

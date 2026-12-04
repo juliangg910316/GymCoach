@@ -190,6 +190,66 @@ abstract class AppLocalizations {
   /// **'No hay ejercicios que coincidan. Cambia la búsqueda o añade uno propio.'**
   String get ejerciciosSinResultados;
 
+  /// No description provided for @ejercicioFormTituloNuevo.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo ejercicio'**
+  String get ejercicioFormTituloNuevo;
+
+  /// No description provided for @ejercicioFormTituloEditar.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar ejercicio'**
+  String get ejercicioFormTituloEditar;
+
+  /// No description provided for @ejercicioFormNombre.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get ejercicioFormNombre;
+
+  /// No description provided for @ejercicioFormGrupo.
+  ///
+  /// In es, this message translates to:
+  /// **'Grupo muscular'**
+  String get ejercicioFormGrupo;
+
+  /// No description provided for @ejercicioFormErrorNombreVacio.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe un nombre'**
+  String get ejercicioFormErrorNombreVacio;
+
+  /// No description provided for @ejercicioFormErrorNombreLargo.
+  ///
+  /// In es, this message translates to:
+  /// **'Máximo 40 caracteres'**
+  String get ejercicioFormErrorNombreLargo;
+
+  /// No description provided for @ejercicioFormErrorNombreRepetido.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya existe un ejercicio con ese nombre'**
+  String get ejercicioFormErrorNombreRepetido;
+
+  /// No description provided for @ejercicioFormErrorGrupo.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige un grupo muscular'**
+  String get ejercicioFormErrorGrupo;
+
+  /// Título del diálogo para confirmar el borrado de un ejercicio propio.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Borrar «{nombre}»?'**
+  String ejercicioBorrarTitulo(String nombre);
+
+  /// No description provided for @ejercicioBorrarAvisoEnUso.
+  ///
+  /// In es, this message translates to:
+  /// **'Se usa en tu rutina o historial: dejará de aparecer en el catálogo, pero se conservará en el historial.'**
+  String get ejercicioBorrarAvisoEnUso;
+
   /// No description provided for @ajustesUnidadPeso.
   ///
   /// In es, this message translates to:

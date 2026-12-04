@@ -15,6 +15,25 @@
   "ejerciciosEtiquetaPropio": "Propio",
   "ejerciciosAnadir": "Añadir ejercicio",
   "ejerciciosSinResultados": "No hay ejercicios que coincidan. Cambia la búsqueda o añade uno propio.",
+  "ejercicioFormTituloNuevo": "Nuevo ejercicio",
+  "ejercicioFormTituloEditar": "Editar ejercicio",
+  "ejercicioFormNombre": "Nombre",
+  "ejercicioFormGrupo": "Grupo muscular",
+  "ejercicioFormErrorNombreVacio": "Escribe un nombre",
+  "ejercicioFormErrorNombreLargo": "Máximo 40 caracteres",
+  "ejercicioFormErrorNombreRepetido": "Ya existe un ejercicio con ese nombre",
+  "ejercicioFormErrorGrupo": "Elige un grupo muscular",
+  "ejercicioBorrarTitulo": "¿Borrar «{nombre}»?",
+  "@ejercicioBorrarTitulo": {
+    "description": "Título del diálogo para confirmar el borrado de un ejercicio propio.",
+    "placeholders": {
+      "nombre": {
+        "type": "String",
+        "example": "Remo T"
+      }
+    }
+  },
+  "ejercicioBorrarAvisoEnUso": "Se usa en tu rutina o historial: dejará de aparecer en el catálogo, pero se conservará en el historial.",
   "ajustesUnidadPeso": "Peso",
   "ajustesUnidadMedida": "Medidas",
   "unidadKg": "kg",

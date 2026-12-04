@@ -8,6 +8,7 @@ import '../../../domain/catalogo.dart';
 import '../../../domain/models/ejercicio.dart';
 import '../../../domain/models/grupo_muscular.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../routing/route_names.dart';
 import '../../core/themes/dimens.dart';
 import '../../core/ui/estado_error.dart';
 import '../../core/ui/estado_vacio.dart';
@@ -33,12 +34,25 @@ class _EjerciciosScreenState extends State<EjerciciosScreen> {
     );
   }
 
+  /// Abre el formulario (nuevo si [id] es `null`) y recarga al volver.
+  Future<void> _abrirFormulario(int? id) async {
+    final cubit = context.read<EjerciciosCubit>();
+    await Navigator.of(context)
+        .pushNamed(RouteNames.ejercicioForm, arguments: id);
+    if (mounted) await cubit.cargar();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final cubit = context.read<EjerciciosCubit>();
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navEjercicios)),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => _abrirFormulario(null),
+        icon: const Icon(Icons.add),
+        label: Text(l10n.ejerciciosAnadir),
+      ),
       body: Column(
         children: [
           Padding(
@@ -72,7 +86,10 @@ class _EjerciciosScreenState extends State<EjerciciosScreen> {
                     icono: Icons.search_off,
                     mensaje: l10n.ejerciciosSinResultados,
                   ),
-                EjerciciosStatus.ready => _ListaCatalogo(state.secciones),
+                EjerciciosStatus.ready => _ListaCatalogo(
+                  state.secciones,
+                  onAbrir: _abrirFormulario,
+                ),
               },
             ),
           ),
@@ -141,9 +158,12 @@ class _Chip extends StatelessWidget {
 
 /// Lista de secciones: cabecera del grupo y sus ejercicios.
 class _ListaCatalogo extends StatelessWidget {
-  const _ListaCatalogo(this.secciones);
+  const _ListaCatalogo(this.secciones, {required this.onAbrir});
 
   final List<SeccionCatalogo> secciones;
+
+  /// Abre el formulario de un ejercicio propio.
+  final ValueChanged<int> onAbrir;
 
   @override
   Widget build(BuildContext context) {
@@ -151,7 +171,8 @@ class _ListaCatalogo extends StatelessWidget {
     final filas = <Widget>[
       for (final seccion in secciones) ...[
         _CabeceraGrupo(nombreGrupo(l10n, seccion.grupo)),
-        for (final entrada in seccion.entradas) _FilaEjercicio(entrada),
+        for (final entrada in seccion.entradas)
+          _FilaEjercicio(entrada, onAbrir: onAbrir),
       ],
     ];
     return ListView.builder(
@@ -187,9 +208,10 @@ class _CabeceraGrupo extends StatelessWidget {
 }
 
 class _FilaEjercicio extends StatelessWidget {
-  const _FilaEjercicio(this.entrada);
+  const _FilaEjercicio(this.entrada, {required this.onAbrir});
 
   final EntradaCatalogo entrada;
+  final ValueChanged<int> onAbrir;
 
   @override
   Widget build(BuildContext context) {
@@ -200,6 +222,8 @@ class _FilaEjercicio extends StatelessWidget {
       trailing: esPropio
           ? Chip(label: Text(l10n.ejerciciosEtiquetaPropio))
           : null,
+      // Los predefinidos no tienen acción en esta versión (RF-12).
+      onTap: esPropio ? () => onAbrir(entrada.ejercicio.id) : null,
     );
   }
 }

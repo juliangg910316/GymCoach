@@ -56,6 +56,40 @@ class AppLocalizationsEs extends AppLocalizations {
       'No hay ejercicios que coincidan. Cambia la búsqueda o añade uno propio.';
 
   @override
+  String get ejercicioFormTituloNuevo => 'Nuevo ejercicio';
+
+  @override
+  String get ejercicioFormTituloEditar => 'Editar ejercicio';
+
+  @override
+  String get ejercicioFormNombre => 'Nombre';
+
+  @override
+  String get ejercicioFormGrupo => 'Grupo muscular';
+
+  @override
+  String get ejercicioFormErrorNombreVacio => 'Escribe un nombre';
+
+  @override
+  String get ejercicioFormErrorNombreLargo => 'Máximo 40 caracteres';
+
+  @override
+  String get ejercicioFormErrorNombreRepetido =>
+      'Ya existe un ejercicio con ese nombre';
+
+  @override
+  String get ejercicioFormErrorGrupo => 'Elige un grupo muscular';
+
+  @override
+  String ejercicioBorrarTitulo(String nombre) {
+    return '¿Borrar «$nombre»?';
+  }
+
+  @override
+  String get ejercicioBorrarAvisoEnUso =>
+      'Se usa en tu rutina o historial: dejará de aparecer en el catálogo, pero se conservará en el historial.';
+
+  @override
   String get ajustesUnidadPeso => 'Peso';
 
   @override

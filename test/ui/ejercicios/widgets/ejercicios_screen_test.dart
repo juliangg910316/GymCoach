@@ -39,6 +39,14 @@ void main() {
           child: const EjerciciosScreen(),
         ),
         locale: locale,
+        // Sustituye el formulario por una pantalla que muestra su argumento.
+        onGenerateRoute: (settings) => MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => Scaffold(
+            appBar: AppBar(),
+            body: Text('FORMULARIO ${settings.name} ${settings.arguments}'),
+          ),
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -102,5 +110,32 @@ void main() {
     await tester.tap(find.text('Reintentar'));
     await tester.pumpAndSettle();
     expect(find.text('Press de banca'), findsOneWidget);
+  });
+
+  testWidgets('Añadir ejercicio abre el formulario vacío y al volver recarga', (
+    tester,
+  ) async {
+    await abrir(tester);
+    await tester.tap(find.text('Añadir ejercicio'));
+    await tester.pumpAndSettle();
+    expect(find.text('FORMULARIO /ejercicio null'), findsOneWidget);
+
+    final antes = repo.vecesListado;
+    await tester.binding.handlePopRoute(); // botón "atrás" del sistema
+    await tester.pumpAndSettle();
+    expect(repo.vecesListado, antes + 1);
+  });
+
+  testWidgets('tocar un propio abre su formulario; un predefinido no', (
+    tester,
+  ) async {
+    await abrir(tester);
+    await tester.tap(find.text('Press de banca'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('FORMULARIO'), findsNothing);
+
+    await tester.tap(find.text('Remo T'));
+    await tester.pumpAndSettle();
+    expect(find.text('FORMULARIO /ejercicio 3'), findsOneWidget);
   });
 }
