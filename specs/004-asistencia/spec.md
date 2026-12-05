@@ -1,5 +1,5 @@
 # Spec 004 — Asistencia
-Estado: aprobada
+Estado: implementada
 
 ## Contexto y objetivo
 
