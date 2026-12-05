@@ -6,18 +6,24 @@ import 'package:flutter/material.dart';
 
 import '../../../domain/models/entrenamiento.dart';
 import '../../../domain/models/unidades.dart';
+import '../../../domain/validaciones_entrenamiento.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../utils/formatters.dart';
 import '../../core/themes/dimens.dart';
 
 /// Una serie con sus campos. Los campos guardan su propio texto (estado
 /// efímero de la interfaz) y solo se rellenan desde [serie] mientras no se
-/// están editando.
+/// están editando. Recibe callbacks en vez de leer el Cubit (lección de la
+/// spec 002).
 class FilaSerie extends StatefulWidget {
   const FilaSerie({
     required this.numero,
     required this.serie,
     required this.unidadPeso,
+    required this.onValores,
+    required this.onHecha,
+    required this.onQuitar,
+    this.errores,
     super.key,
   });
 
@@ -25,6 +31,18 @@ class FilaSerie extends StatefulWidget {
   final int numero;
   final Serie serie;
   final UnidadPeso unidadPeso;
+
+  /// Errores de los valores escritos; `null` si son válidos (RF-15).
+  final SerieConErrores? errores;
+
+  /// Se llama con el texto de los dos campos en cada cambio (RF-14).
+  final void Function({required String peso, required String reps}) onValores;
+
+  /// Marca o desmarca la serie (RF-12, RF-13).
+  final ValueChanged<bool> onHecha;
+
+  /// Quita la serie; solo se ofrece si no está hecha (RF-19).
+  final VoidCallback onQuitar;
 
   @override
   State<FilaSerie> createState() => _FilaSerieState();
@@ -72,23 +90,33 @@ class _FilaSerieState extends State<FilaSerie> {
     super.dispose();
   }
 
+  void _cambiado(String _) =>
+      widget.onValores(peso: _peso.text, reps: _reps.text);
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final errores = widget.errores;
+    final hecha = widget.serie.hecha;
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(
           width: Dimens.zonaTactilMinima,
-          child: Text('${widget.numero}', textAlign: TextAlign.center),
+          height: Dimens.zonaTactilMinima,
+          child: Center(child: Text('${widget.numero}')),
         ),
         Expanded(
           child: TextField(
             controller: _peso,
             focusNode: _focoPeso,
-            enabled: false,
+            onChanged: _cambiado,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             decoration: InputDecoration(
               isDense: true,
+              errorText: errores?.errorPeso ?? false
+                  ? l10n.diaRutinaErrorPeso
+                  : null,
               suffixText: switch (widget.unidadPeso) {
                 UnidadPeso.kg => l10n.unidadKg,
                 UnidadPeso.lb => l10n.unidadLb,
@@ -101,12 +129,35 @@ class _FilaSerieState extends State<FilaSerie> {
           child: TextField(
             controller: _reps,
             focusNode: _focoReps,
-            enabled: false,
+            onChanged: _cambiado,
             keyboardType: TextInputType.number,
-            decoration: const InputDecoration(isDense: true),
+            decoration: InputDecoration(
+              isDense: true,
+              errorText: errores?.errorReps ?? false
+                  ? l10n.diaRutinaErrorReps
+                  : null,
+            ),
           ),
         ),
-        Checkbox(value: widget.serie.hecha, onChanged: null),
+        Checkbox(
+          value: hecha,
+          semanticLabel: l10n.hoySerieHecha(widget.numero),
+          // Con valores no válidos no se puede marcar (RF-15).
+          onChanged: errores == null
+              ? (valor) => widget.onHecha(valor ?? false)
+              : null,
+        ),
+        SizedBox(
+          width: Dimens.zonaTactilMinima,
+          // Una serie hecha no se quita: primero se desmarca (RF-19).
+          child: hecha
+              ? null
+              : IconButton(
+                  tooltip: l10n.hoyQuitarSerie(widget.numero),
+                  icon: const Icon(Icons.remove_circle_outline),
+                  onPressed: widget.onQuitar,
+                ),
+        ),
       ],
     );
   }

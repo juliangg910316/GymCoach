@@ -62,6 +62,11 @@ String formatearFechaLarga(DateTime fecha, String locale) {
   return DateFormat(patron, idioma).format(fecha);
 }
 
+/// Fecha corta sin año, para la línea de la última vez (spec 003, RF-24):
+/// `12 ene`, `12 de jan.`, `Jan 12`.
+String formatearFechaCorta(DateTime fecha, String locale) =>
+    DateFormat.MMMd(locale).format(fecha);
+
 /// Fecha completa con año, para campos de formulario.
 String formatearFecha(DateTime fecha, String locale) =>
     DateFormat.yMMMMEEEEd(locale).format(fecha);

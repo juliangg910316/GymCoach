@@ -250,5 +250,66 @@
   "hoySinEjercicios": "No hay ejercicios en este entrenamiento.",
   "hoyColSerie": "Serie",
   "hoyColPeso": "Peso",
-  "hoyColReps": "Reps"
+  "hoyColReps": "Reps",
+  "hoyAnadirSerie": "Añadir serie",
+  "hoySerieHecha": "Serie {n} hecha",
+  "@hoySerieHecha": {
+    "description": "Etiqueta de accesibilidad de la casilla de una serie.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hoyQuitarSerie": "Quitar serie {n}",
+  "@hoyQuitarSerie": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hoyQuitarEjercicio": "Quitar ejercicio",
+  "hoyConfirmarQuitar": "¿Quitar «{ejercicio}» y sus series hechas?",
+  "@hoyConfirmarQuitar": {
+    "placeholders": {
+      "ejercicio": {
+        "type": "String"
+      }
+    }
+  },
+  "hoyQuitar": "Quitar",
+  "hoyUltimaVez": "La última vez ({fecha}): {series}",
+  "@hoyUltimaVez": {
+    "description": "Fecha corta ya formateada y series ya formateadas (p. ej. «60 kg × 8 · 57,5 kg × 7»).",
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      },
+      "series": {
+        "type": "String"
+      }
+    }
+  },
+  "hoySerieConPeso": "{peso} × {reps}",
+  "@hoySerieConPeso": {
+    "description": "Una serie hecha: peso ya formateado con su unidad y repeticiones.",
+    "placeholders": {
+      "peso": {
+        "type": "String"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "hoySerieSoloReps": "× {reps}",
+  "@hoySerieSoloReps": {
+    "description": "Una serie hecha con peso 0 (peso corporal).",
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      }
+    }
+  }
 }

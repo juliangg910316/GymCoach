@@ -37,6 +37,13 @@ void main() {
     expect(formatearFechaLarga(lunes, 'en'), 'Monday, December 8');
   });
 
+  test('fecha corta para la última vez', () {
+    final dia = DateTime(2026, 1, 12);
+    expect(formatearFechaCorta(dia, 'es'), '12 ene');
+    expect(formatearFechaCorta(dia, 'pt'), '12 de jan.');
+    expect(formatearFechaCorta(dia, 'en'), 'Jan 12');
+  });
+
   test('fecha con año para el formulario', () {
     final lunes = DateTime(2025, 12, 8);
     expect(formatearFecha(lunes, 'es'), contains('2025'));

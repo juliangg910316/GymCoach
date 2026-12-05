@@ -6,8 +6,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../domain/fechas.dart';
+import '../../../domain/models/ejercicio.dart';
 import '../../../domain/models/tipo_rutina.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../routing/route_names.dart';
 import '../../../utils/formatters.dart';
 import '../../core/themes/dimens.dart';
 import '../../core/ui/estado_error.dart';
@@ -16,13 +18,19 @@ import '../view_model/entrenamiento_cubit.dart';
 import '../view_model/entrenamiento_state.dart';
 import 'tarjeta_ejercicio.dart';
 
-/// Pestaña Hoy (RF-1 a RF-8, RF-23 y RF-29).
+/// Pestaña Hoy (RF-1 a RF-8, RF-11 a RF-19, RF-23, RF-29 y RF-30).
 class EntrenamientoScreen extends StatelessWidget {
   const EntrenamientoScreen({super.key});
 
   @override
   Widget build(BuildContext context) =>
-      BlocBuilder<EntrenamientoCubit, EntrenamientoState>(
+      BlocConsumer<EntrenamientoCubit, EntrenamientoState>(
+        listenWhen: (antes, ahora) => !antes.falloGuardar && ahora.falloGuardar,
+        listener: (context, _) => ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context).comunErrorGuardar),
+          ),
+        ),
         builder: (context, state) => Scaffold(
           appBar: _BarraDia(state: state),
           body: switch (state.status) {
@@ -111,6 +119,7 @@ class _Contenido extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final cubit = context.read<EntrenamientoCubit>();
     final resumen = _resumen(l10n);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -145,10 +154,27 @@ class _Contenido extends StatelessWidget {
               : ListView(
                   padding: const EdgeInsets.all(Dimens.separacion),
                   children: [
-                    for (final realizado in state.ejercicios)
+                    for (final (i, realizado) in state.ejercicios.indexed)
                       TarjetaEjercicio(
+                        key: ValueKey(state.clavesEjercicio[i]),
                         realizado: realizado,
                         unidadPeso: state.unidadPeso,
+                        ultimaVez: state.ultimasVeces[realizado.ejercicio.id],
+                        clavesSerie: state.clavesSerie[i],
+                        errorEn: (serie) => state.errorEn(i, serie),
+                        puedeAnadirSerie: state.puedeAnadirSerie(i),
+                        onValores: (serie, {required peso, required reps}) =>
+                            cubit.cambiarValores(
+                              i,
+                              serie,
+                              peso: peso,
+                              reps: reps,
+                            ),
+                        onHecha: (serie, {required hecha}) =>
+                            cubit.marcar(i, serie, hecha: hecha),
+                        onQuitarSerie: (serie) => cubit.quitarSerie(i, serie),
+                        onAnadirSerie: () => cubit.anadirSerie(i),
+                        onQuitar: () => cubit.quitarEjercicio(i),
                       ),
                     const _AnadirEjercicio(),
                   ],
@@ -199,19 +225,34 @@ class _SinEjercicios extends StatelessWidget {
   }
 }
 
-/// Botón Añadir ejercicio. Se activa en la tarea T8 de la spec 003.
+/// Botón Añadir ejercicio: abre el selector de ejercicios y añade el
+/// elegido al final (RF-20). Se desactiva con 20 ejercicios.
 class _AnadirEjercicio extends StatelessWidget {
   const _AnadirEjercicio();
 
+  Future<void> _anadir(BuildContext context) async {
+    final cubit = context.read<EntrenamientoCubit>();
+    final elegido = await Navigator.of(context)
+        .pushNamed<Ejercicio>(RouteNames.selectorEjercicio);
+    if (elegido != null && !cubit.isClosed) {
+      await cubit.anadirEjercicio(elegido);
+    }
+  }
+
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.all(Dimens.separacion),
-    child: Center(
-      child: FilledButton.icon(
-        onPressed: null,
-        icon: const Icon(Icons.add),
-        label: Text(AppLocalizations.of(context).diaRutinaAnadir),
+  Widget build(BuildContext context) {
+    final puede = context.select(
+      (EntrenamientoCubit c) => c.state.puedeAnadirEjercicio,
+    );
+    return Padding(
+      padding: const EdgeInsets.all(Dimens.separacion),
+      child: Center(
+        child: FilledButton.icon(
+          onPressed: puede ? () => _anadir(context) : null,
+          icon: const Icon(Icons.add),
+          label: Text(AppLocalizations.of(context).diaRutinaAnadir),
+        ),
       ),
-    ),
-  );
+    );
+  }
 }

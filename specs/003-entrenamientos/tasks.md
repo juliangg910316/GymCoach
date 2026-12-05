@@ -39,22 +39,22 @@ Spec: `spec.md` (aprobada) · Plan: `plan.md` (aprobado). Cada tarea empieza con
 
 ## Bloque B — Registrar el entrenamiento
 
-- [ ] **T6. Cubit: registrar las series con guardado automático.** RF-9, RF-12–RF-19, RF-26, RF-30
+- [x] **T6. Cubit: registrar las series con guardado automático.** RF-9, RF-12–RF-19, RF-26, RF-30
   - `marcar`, `cambiarPeso`, `cambiarReps`, `anadirSerie`, `quitarSerie` y `_guardar` encadenado (plan §4.5, D-3, D-9), con errores por serie y `falloGuardar`; claves locales estables (D-8).
   - Tests: `entrenamiento_cubit_test.dart` (amplía): el primer cambio guarda todo lo previsto; marcar guarda y el día pasa a entrenado; desmarcar conserva valores; peso `100` en lb → 45,36; reps no válidas no guardan y bloquean marcar; peso vacío → 0; añadir serie (copia la última, tope 10); no se quita una serie hecha; guardados en orden; error al marcar (no queda hecha) y al escribir (se conserva).
   - Hecho cuando: esos tests pasan.
 
-- [ ] **T7. Pantalla: series interactivas.** RF-11–RF-19, RF-30, RNF-2
+- [x] **T7. Pantalla: series interactivas.** RF-11–RF-19, RF-30, RNF-2
   - `FilaSerie` con campos de peso (teclado decimal, símbolo de la unidad) y reps (numérico), `Checkbox` (desactivado con errores) y quitar (solo sin hacer); **Añadir serie** (desactivado con 10); `SnackBar` del error de guardado; etiquetas de accesibilidad y textos en los ARB.
   - Tests: `entrenamiento_screen_test.dart` (amplía): 4 toques marcan 4 series y aparece **Entrenado**; "Entre 1 y 100" junto al campo y el `Checkbox` desactivado; peso en lb; **Añadir serie** y su tope; quitar solo en series sin hacer; `SnackBar` al fallar el guardado.
   - Hecho cuando: esos tests pasan.
 
-- [ ] **T8. Añadir y quitar ejercicios.** RF-20–RF-23
+- [x] **T8. Añadir y quitar ejercicios.** RF-20–RF-23
   - Cubit: `anadirEjercicio` (3 × 10, sin peso, tope 20, pide su última vez) y `quitarEjercicio`. Pantalla: **Añadir ejercicio** abre el selector existente; menú **Quitar ejercicio** con confirmación si tiene series hechas; vacío guardado con su mensaje. ARB.
   - Tests: Cubit (añadir, tope 20, mismo ejercicio dos veces, quitar y quedar vacío sin volver a lo previsto); pantalla (añadir desde un selector de prueba, confirmación con el nombre, quitar sin preguntar si no hay series hechas, **Añadir ejercicio** desactivado con 20).
   - Hecho cuando: esos tests pasan.
 
-- [ ] **T9. La última vez.** RF-24, RF-25
+- [x] **T9. La última vez.** RF-24, RF-25
   - `formatearFechaCorta`; línea "La última vez ({fecha}): …" en `TarjetaEjercicio` (peso con la unidad, `× reps` con peso 0, separadas por ` · `); ARB.
   - Tests: `formatters_test.dart` (fecha corta en es/pt/en); `entrenamiento_screen_test.dart`: "La última vez (12 ene): 60 kg × 8 · …" en es y "Last time (Jan 12): …" en en, `× 12` con peso 0, sin línea si no hay última vez.
   - Hecho cuando: los tests pasan y `flutter build apk --debug` compila.

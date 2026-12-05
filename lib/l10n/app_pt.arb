@@ -137,5 +137,14 @@
   "hoySinEjercicios": "Não há exercícios neste treino.",
   "hoyColSerie": "Série",
   "hoyColPeso": "Peso",
-  "hoyColReps": "Reps"
+  "hoyColReps": "Reps",
+  "hoyAnadirSerie": "Adicionar série",
+  "hoySerieHecha": "Série {n} feita",
+  "hoyQuitarSerie": "Remover série {n}",
+  "hoyQuitarEjercicio": "Remover exercício",
+  "hoyConfirmarQuitar": "Remover \"{ejercicio}\" e as séries feitas?",
+  "hoyQuitar": "Remover",
+  "hoyUltimaVez": "Da última vez ({fecha}): {series}",
+  "hoySerieConPeso": "{peso} × {reps}",
+  "hoySerieSoloReps": "× {reps}"
 }

@@ -137,5 +137,14 @@
   "hoySinEjercicios": "There are no exercises in this workout.",
   "hoyColSerie": "Set",
   "hoyColPeso": "Weight",
-  "hoyColReps": "Reps"
+  "hoyColReps": "Reps",
+  "hoyAnadirSerie": "Add set",
+  "hoySerieHecha": "Set {n} done",
+  "hoyQuitarSerie": "Remove set {n}",
+  "hoyQuitarEjercicio": "Remove exercise",
+  "hoyConfirmarQuitar": "Remove \"{ejercicio}\" and its completed sets?",
+  "hoyQuitar": "Remove",
+  "hoyUltimaVez": "Last time ({fecha}): {series}",
+  "hoySerieConPeso": "{peso} × {reps}",
+  "hoySerieSoloReps": "× {reps}"
 }

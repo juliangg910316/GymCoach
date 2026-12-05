@@ -458,4 +458,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hoyColReps => 'Reps';
+
+  @override
+  String get hoyAnadirSerie => 'Add set';
+
+  @override
+  String hoySerieHecha(int n) {
+    return 'Set $n done';
+  }
+
+  @override
+  String hoyQuitarSerie(int n) {
+    return 'Remove set $n';
+  }
+
+  @override
+  String get hoyQuitarEjercicio => 'Remove exercise';
+
+  @override
+  String hoyConfirmarQuitar(String ejercicio) {
+    return 'Remove \"$ejercicio\" and its completed sets?';
+  }
+
+  @override
+  String get hoyQuitar => 'Remove';
+
+  @override
+  String hoyUltimaVez(String fecha, String series) {
+    return 'Last time ($fecha): $series';
+  }
+
+  @override
+  String hoySerieConPeso(String peso, int reps) {
+    return '$peso × $reps';
+  }
+
+  @override
+  String hoySerieSoloReps(int reps) {
+    return '× $reps';
+  }
 }

@@ -927,6 +927,60 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Reps'**
   String get hoyColReps;
+
+  /// No description provided for @hoyAnadirSerie.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir serie'**
+  String get hoyAnadirSerie;
+
+  /// Etiqueta de accesibilidad de la casilla de una serie.
+  ///
+  /// In es, this message translates to:
+  /// **'Serie {n} hecha'**
+  String hoySerieHecha(int n);
+
+  /// No description provided for @hoyQuitarSerie.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar serie {n}'**
+  String hoyQuitarSerie(int n);
+
+  /// No description provided for @hoyQuitarEjercicio.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar ejercicio'**
+  String get hoyQuitarEjercicio;
+
+  /// No description provided for @hoyConfirmarQuitar.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Quitar «{ejercicio}» y sus series hechas?'**
+  String hoyConfirmarQuitar(String ejercicio);
+
+  /// No description provided for @hoyQuitar.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar'**
+  String get hoyQuitar;
+
+  /// Fecha corta ya formateada y series ya formateadas (p. ej. «60 kg × 8 · 57,5 kg × 7»).
+  ///
+  /// In es, this message translates to:
+  /// **'La última vez ({fecha}): {series}'**
+  String hoyUltimaVez(String fecha, String series);
+
+  /// Una serie hecha: peso ya formateado con su unidad y repeticiones.
+  ///
+  /// In es, this message translates to:
+  /// **'{peso} × {reps}'**
+  String hoySerieConPeso(String peso, int reps);
+
+  /// Una serie hecha con peso 0 (peso corporal).
+  ///
+  /// In es, this message translates to:
+  /// **'× {reps}'**
+  String hoySerieSoloReps(int reps);
 }
 
 class _AppLocalizationsDelegate

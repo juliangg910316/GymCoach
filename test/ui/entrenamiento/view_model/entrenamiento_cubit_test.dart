@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_coach/domain/fechas.dart';
 import 'package:gym_coach/domain/models/ejercicio.dart';
@@ -7,6 +9,7 @@ import 'package:gym_coach/domain/models/preferencias.dart';
 import 'package:gym_coach/domain/models/rutina.dart';
 import 'package:gym_coach/domain/models/tipo_rutina.dart';
 import 'package:gym_coach/domain/models/unidades.dart';
+import 'package:gym_coach/domain/validaciones_entrenamiento.dart';
 import 'package:gym_coach/ui/entrenamiento/view_model/entrenamiento_cubit.dart';
 import 'package:gym_coach/ui/entrenamiento/view_model/entrenamiento_state.dart';
 
@@ -203,5 +206,229 @@ void main() {
       await cubit.close();
     }
     crear();
+  });
+
+  group('registrar series', () {
+    Future<void> hoyConPrevisto({UnidadPeso unidad = UnidadPeso.kg}) async {
+      crear(rutina);
+      preferencias.preferencias = Preferencias(unidadPeso: unidad);
+      await cubit.cargar();
+    }
+
+    List<Serie> series() => cubit.state.ejercicios.single.series;
+    Entrenamiento? enBd() => entrenamientos.guardados[aTextoIso(jueves)];
+
+    test('el primer cambio guarda todo lo previsto', () async {
+      await hoyConPrevisto();
+      await cubit.marcar(0, 0, hecha: true);
+      expect(cubit.state.guardado, isTrue);
+      expect(cubit.state.entrenado, isTrue);
+      expect(series().first.hecha, isTrue);
+      final guardado = enBd();
+      expect(guardado?.ejercicios.single.series, hasLength(4));
+      expect(guardado?.ejercicios.single.series.first.hecha, isTrue);
+      expect(guardado?.ejercicios.single.series[1].pesoKg, 45.36);
+    });
+
+    test('desmarcar conserva peso y repeticiones', () async {
+      await hoyConPrevisto();
+      await cubit.marcar(0, 1, hecha: true);
+      await cubit.marcar(0, 1, hecha: false);
+      expect(series()[1], const Serie(pesoKg: 45.36, reps: 8));
+      expect(cubit.state.entrenado, isFalse);
+      expect(enBd()?.ejercicios.single.series[1].hecha, isFalse);
+    });
+
+    test('cambiar el peso en lb guarda en kg', () async {
+      await hoyConPrevisto(unidad: UnidadPeso.lb);
+      await cubit.cambiarValores(0, 0, peso: '110', reps: '8');
+      expect(series().first.pesoKg, 49.9);
+      expect(enBd()?.ejercicios.single.series.first.pesoKg, 49.9);
+    });
+
+    test('un peso vacío se guarda como 0', () async {
+      await hoyConPrevisto();
+      await cubit.cambiarValores(0, 2, peso: '', reps: '12');
+      expect(series()[2], const Serie(pesoKg: 0, reps: 12));
+    });
+
+    test('valores no válidos no se guardan y bloquean marcar', () async {
+      await hoyConPrevisto();
+      await cubit.cambiarValores(0, 0, peso: '45,36', reps: '0');
+      expect(cubit.state.errorEn(0, 0), const SerieConErrores(errorReps: true));
+      expect(entrenamientos.llamadasGuardar, isEmpty);
+      expect(series().first.reps, 8);
+
+      await cubit.marcar(0, 0, hecha: true);
+      expect(series().first.hecha, isFalse);
+      expect(entrenamientos.llamadasGuardar, isEmpty);
+
+      await cubit.cambiarValores(0, 0, peso: '45,36', reps: '9');
+      expect(cubit.state.errorEn(0, 0), isNull);
+      expect(series().first.reps, 9);
+      expect(entrenamientos.llamadasGuardar, hasLength(1));
+    });
+
+    test('los mismos valores no vuelven a guardar', () async {
+      await hoyConPrevisto();
+      await cubit.cambiarValores(0, 0, peso: '45,36', reps: '8');
+      expect(entrenamientos.llamadasGuardar, isEmpty);
+    });
+
+    test('añadir serie copia la última, hasta 10', () async {
+      await hoyConPrevisto();
+      await cubit.cambiarValores(0, 3, peso: '50', reps: '6');
+      await cubit.marcar(0, 3, hecha: true);
+      await cubit.anadirSerie(0);
+      expect(series(), hasLength(5));
+      expect(series().last, const Serie(pesoKg: 50, reps: 6));
+      expect(enBd()?.ejercicios.single.series, hasLength(5));
+
+      for (var i = 0; i < 10; i++) {
+        await cubit.anadirSerie(0);
+      }
+      expect(series(), hasLength(10));
+      expect(cubit.state.puedeAnadirSerie(0), isFalse);
+    });
+
+    test('se quita una serie sin hacer, pero no una hecha', () async {
+      await hoyConPrevisto();
+      await cubit.marcar(0, 0, hecha: true);
+      await cubit.quitarSerie(0, 0);
+      expect(series(), hasLength(4));
+      await cubit.quitarSerie(0, 3);
+      expect(series(), hasLength(3));
+      expect(enBd()?.ejercicios.single.series, hasLength(3));
+    });
+
+    test('las claves de las series se conservan al quitar una', () async {
+      await hoyConPrevisto();
+      final claves = cubit.state.clavesSerie.single;
+      await cubit.quitarSerie(0, 1);
+      expect(cubit.state.clavesSerie.single, [claves[0], claves[2], claves[3]]);
+    });
+
+    test('los guardados van en orden: uno no empieza hasta que acaba el '
+        'anterior', () async {
+      await hoyConPrevisto();
+      final primero = Completer<void>();
+      entrenamientos.retrasoGuardar = primero.future;
+      final a = cubit.cambiarValores(0, 0, peso: '50', reps: '8');
+      final b = cubit.cambiarValores(0, 0, peso: '55', reps: '8');
+      await Future<void>.delayed(Duration.zero);
+      expect(entrenamientos.llamadasGuardar, hasLength(1));
+      primero.complete();
+      await Future.wait([a, b]);
+      expect(entrenamientos.llamadasGuardar, hasLength(2));
+      expect(enBd()?.ejercicios.single.series.first.pesoKg, 55);
+    });
+
+    test('si falla el guardado al marcar, la serie no queda hecha', () async {
+      await hoyConPrevisto();
+      entrenamientos.fallarGuardar = true;
+      await cubit.marcar(0, 0, hecha: true);
+      expect(series().first.hecha, isFalse);
+      expect(cubit.state.falloGuardar, isTrue);
+      expect(cubit.state.guardado, isFalse);
+    });
+
+    test('si falla el guardado al escribir, se conserva y se reintenta con '
+        'el siguiente cambio', () async {
+      await hoyConPrevisto();
+      entrenamientos.fallarGuardar = true;
+      await cubit.cambiarValores(0, 0, peso: '45,36', reps: '12');
+      expect(series().first.reps, 12);
+      expect(cubit.state.falloGuardar, isTrue);
+
+      entrenamientos.fallarGuardar = false;
+      await cubit.marcar(0, 1, hecha: true);
+      expect(cubit.state.falloGuardar, isFalse);
+      expect(enBd()?.ejercicios.single.series.first.reps, 12);
+    });
+
+    test(
+      'un guardado que termina tras cambiar de día no toca el día nuevo',
+      () async {
+        await hoyConPrevisto();
+        final lento = Completer<void>();
+        entrenamientos.retrasoGuardar = lento.future;
+        final marcado = cubit.marcar(0, 0, hecha: true);
+        await cubit.irA(miercoles);
+        lento.complete();
+        await marcado;
+        expect(cubit.state.dia, miercoles);
+        expect(cubit.state.ejercicios, isEmpty);
+        expect(enBd()?.ejercicios.single.series.first.hecha, isTrue);
+      },
+    );
+  });
+
+  group('añadir y quitar ejercicios', () {
+    Entrenamiento? enBd() => entrenamientos.guardados[aTextoIso(jueves)];
+
+    test('añadir: al final, 3 series de 10 sin peso, y se guarda', () async {
+      crear(rutina);
+      await cubit.cargar();
+      await cubit.anadirEjercicio(sentadilla);
+      final ultimo = cubit.state.ejercicios.last;
+      expect(ultimo.ejercicio, sentadilla);
+      expect(ultimo.series, List.filled(3, const Serie(reps: 10)));
+      expect(cubit.state.clavesSerie.last, hasLength(3));
+      expect(cubit.state.guardado, isTrue);
+      expect(enBd()?.ejercicios, hasLength(2));
+    });
+
+    test('añadir en un día de descanso o sin rutina', () async {
+      crear();
+      await cubit.cargar();
+      await cubit.anadirEjercicio(banca);
+      expect(cubit.state.ejercicios.single.ejercicio, banca);
+      expect(enBd()?.ejercicios.single.series, hasLength(3));
+    });
+
+    test('el mismo ejercicio dos veces y como mucho 20', () async {
+      crear();
+      await cubit.cargar();
+      for (var i = 0; i < 22; i++) {
+        await cubit.anadirEjercicio(banca);
+      }
+      expect(cubit.state.ejercicios, hasLength(20));
+      expect(cubit.state.puedeAnadirEjercicio, isFalse);
+      expect(cubit.state.clavesEjercicio.toSet(), hasLength(20));
+    });
+
+    test('añadir pide la última vez del ejercicio', () async {
+      crear(rutina);
+      entrenamientos.guardados['2026-01-12'] = Entrenamiento(
+        dia: DateTime(2026, 1, 12),
+        ejercicios: const [
+          EjercicioRealizado(
+            ejercicio: sentadilla,
+            series: [Serie(pesoKg: 100, reps: 5, hecha: true)],
+          ),
+        ],
+      );
+      await cubit.cargar();
+      expect(cubit.state.ultimasVeces.containsKey(sentadilla.id), isFalse);
+      await cubit.anadirEjercicio(sentadilla);
+      expect(
+        cubit.state.ultimasVeces[sentadilla.id]?.dia,
+        DateTime(2026, 1, 12),
+      );
+    });
+
+    test('quitar el último deja el día guardado y vacío', () async {
+      crear(rutina);
+      await cubit.cargar();
+      await cubit.marcar(0, 0, hecha: true);
+      await cubit.quitarEjercicio(0);
+      expect(cubit.state.ejercicios, isEmpty);
+      expect(cubit.state.clavesEjercicio, isEmpty);
+      expect(enBd(), Entrenamiento(dia: jueves));
+      // Al recargar no vuelve lo previsto.
+      await cubit.cargar();
+      expect(cubit.state.ejercicios, isEmpty);
+      expect(cubit.state.guardado, isTrue);
+    });
   });
 }

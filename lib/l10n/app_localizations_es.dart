@@ -461,4 +461,43 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hoyColReps => 'Reps';
+
+  @override
+  String get hoyAnadirSerie => 'Añadir serie';
+
+  @override
+  String hoySerieHecha(int n) {
+    return 'Serie $n hecha';
+  }
+
+  @override
+  String hoyQuitarSerie(int n) {
+    return 'Quitar serie $n';
+  }
+
+  @override
+  String get hoyQuitarEjercicio => 'Quitar ejercicio';
+
+  @override
+  String hoyConfirmarQuitar(String ejercicio) {
+    return '¿Quitar «$ejercicio» y sus series hechas?';
+  }
+
+  @override
+  String get hoyQuitar => 'Quitar';
+
+  @override
+  String hoyUltimaVez(String fecha, String series) {
+    return 'La última vez ($fecha): $series';
+  }
+
+  @override
+  String hoySerieConPeso(String peso, int reps) {
+    return '$peso × $reps';
+  }
+
+  @override
+  String hoySerieSoloReps(int reps) {
+    return '× $reps';
+  }
 }

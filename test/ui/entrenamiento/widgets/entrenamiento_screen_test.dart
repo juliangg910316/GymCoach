@@ -62,6 +62,7 @@ void main() {
   Future<void> abrir(
     WidgetTester tester, {
     Locale locale = const Locale('es'),
+    Ejercicio? alElegir,
   }) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.5;
@@ -78,6 +79,16 @@ void main() {
           child: const EntrenamientoScreen(),
         ),
         locale: locale,
+        // Selector de prueba: un botón que devuelve [alElegir].
+        onGenerateRoute: (settings) => MaterialPageRoute<Ejercicio>(
+          settings: settings,
+          builder: (context) => Scaffold(
+            body: TextButton(
+              onPressed: () => Navigator.of(context).pop(alElegir),
+              child: const Text('Elegir'),
+            ),
+          ),
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -194,5 +205,267 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Rest day'), findsOneWidget);
     expect(find.widgetWithText(TextButton, 'Today'), findsOneWidget);
+  });
+
+  group('registrar series', () {
+    Finder casillas() => find.byType(Checkbox);
+    Finder campo(int fila, {required bool peso}) =>
+        find.byType(TextField).at(fila * 2 + (peso ? 0 : 1));
+    Entrenamiento? enBd() => entrenamientos.guardados[aTextoIso(jueves)];
+
+    testWidgets('4 toques marcan 4 series y el día queda Entrenado', (
+      tester,
+    ) async {
+      await abrir(tester);
+      for (var i = 0; i < 4; i++) {
+        await tester.tap(casillas().at(i));
+        await tester.pumpAndSettle();
+      }
+      expect(find.text('Entrenado'), findsOneWidget);
+      expect(enBd()?.ejercicios.single.series.every((s) => s.hecha), isTrue);
+      expect(
+        tester.widgetList<Checkbox>(casillas()).every((c) => c.value ?? false),
+        isTrue,
+      );
+    });
+
+    testWidgets('reps no válidas: error junto al campo y no se puede marcar', (
+      tester,
+    ) async {
+      await abrir(tester);
+      await tester.enterText(campo(0, peso: false), '0');
+      await tester.pumpAndSettle();
+      expect(find.text('Entre 1 y 100'), findsOneWidget);
+      expect(tester.widget<Checkbox>(casillas().first).onChanged, isNull);
+      expect(entrenamientos.llamadasGuardar, isEmpty);
+
+      await tester.enterText(campo(0, peso: false), '10');
+      await tester.pumpAndSettle();
+      expect(find.text('Entre 1 y 100'), findsNothing);
+      expect(enBd()?.ejercicios.single.series.first.reps, 10);
+    });
+
+    testWidgets('peso no válido', (tester) async {
+      await abrir(tester);
+      await tester.enterText(campo(1, peso: true), 'abc');
+      await tester.pumpAndSettle();
+      expect(find.text('Peso no válido'), findsOneWidget);
+    });
+
+    testWidgets('el peso se escribe en lb y se guarda en kg', (tester) async {
+      preferencias.preferencias = const Preferencias(unidadPeso: UnidadPeso.lb);
+      await abrir(tester);
+      await tester.enterText(campo(0, peso: true), '110');
+      await tester.pumpAndSettle();
+      expect(enBd()?.ejercicios.single.series.first.pesoKg, 49.9);
+      // El campo conserva lo escrito.
+      expect(find.widgetWithText(TextField, '110'), findsOneWidget);
+    });
+
+    testWidgets('Añadir serie copia la última y se desactiva con 10', (
+      tester,
+    ) async {
+      await abrir(tester);
+      await tester.tap(find.text('Añadir serie'));
+      await tester.pumpAndSettle();
+      expect(casillas(), findsNWidgets(5));
+      expect(find.widgetWithText(TextField, '45,36'), findsNWidgets(5));
+      for (var i = 0; i < 5; i++) {
+        await tester.ensureVisible(find.text('Añadir serie'));
+        await tester.tap(find.text('Añadir serie'));
+        await tester.pumpAndSettle();
+      }
+      expect(casillas(), findsNWidgets(10));
+      final boton = tester.widget<TextButton>(
+        find.widgetWithText(TextButton, 'Añadir serie'),
+      );
+      expect(boton.onPressed, isNull);
+    });
+
+    testWidgets('solo se quitan las series sin hacer', (tester) async {
+      await abrir(tester);
+      await tester.tap(casillas().first);
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Quitar serie 1'), findsNothing);
+      expect(find.byTooltip('Quitar serie 4'), findsOneWidget);
+      await tester.tap(find.byTooltip('Quitar serie 4'));
+      await tester.pumpAndSettle();
+      expect(casillas(), findsNWidgets(3));
+      expect(enBd()?.ejercicios.single.series, hasLength(3));
+    });
+
+    testWidgets('si falla el guardado avisa y la serie no queda hecha', (
+      tester,
+    ) async {
+      await abrir(tester);
+      entrenamientos.fallarGuardar = true;
+      await tester.tap(casillas().first);
+      await tester.pumpAndSettle();
+      expect(
+        find.text('No se pudo guardar. Inténtalo de nuevo.'),
+        findsOneWidget,
+      );
+      expect(tester.widget<Checkbox>(casillas().first).value, isFalse);
+    });
+  });
+
+  group('añadir y quitar ejercicios', () {
+    const sentadilla = Ejercicio.predefinido(
+      id: 2,
+      tipo: EjercicioPredefinido.sentadilla,
+    );
+
+    testWidgets('Añadir ejercicio abre el selector y lo añade al final', (
+      tester,
+    ) async {
+      await abrir(tester, alElegir: sentadilla);
+      await tester.ensureVisible(find.text('Añadir ejercicio'));
+      await tester.tap(find.text('Añadir ejercicio'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Elegir'));
+      await tester.pumpAndSettle();
+      expect(find.text('Sentadilla'), findsOneWidget);
+      expect(find.byType(Checkbox), findsNWidgets(7));
+    });
+
+    testWidgets('en un día de descanso también se puede añadir', (
+      tester,
+    ) async {
+      rutinas.rutina = null;
+      await abrir(tester, alElegir: sentadilla);
+      await tester.tap(find.text('Añadir ejercicio'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Elegir'));
+      await tester.pumpAndSettle();
+      expect(find.text('Sentadilla'), findsOneWidget);
+    });
+
+    testWidgets('volver del selector sin elegir no añade nada', (tester) async {
+      await abrir(tester);
+      await tester.ensureVisible(find.text('Añadir ejercicio'));
+      await tester.tap(find.text('Añadir ejercicio'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Elegir'));
+      await tester.pumpAndSettle();
+      expect(find.byType(Checkbox), findsNWidgets(4));
+      expect(entrenamientos.llamadasGuardar, isEmpty);
+    });
+
+    testWidgets('quitar un ejercicio sin series hechas no pregunta', (
+      tester,
+    ) async {
+      await abrir(tester);
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Quitar ejercicio'));
+      await tester.pumpAndSettle();
+      expect(find.text('Press de banca'), findsNothing);
+      expect(
+        find.text('No hay ejercicios en este entrenamiento.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('quitar uno con series hechas pide confirmación', (
+      tester,
+    ) async {
+      await abrir(tester);
+      await tester.tap(find.byType(Checkbox).first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Quitar ejercicio'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('¿Quitar «Press de banca» y sus series hechas?'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Cancelar'));
+      await tester.pumpAndSettle();
+      expect(find.text('Press de banca'), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Quitar ejercicio'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Quitar'));
+      await tester.pumpAndSettle();
+      expect(find.text('Press de banca'), findsNothing);
+    });
+
+    testWidgets('Añadir ejercicio se desactiva con 20', (tester) async {
+      entrenamientos.guardados[aTextoIso(jueves)] = Entrenamiento(
+        dia: jueves,
+        ejercicios: List.filled(
+          20,
+          const EjercicioRealizado(ejercicio: banca, series: [Serie(reps: 8)]),
+        ),
+      );
+      await abrir(tester);
+      await tester.scrollUntilVisible(
+        find.text('Añadir ejercicio'),
+        500,
+        scrollable: find.byType(Scrollable).first,
+      );
+      final boton = tester.widget<FilledButton>(
+        find.ancestor(
+          of: find.text('Añadir ejercicio'),
+          matching: find.byWidgetPredicate((w) => w is FilledButton),
+        ),
+      );
+      expect(boton.onPressed, isNull);
+    });
+  });
+
+  group('la última vez', () {
+    void historial(List<Serie> series) =>
+        entrenamientos.guardados['2026-01-12'] = Entrenamiento(
+          dia: DateTime(2026, 1, 12),
+          ejercicios: [EjercicioRealizado(ejercicio: banca, series: series)],
+        );
+
+    const tresSeries = [
+      Serie(pesoKg: 60, reps: 8, hecha: true),
+      Serie(pesoKg: 60, reps: 8, hecha: true),
+      Serie(pesoKg: 50, reps: 10),
+      Serie(pesoKg: 57.5, reps: 7, hecha: true),
+    ];
+
+    testWidgets('una línea con la fecha y las series hechas', (tester) async {
+      historial(tresSeries);
+      await abrir(tester);
+      expect(
+        find.text(
+          'La última vez (12 ene): 60 kg × 8 · 60 kg × 8 · 57,5 kg × 7',
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('en inglés y en lb', (tester) async {
+      historial(const [Serie(pesoKg: 45.36, reps: 8, hecha: true)]);
+      preferencias.preferencias = const Preferencias(unidadPeso: UnidadPeso.lb);
+      await abrir(tester, locale: const Locale('en'));
+      expect(find.text('Last time (Jan 12): 100 lb × 8'), findsOneWidget);
+    });
+
+    testWidgets('las series con peso 0 muestran solo las repeticiones', (
+      tester,
+    ) async {
+      historial(const [
+        Serie(pesoKg: 0, reps: 12, hecha: true),
+        Serie(pesoKg: 10, reps: 8, hecha: true),
+      ]);
+      await abrir(tester);
+      expect(
+        find.text('La última vez (12 ene): × 12 · 10 kg × 8'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('sin última vez no hay línea', (tester) async {
+      await abrir(tester);
+      expect(find.textContaining('La última vez'), findsNothing);
+    });
   });
 }

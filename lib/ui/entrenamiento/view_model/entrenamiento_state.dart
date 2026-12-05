@@ -9,6 +9,8 @@ import '../../../domain/models/entrenamiento.dart';
 import '../../../domain/models/rutina.dart';
 import '../../../domain/models/tipo_rutina.dart';
 import '../../../domain/models/unidades.dart';
+import '../../../domain/validaciones_entrenamiento.dart';
+import '../../../domain/validaciones_rutina.dart' show maxEjerciciosPorDia;
 
 part 'entrenamiento_state.freezed.dart';
 
@@ -45,6 +47,19 @@ abstract class EntrenamientoState with _$EntrenamientoState {
     /// La última vez de cada ejercicio del día, por id de ejercicio.
     @Default(<int, UltimaVez>{}) Map<int, UltimaVez> ultimasVeces,
     @Default(UnidadPeso.kg) UnidadPeso unidadPeso,
+
+    /// Clave local estable de cada ejercicio, en el orden de [ejercicios]
+    /// (no se guarda; sirve para las `Key` de los widgets, D-8).
+    @Default(<int>[]) List<int> clavesEjercicio,
+
+    /// Clave local estable de cada serie, por ejercicio.
+    @Default(<List<int>>[]) List<List<int>> clavesSerie,
+
+    /// Errores de las series con valores no válidos, por clave de serie.
+    @Default(<int, SerieConErrores>{}) Map<int, SerieConErrores> errores,
+
+    /// `true` si falló el último guardado (RF-30).
+    @Default(false) bool falloGuardar,
   }) = _EntrenamientoState;
 
   /// `true` si el día mostrado es hoy.
@@ -53,6 +68,18 @@ abstract class EntrenamientoState with _$EntrenamientoState {
   /// `true` si se puede pasar al día siguiente (RF-3).
   bool get puedeAvanzar =>
       dia != null && hoy != null && reglas.puedeAvanzar(dia!, hoy: hoy!);
+
+  /// Errores de la serie [serie] del ejercicio [ejercicio], o `null`.
+  SerieConErrores? errorEn(int ejercicio, int serie) =>
+      errores[clavesSerie[ejercicio][serie]];
+
+  /// `true` si al ejercicio [ejercicio] se le puede añadir una serie
+  /// (RF-18).
+  bool puedeAnadirSerie(int ejercicio) =>
+      ejercicios[ejercicio].series.length < reglas.maxSeriesPorEjercicio;
+
+  /// `true` si se puede añadir otro ejercicio al día (RF-20).
+  bool get puedeAnadirEjercicio => ejercicios.length < maxEjerciciosPorDia;
 
   /// `true` si el día mostrado tiene alguna serie hecha (RF-6).
   bool get entrenado =>
