@@ -1,5 +1,5 @@
 # Spec 003 — Entrenamientos
-Estado: aprobada
+Estado: implementada
 
 ## Contexto y objetivo
 
