@@ -27,6 +27,8 @@
 - `dart format` reindenta los tests: aplicar los reemplazos de texto después de formatear, no antes.
 - `valor(await repo.obtener())!` con `Result<T?>`: Dart infiere mal el genérico y da `null`; escribir `valor<Rutina?>(...)`.
 - drift: `.check(columna.isBetweenValues(...))` dentro del getter da el lint `recursive_getters`; usar `customConstraints` de la tabla.
+- Widget tests: tras `enterText`, `tester.pump()` antes de `handlePopRoute()`, o `PopScope` aún no tiene el `canPop` nuevo. No volver a montar la app en el mismo test (el navegador conserva la ruta abierta).
+- `ReorderableListView`: la fila que se arrastra se dibuja en el Overlay, fuera del `BlocProvider`; no hacer `context.read` en la fila, pasarle callbacks. Probar el arrastre en un widget test (`startGesture` + `kLongPressTimeout`).
 - Widget tests con listas largas: la pantalla de prueba es 800×600; agrandar `tester.view.physicalSize` (y `addTearDown(tester.view.reset)`).
 - (Heredado de Rueda Viva) RC-3 incluye los textos propios de Flutter/Material: hace falta `flutter_localizations`, no solo `intl`.
 - (Heredado de Rueda Viva) No controlar el móvil con `adb shell input`; las comprobaciones interactivas las hace el autor.
@@ -34,6 +36,6 @@
 ## Próximos pasos
 - [x] Aprobar `docs/constitution.md` y `docs/ESPECIFICACION.md` (2026-12-04).
 - [x] Spec 001 — ejercicios y ajustes, implementada (2026-12-04).
-- [ ] Spec 002 — spec, plan y tareas **aprobados** (2026-12-04/05). **Bloque A (T1–T7) implementado** (2026-12-05): 197 tests en verde, analyze limpio, APK debug compila; ⏸ de T7 confirmado por el autor (migración v1→v2 correcta en su móvil). Siguiente: bloque B (T8–T10: selector, día de la rutina, ⏸ final). `_usado()` ya consulta `ejercicios_planificados` (archivado real de RF-23 de la 001, con test). Desvíos menores del plan: `TipoRutina` en `domain/models/tipo_rutina.dart`; `semanaInicialDelSelector(inicio, tipo, hoy)`; `sumarDias` en `fechas.dart`; CHECK de las tablas como `customConstraints`; errores de nombre de rutina reutilizan `ejercicioFormErrorNombre*`.
+- [ ] Spec 002 — spec, plan y tareas **aprobados** (2026-12-04/05). **Bloque A (T1–T7) implementado** (2026-12-05): 197 tests en verde, analyze limpio, APK debug compila; ⏸ de T7 confirmado por el autor (migración v1→v2 correcta en su móvil). **Bloque B (T8–T10) implementado** (2026-12-05): 228 tests en verde, analyze limpio, APK debug compila; ⏸ final de T10 confirmado por el autor tras corregir el arrastre (229 tests). Siguiente: `/sdd-validate 002-rutinas`. `_usado()` ya consulta `ejercicios_planificados` (archivado real de RF-23 de la 001, con test). Desvíos menores del plan: `TipoRutina` en `domain/models/tipo_rutina.dart`; `semanaInicialDelSelector(inicio, tipo, hoy)`; `sumarDias` en `fechas.dart`; CHECK de las tablas como `customConstraints`; errores de nombre de rutina y de día reutilizan `ejercicioFormErrorNombre*`; nuevas ayudas `nombreEjercicio` (textos_dominio) y `formatearPesoEditable` (2 decimales, para el diálogo); `CatalogoEjercicios` con `tocarPredefinidos`.
 - [ ] Specs 002–009 (ver `docs/ESPECIFICACION.md`, sección 7).
 - [ ] Antes de la 008: crear el proyecto de Supabase y la API key de Claude (y de Gemini) siguiendo `docs/setup/supabase-y-ia.md`.

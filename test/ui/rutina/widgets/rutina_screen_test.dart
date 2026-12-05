@@ -294,4 +294,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Fuerza'), findsOneWidget);
   });
+
+  testWidgets('tocar un día abre su pantalla y al volver recarga', (
+    tester,
+  ) async {
+    await abrir(tester, inicial: rutina());
+    await tester.tap(find.text('Jueves'));
+    await tester.pumpAndSettle();
+    expect(rutas.single.name, RouteNames.diaRutina);
+    expect(rutas.single.arguments, (semana: 4, diaSemana: DateTime.thursday));
+
+    final cargas = repo.vecesObtenido;
+    await volver(tester);
+    expect(repo.vecesObtenido, cargas + 1);
+  });
 }

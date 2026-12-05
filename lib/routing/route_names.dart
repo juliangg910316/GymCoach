@@ -11,4 +11,10 @@ abstract final class RouteNames {
 
   /// Formulario de rutina. Argumento: `bool` (`true` = editar la actual).
   static const rutinaForm = '/rutina/formulario';
+
+  /// Selector de ejercicios. Devuelve el `Ejercicio` elegido o `null`.
+  static const selectorEjercicio = '/ejercicio/elegir';
+
+  /// Día de la rutina. Argumento: `({int semana, int diaSemana})`.
+  static const diaRutina = '/rutina/dia';
 }

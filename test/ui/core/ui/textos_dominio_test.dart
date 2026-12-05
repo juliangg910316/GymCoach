@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_coach/domain/models/ejercicio_predefinido.dart';
+import 'package:gym_coach/domain/models/ejercicio.dart';
 import 'package:gym_coach/domain/models/grupo_muscular.dart';
 import 'package:gym_coach/domain/models/tipo_rutina.dart';
 import 'package:gym_coach/domain/texto.dart';
@@ -75,5 +76,30 @@ void main() {
     expect(nombreDiaSemana(en, 7), 'Sunday');
     expect(nombreTipoRutina(es, TipoRutina.mensual), 'Mensual (4 semanas)');
     expect(nombreTipoRutina(en, TipoRutina.semanal), 'Weekly');
+  });
+
+  test('nombreEjercicio: predefinido traducido y propio tal cual', () {
+    final pt = lookupAppLocalizations(const Locale('pt'));
+    expect(
+      nombreEjercicio(
+        pt,
+        const Ejercicio.predefinido(
+          id: 1,
+          tipo: EjercicioPredefinido.pressBanca,
+        ),
+      ),
+      'Supino reto',
+    );
+    expect(
+      nombreEjercicio(
+        pt,
+        const Ejercicio.propio(
+          id: 2,
+          nombre: 'Remo T',
+          grupo: GrupoMuscular.espalda,
+        ),
+      ),
+      'Remo T',
+    );
   });
 }

@@ -43,4 +43,11 @@ void main() {
     expect(formatearFecha(lunes, 'es'), contains('diciembre'));
     expect(formatearFecha(lunes, 'en'), contains('December'));
   });
+
+  test('peso editable: número en la unidad, hasta 2 decimales', () {
+    expect(formatearPesoEditable(45.36, UnidadPeso.kg, 'es'), '45,36');
+    expect(formatearPesoEditable(45.36, UnidadPeso.lb, 'es'), '100');
+    expect(formatearPesoEditable(60, UnidadPeso.kg, 'en'), '60');
+    expect(formatearPesoEditable(22.5, UnidadPeso.kg, 'en'), '22.5');
+  });
 }

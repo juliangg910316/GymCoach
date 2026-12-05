@@ -354,6 +354,14 @@ class _FilaDia extends StatelessWidget {
         DiaRutina(nombre: final nombre?) => '$nombre · $numero',
         _ => numero,
       }),
+      // Abre la pantalla del día y recarga la pestaña al volver.
+      onTap: () => _volverYRecargar(
+        context,
+        Navigator.of(context).pushNamed(
+          RouteNames.diaRutina,
+          arguments: (semana: dia.semana, diaSemana: dia.diaSemana),
+        ),
+      ),
       trailing: esHoy
           ? Text(
               l10n.rutinaHoy,

@@ -5,7 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../config/dependencies.dart';
+import '../domain/models/ejercicio.dart';
 import '../ui/ajustes/view_model/ajustes_cubit.dart';
+import '../ui/dia_rutina/view_model/dia_rutina_cubit.dart';
+import '../ui/dia_rutina/widgets/dia_rutina_screen.dart';
 import '../ui/ejercicio_form/view_model/ejercicio_form_cubit.dart';
 import '../ui/ejercicio_form/widgets/ejercicio_form_screen.dart';
 import '../ui/ejercicios/view_model/ejercicios_cubit.dart';
@@ -13,6 +16,7 @@ import '../ui/home/widgets/home_screen.dart';
 import '../ui/rutina/view_model/rutina_cubit.dart';
 import '../ui/rutina_form/view_model/rutina_form_cubit.dart';
 import '../ui/rutina_form/widgets/rutina_form_screen.dart';
+import '../ui/selector_ejercicio/widgets/selector_ejercicio_screen.dart';
 import 'route_names.dart';
 
 /// Router de rutas nombradas nativas.
@@ -50,6 +54,26 @@ abstract final class AppRouter {
               child: RutinaFormScreen(editar: editar),
             );
           },
+        ),
+        RouteNames.diaRutina => MaterialPageRoute(
+          settings: settings,
+          builder: (_) {
+            final (:semana, :diaSemana) =
+                settings.arguments! as ({int semana, int diaSemana});
+            return BlocProvider(
+              create: (_) =>
+                  getIt<DiaRutinaCubit>()
+                    ..cargar(semana: semana, diaSemana: diaSemana),
+              child: DiaRutinaScreen(semana: semana, diaSemana: diaSemana),
+            );
+          },
+        ),
+        RouteNames.selectorEjercicio => MaterialPageRoute<Ejercicio>(
+          settings: settings,
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<EjerciciosCubit>()..cargar(),
+            child: const SelectorEjercicioScreen(),
+          ),
         ),
         _ => null,
       };

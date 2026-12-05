@@ -29,6 +29,16 @@ String formatearMedida(double cm, UnidadMedida unidad, String locale) {
   return '${_numero(desdeCm(cm, unidad), locale)} $simbolo';
 }
 
+/// Peso guardado en [kg] como número en [unidad], sin símbolo y con hasta
+/// 2 decimales, para rellenar un campo editable (`45,36`, `100`).
+String formatearPesoEditable(double kg, UnidadPeso unidad, String locale) {
+  final formato = NumberFormat.decimalPattern(locale)
+    ..minimumFractionDigits = 0
+    ..maximumFractionDigits = 2
+    ..turnOffGrouping();
+  return formato.format(redondear(desdeKg(kg, unidad), 2));
+}
+
 String _numero(double valor, String locale) {
   final formato = NumberFormat.decimalPattern(locale)
     ..minimumFractionDigits = 0

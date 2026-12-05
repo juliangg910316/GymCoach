@@ -17,6 +17,7 @@
 | 2026-12-04 | 001 | A | T1–T8 (8) | No | 81 en verde; analyze sin avisos | 0 (confirmado por el autor) | Dos fallos de test corregidos dentro del bloque (espera del stream en el test del Cubit). Desvíos menores del plan, ver la entrega del bloque |
 | 2026-12-04 | 001 | B | T9–T10 (2) | No | 107 en verde; analyze sin avisos | 0 (confirmado por el autor) | Un fallo de test resuelto dentro del bloque (`pageBack` no encuentra el botón de volver; se usa el botón atrás del sistema) |
 | 2026-12-05 | 002 | A | T1–T7 (7) | No | 197 en verde; analyze sin avisos; APK debug compila | 0 (confirmado por el autor) | Fallos resueltos dentro del bloque: inferencia del genérico en un helper de test, lint `recursive_getters` con los CHECK de drift (pasados a `customConstraints`), dos tests mal planteados (borrar sin días, lista fuera de la pantalla de prueba). Desvíos menores del plan, ver la entrega |
+| 2026-12-05 | 002 | B | T8–T10 (3) | No | 228 en verde; analyze sin avisos; APK debug compila | 1 (corregido y confirmado por el autor): la app se cerraba al mantener pulsado un ejercicio para reordenarlo (la fila arrastrada leía el Cubit desde el Overlay). Corregido con un test que arrastra | Dos fallos de test resueltos dentro del bloque (montar la app dos veces en un test; falta de `pump()` antes de volver con `PopScope`). Dos ayudas pequeñas no previstas en el plan (`nombreEjercicio`, `formatearPesoEditable`) |
 
 ## Conclusiones
 

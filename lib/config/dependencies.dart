@@ -14,6 +14,7 @@ import '../data/repositories/rutina_repository.dart';
 import '../data/repositories/rutina_repository_drift.dart';
 import '../data/services/database/app_database.dart';
 import '../ui/ajustes/view_model/ajustes_cubit.dart';
+import '../ui/dia_rutina/view_model/dia_rutina_cubit.dart';
 import '../ui/ejercicio_form/view_model/ejercicio_form_cubit.dart';
 import '../ui/ejercicios/view_model/ejercicios_cubit.dart';
 import '../ui/rutina/view_model/rutina_cubit.dart';
@@ -55,5 +56,11 @@ void setupDependencies() {
     ..registerFactory<RutinaCubit>(() => RutinaCubit(rutinaRepository: getIt()))
     ..registerFactory<RutinaFormCubit>(
       () => RutinaFormCubit(rutinaRepository: getIt()),
+    )
+    ..registerFactory<DiaRutinaCubit>(
+      () => DiaRutinaCubit(
+        rutinaRepository: getIt(),
+        preferenciasRepository: getIt(),
+      ),
     );
 }

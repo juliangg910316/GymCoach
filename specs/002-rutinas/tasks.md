@@ -51,17 +51,17 @@ Spec: `spec.md` (aprobada) · Plan: `plan.md` (aprobado). Cada tarea empieza con
 
 ## Bloque B — Días de la rutina: ejercicios planificados
 
-- [ ] **T8. Selector de ejercicios (catálogo reutilizable).** RF-14, RF-28
+- [x] **T8. Selector de ejercicios (catálogo reutilizable).** RF-14, RF-28
   - Extraer `CatalogoEjercicios` de `EjerciciosScreen` sin cambiar su comportamiento, y crear `SelectorEjercicioScreen` (tocar un ejercicio lo devuelve) con su ruta `/ejercicio/elegir`.
   - Tests: `test/ui/selector_ejercicio/widgets/selector_ejercicio_screen_test.dart` (catálogo sin archivados, búsqueda, tocar un predefinido o un propio lo devuelve). Los tests de `ejercicios_screen_test.dart` de la spec 001 siguen pasando sin cambios.
   - Hecho cuando: los tests nuevos y los de la 001 pasan.
 
-- [ ] **T9. Cubit del día de la rutina.** RF-13, RF-15, RF-16, RF-17, RF-18, RF-19, RF-20, RF-21, RF-29
+- [x] **T9. Cubit del día de la rutina.** RF-13, RF-15, RF-16, RF-17, RF-18, RF-19, RF-20, RF-21, RF-29
   - Crear `DiaRutinaState`/`DiaRutinaCubit` (plan §4.7).
   - Tests: `test/ui/dia_rutina/view_model/dia_rutina_cubit_test.dart` (cargar un día de entrenamiento y uno de descanso; añadir con 3×10; editar, quitar y mover; `hayCambios`; límite de 20; `validarEjercicio` en lb → 45,36 kg; guardar; guardar sin ejercicios; error al guardar que conserva la lista).
   - Hecho cuando: el test pasa.
 
-- [ ] **T10. Pantalla del día y diálogo del ejercicio planificado.** RF-13, RF-15, RF-16, RF-17, RF-18, RF-19, RF-20, RF-21, RNF-4
+- [x] **T10. Pantalla del día y diálogo del ejercicio planificado.** RF-13, RF-15, RF-16, RF-17, RF-18, RF-19, RF-20, RF-21, RNF-4
   - Crear `DiaRutinaScreen` (lista reordenable, Añadir, Guardar, `PopScope` con "¿Descartar los cambios?") y `DialogoEjercicioPlanificado`. Añadir la ruta `/rutina/dia` y su Cubit a la DI. Tocar un día en `RutinaScreen` abre su pantalla y recarga al volver.
   - Tests: `test/ui/dia_rutina/widgets/dia_rutina_screen_test.dart` (título; añadir en 3 toques con un selector de prueba y ver "3 × 10"; errores del diálogo; "100 lb" en lb y "45,4 kg" en kg; quitar; Añadir desactivado con 20; descartar cambios sí/no). Ampliar `rutina_screen_test.dart`: tocar un día abre su pantalla con la semana y el día correctos.
   - Hecho cuando: los tests pasan y `flutter build apk --debug` compila.

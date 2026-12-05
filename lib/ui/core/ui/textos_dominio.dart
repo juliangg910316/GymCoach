@@ -2,6 +2,7 @@
 /// ejercicios predefinidos), sacados de los ARB del idioma activo.
 library;
 
+import '../../../domain/models/ejercicio.dart';
 import '../../../domain/models/ejercicio_predefinido.dart';
 import '../../../domain/models/grupo_muscular.dart';
 import '../../../domain/models/tipo_rutina.dart';
@@ -92,4 +93,12 @@ String nombreTipoRutina(AppLocalizations l10n, TipoRutina tipo) =>
     switch (tipo) {
       TipoRutina.semanal => l10n.rutinaTipoSemanal,
       TipoRutina.mensual => l10n.rutinaTipoMensual,
+    };
+
+/// Nombre visible de [ejercicio]: el traducido si es predefinido, o el
+/// escrito por el usuario si es propio.
+String nombreEjercicio(AppLocalizations l10n, Ejercicio ejercicio) =>
+    switch (ejercicio) {
+      Predefinido(:final tipo) => nombrePredefinido(l10n, tipo),
+      Propio(:final nombre) => nombre,
     };
