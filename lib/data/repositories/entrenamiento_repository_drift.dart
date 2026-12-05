@@ -109,6 +109,28 @@ class EntrenamientoRepositoryDrift implements EntrenamientoRepository {
     return resultado;
   });
 
+  @override
+  Future<Result<Set<DateTime>>> diasEntrenados({required DateTime hasta}) =>
+      _intentar(() async {
+        // Solo las fechas, filtradas en SQL (spec 004, D-2): la misma regla
+        // que esDiaEntrenado del dominio.
+        final filas = await _db
+            .customSelect(
+              'SELECT DISTINCT e.dia AS dia FROM entrenamientos e '
+              'JOIN ejercicios_realizados r ON r.entrenamiento_id = e.id '
+              'JOIN series s ON s.ejercicio_realizado_id = r.id '
+              'WHERE s.hecha = 1 AND e.dia <= ?',
+              variables: [Variable.withString(aTextoIso(hasta))],
+              readsFrom: {
+                _db.entrenamientos,
+                _db.ejerciciosRealizados,
+                _db.seriesRealizadas,
+              },
+            )
+            .get();
+        return {for (final f in filas) desdeTextoIso(f.read<String>('dia'))};
+      });
+
   /// Lee el entrenamiento de [dia] con sus ejercicios (también los
   /// archivados) y series, en orden.
   Future<Entrenamiento?> _leer(DateTime dia) async {

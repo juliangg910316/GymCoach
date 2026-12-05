@@ -146,5 +146,22 @@
   "hoyQuitar": "Remove",
   "hoyUltimaVez": "Last time ({fecha}): {series}",
   "hoySerieConPeso": "{peso} × {reps}",
-  "hoySerieSoloReps": "× {reps}"
+  "hoySerieSoloReps": "× {reps}",
+  "asistenciaTitulo": "Attendance",
+  "asistenciaEntrenado": "Done",
+  "asistenciaExtra": "Extra",
+  "asistenciaFalta": "Missed",
+  "asistenciaPendiente": "Pending",
+  "asistenciaPrevisto": "Planned",
+  "asistenciaMesAdherencia": "This month: {porcentaje}% · {entrenados} of {previstos} days",
+  "asistenciaMesSinPrevistos": "This month: no planned days",
+  "asistenciaFaltasExtras": "{faltas, plural, =1{1 missed} other{{faltas} missed}} · {extras, plural, =1{1 extra} other{{extras} extra}}",
+  "asistencia4Semanas": "Last 4 weeks: {porcentaje}%",
+  "asistencia4SemanasSinPrevistos": "Last 4 weeks: no planned days",
+  "asistenciaRacha": "Streak: {n, plural, =1{1 week} other{{n} weeks}}",
+  "asistenciaSinRacha": "No streak",
+  "asistenciaMesAnterior": "Previous month",
+  "asistenciaMesSiguiente": "Next month",
+  "asistenciaVacio": "Your attendance will show here once you create a routine or log a workout.",
+  "asistenciaDiaEstado": "{dia}: {estado}"
 }

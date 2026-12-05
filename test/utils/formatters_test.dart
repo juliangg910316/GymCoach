@@ -44,6 +44,19 @@ void main() {
     expect(formatearFechaCorta(dia, 'en'), 'Jan 12');
   });
 
+  test('mes y año del calendario de asistencia', () {
+    final enero = DateTime(2026, 1, 22);
+    expect(formatearMes(enero, 'es'), 'enero de 2026');
+    expect(formatearMes(enero, 'pt'), 'janeiro de 2026');
+    expect(formatearMes(enero, 'en'), 'January 2026');
+  });
+
+  test('iniciales de los días de lunes a domingo', () {
+    expect(inicialesDias('es'), ['L', 'M', 'X', 'J', 'V', 'S', 'D']);
+    expect(inicialesDias('pt'), ['S', 'T', 'Q', 'Q', 'S', 'S', 'D']);
+    expect(inicialesDias('en'), ['M', 'T', 'W', 'T', 'F', 'S', 'S']);
+  });
+
   test('fecha con año para el formulario', () {
     final lunes = DateTime(2025, 12, 8);
     expect(formatearFecha(lunes, 'es'), contains('2025'));

@@ -7,6 +7,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../config/dependencies.dart';
 import '../domain/models/ejercicio.dart';
 import '../ui/ajustes/view_model/ajustes_cubit.dart';
+import '../ui/asistencia/view_model/asistencia_cubit.dart';
+import '../ui/asistencia/widgets/asistencia_screen.dart';
 import '../ui/app/view_model/idioma_cubit.dart';
 import '../ui/dia_rutina/view_model/dia_rutina_cubit.dart';
 import '../ui/dia_rutina/widgets/dia_rutina_screen.dart';
@@ -77,6 +79,15 @@ abstract final class AppRouter {
               child: DiaRutinaScreen(semana: semana, diaSemana: diaSemana),
             );
           },
+        ),
+        RouteNames.asistencia => MaterialPageRoute<DateTime>(
+          settings: settings,
+          builder: (_) => BlocProvider(
+            create: (_) =>
+                getIt<AsistenciaCubit>()
+                  ..cargar(mes: settings.arguments! as DateTime),
+            child: const AsistenciaScreen(),
+          ),
         ),
         RouteNames.selectorEjercicio => MaterialPageRoute<Ejercicio>(
           settings: settings,

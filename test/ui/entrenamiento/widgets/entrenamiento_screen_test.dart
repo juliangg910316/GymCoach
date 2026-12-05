@@ -9,6 +9,7 @@ import 'package:gym_coach/domain/models/preferencias.dart';
 import 'package:gym_coach/domain/models/rutina.dart';
 import 'package:gym_coach/domain/models/tipo_rutina.dart';
 import 'package:gym_coach/domain/models/unidades.dart';
+import 'package:gym_coach/routing/route_names.dart';
 import 'package:gym_coach/ui/entrenamiento/view_model/entrenamiento_cubit.dart';
 import 'package:gym_coach/ui/entrenamiento/widgets/entrenamiento_screen.dart';
 
@@ -52,11 +53,13 @@ void main() {
   late FakeRutinaRepository rutinas;
   late FakeEntrenamientoRepository entrenamientos;
   late FakePreferenciasRepository preferencias;
+  Object? argumentoAsistencia;
 
   setUp(() {
     rutinas = FakeRutinaRepository(rutina);
     entrenamientos = FakeEntrenamientoRepository();
     preferencias = FakePreferenciasRepository();
+    argumentoAsistencia = null;
   });
 
   Future<void> abrir(
@@ -79,16 +82,41 @@ void main() {
           child: const EntrenamientoScreen(),
         ),
         locale: locale,
-        // Selector de prueba: un botón que devuelve [alElegir].
-        onGenerateRoute: (settings) => MaterialPageRoute<Ejercicio>(
-          settings: settings,
-          builder: (context) => Scaffold(
-            body: TextButton(
-              onPressed: () => Navigator.of(context).pop(alElegir),
-              child: const Text('Elegir'),
+        onGenerateRoute: (settings) => switch (settings.name) {
+          // Asistencia de prueba: guarda el día recibido y vuelve con el 14
+          // de enero o sin día.
+          RouteNames.asistencia => MaterialPageRoute<DateTime>(
+            settings: settings,
+            builder: (context) {
+              argumentoAsistencia = settings.arguments;
+              return Scaffold(
+                body: Column(
+                  children: [
+                    TextButton(
+                      onPressed: () =>
+                          Navigator.of(context).pop(DateTime(2026, 1, 14)),
+                      child: const Text('Volver con el 14'),
+                    ),
+                    TextButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      child: const Text('Volver sin día'),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+          // Selector de prueba: un botón que devuelve [alElegir].
+          _ => MaterialPageRoute<Ejercicio>(
+            settings: settings,
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () => Navigator.of(context).pop(alElegir),
+                child: const Text('Elegir'),
+              ),
             ),
           ),
-        ),
+        },
       ),
     );
     await tester.pumpAndSettle();
@@ -466,6 +494,34 @@ void main() {
     testWidgets('sin última vez no hay línea', (tester) async {
       await abrir(tester);
       expect(find.textContaining('La última vez'), findsNothing);
+    });
+  });
+
+  group('asistencia', () {
+    testWidgets('abre la asistencia con el día mostrado y vuelve a él', (
+      tester,
+    ) async {
+      await abrir(tester);
+      await tester.tap(find.byTooltip('Día anterior'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Asistencia'));
+      await tester.pumpAndSettle();
+      expect(argumentoAsistencia, DateTime(2026, 1, 21));
+
+      await tester.tap(find.text('Volver sin día'));
+      await tester.pumpAndSettle();
+      expect(find.text('miércoles 21 de enero'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Asistencia'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Volver con el 14'));
+      await tester.pumpAndSettle();
+      expect(find.text('miércoles 14 de enero'), findsOneWidget);
+    });
+
+    testWidgets('el botón tiene su nombre en inglés', (tester) async {
+      await abrir(tester, locale: const Locale('en'));
+      expect(find.byTooltip('Attendance'), findsOneWidget);
     });
   });
 }

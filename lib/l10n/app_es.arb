@@ -311,5 +311,70 @@
         "type": "int"
       }
     }
+  },
+  "asistenciaTitulo": "Asistencia",
+  "asistenciaEntrenado": "Entrenado",
+  "asistenciaExtra": "Extra",
+  "asistenciaFalta": "Falta",
+  "asistenciaPendiente": "Pendiente",
+  "asistenciaPrevisto": "Previsto",
+  "asistenciaMesAdherencia": "Este mes: {porcentaje} % · {entrenados} de {previstos} días",
+  "@asistenciaMesAdherencia": {
+    "placeholders": {
+      "porcentaje": {
+        "type": "int"
+      },
+      "entrenados": {
+        "type": "int"
+      },
+      "previstos": {
+        "type": "int"
+      }
+    }
+  },
+  "asistenciaMesSinPrevistos": "Este mes: sin días previstos",
+  "asistenciaFaltasExtras": "{faltas, plural, =1{1 falta} other{{faltas} faltas}} · {extras, plural, =1{1 extra} other{{extras} extra}}",
+  "@asistenciaFaltasExtras": {
+    "placeholders": {
+      "faltas": {
+        "type": "int"
+      },
+      "extras": {
+        "type": "int"
+      }
+    }
+  },
+  "asistencia4Semanas": "Últimas 4 semanas: {porcentaje} %",
+  "@asistencia4Semanas": {
+    "placeholders": {
+      "porcentaje": {
+        "type": "int"
+      }
+    }
+  },
+  "asistencia4SemanasSinPrevistos": "Últimas 4 semanas: sin días previstos",
+  "asistenciaRacha": "Racha: {n, plural, =1{1 semana} other{{n} semanas}}",
+  "@asistenciaRacha": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "asistenciaSinRacha": "Sin racha",
+  "asistenciaMesAnterior": "Mes anterior",
+  "asistenciaMesSiguiente": "Mes siguiente",
+  "asistenciaVacio": "Aquí verás tu asistencia cuando crees una rutina o registres un entrenamiento.",
+  "asistenciaDiaEstado": "{dia}: {estado}",
+  "@asistenciaDiaEstado": {
+    "description": "Etiqueta de accesibilidad de un día del calendario: fecha ya formateada y nombre del estado.",
+    "placeholders": {
+      "dia": {
+        "type": "String"
+      },
+      "estado": {
+        "type": "String"
+      }
+    }
   }
 }

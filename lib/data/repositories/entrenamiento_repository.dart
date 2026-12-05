@@ -20,4 +20,8 @@ abstract interface class EntrenamientoRepository {
     required List<int> ejercicioIds,
     required DateTime antesDe,
   });
+
+  /// Los días hasta [hasta] (incluido) con al menos una serie hecha, para la
+  /// asistencia (spec 004, plan §4.5).
+  Future<Result<Set<DateTime>>> diasEntrenados({required DateTime hasta});
 }

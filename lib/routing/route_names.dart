@@ -17,4 +17,8 @@ abstract final class RouteNames {
 
   /// Día de la rutina. Argumento: `({int semana, int diaSemana})`.
   static const diaRutina = '/rutina/dia';
+
+  /// Asistencia. Argumento: `DateTime` (día mostrado en Hoy). Devuelve el
+  /// día tocado o `null`.
+  static const asistencia = '/asistencia';
 }

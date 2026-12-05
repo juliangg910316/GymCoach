@@ -981,6 +981,108 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'× {reps}'**
   String hoySerieSoloReps(int reps);
+
+  /// No description provided for @asistenciaTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Asistencia'**
+  String get asistenciaTitulo;
+
+  /// No description provided for @asistenciaEntrenado.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenado'**
+  String get asistenciaEntrenado;
+
+  /// No description provided for @asistenciaExtra.
+  ///
+  /// In es, this message translates to:
+  /// **'Extra'**
+  String get asistenciaExtra;
+
+  /// No description provided for @asistenciaFalta.
+  ///
+  /// In es, this message translates to:
+  /// **'Falta'**
+  String get asistenciaFalta;
+
+  /// No description provided for @asistenciaPendiente.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendiente'**
+  String get asistenciaPendiente;
+
+  /// No description provided for @asistenciaPrevisto.
+  ///
+  /// In es, this message translates to:
+  /// **'Previsto'**
+  String get asistenciaPrevisto;
+
+  /// No description provided for @asistenciaMesAdherencia.
+  ///
+  /// In es, this message translates to:
+  /// **'Este mes: {porcentaje} % · {entrenados} de {previstos} días'**
+  String asistenciaMesAdherencia(int porcentaje, int entrenados, int previstos);
+
+  /// No description provided for @asistenciaMesSinPrevistos.
+  ///
+  /// In es, this message translates to:
+  /// **'Este mes: sin días previstos'**
+  String get asistenciaMesSinPrevistos;
+
+  /// No description provided for @asistenciaFaltasExtras.
+  ///
+  /// In es, this message translates to:
+  /// **'{faltas, plural, =1{1 falta} other{{faltas} faltas}} · {extras, plural, =1{1 extra} other{{extras} extra}}'**
+  String asistenciaFaltasExtras(int faltas, int extras);
+
+  /// No description provided for @asistencia4Semanas.
+  ///
+  /// In es, this message translates to:
+  /// **'Últimas 4 semanas: {porcentaje} %'**
+  String asistencia4Semanas(int porcentaje);
+
+  /// No description provided for @asistencia4SemanasSinPrevistos.
+  ///
+  /// In es, this message translates to:
+  /// **'Últimas 4 semanas: sin días previstos'**
+  String get asistencia4SemanasSinPrevistos;
+
+  /// No description provided for @asistenciaRacha.
+  ///
+  /// In es, this message translates to:
+  /// **'Racha: {n, plural, =1{1 semana} other{{n} semanas}}'**
+  String asistenciaRacha(int n);
+
+  /// No description provided for @asistenciaSinRacha.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin racha'**
+  String get asistenciaSinRacha;
+
+  /// No description provided for @asistenciaMesAnterior.
+  ///
+  /// In es, this message translates to:
+  /// **'Mes anterior'**
+  String get asistenciaMesAnterior;
+
+  /// No description provided for @asistenciaMesSiguiente.
+  ///
+  /// In es, this message translates to:
+  /// **'Mes siguiente'**
+  String get asistenciaMesSiguiente;
+
+  /// No description provided for @asistenciaVacio.
+  ///
+  /// In es, this message translates to:
+  /// **'Aquí verás tu asistencia cuando crees una rutina o registres un entrenamiento.'**
+  String get asistenciaVacio;
+
+  /// Etiqueta de accesibilidad de un día del calendario: fecha ya formateada y nombre del estado.
+  ///
+  /// In es, this message translates to:
+  /// **'{dia}: {estado}'**
+  String asistenciaDiaEstado(String dia, String estado);
 }
 
 class _AppLocalizationsDelegate

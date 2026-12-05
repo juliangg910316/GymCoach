@@ -12,6 +12,10 @@ class FakeEntrenamientoRepository implements EntrenamientoRepository {
   bool fallarObtener = false;
   bool fallarGuardar = false;
   bool fallarUltimasVeces = false;
+  bool fallarDiasEntrenados = false;
+
+  /// Veces que se ha llamado a [diasEntrenados].
+  int llamadasDiasEntrenados = 0;
 
   /// Entrenamientos recibidos en [guardar], en orden (también los que
   /// fallan).
@@ -66,5 +70,17 @@ class FakeEntrenamientoRepository implements EntrenamientoRepository {
       }
     }
     return Result.ok(resultado);
+  }
+
+  @override
+  Future<Result<Set<DateTime>>> diasEntrenados({
+    required DateTime hasta,
+  }) async {
+    llamadasDiasEntrenados++;
+    if (fallarDiasEntrenados) return Result.error(Exception('dias'));
+    return Result.ok({
+      for (final e in guardados.values)
+        if (diasEntre(e.dia, hasta) >= 0 && esDiaEntrenado(e)) e.dia,
+    });
   }
 }

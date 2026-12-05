@@ -497,4 +497,88 @@ class AppLocalizationsEn extends AppLocalizations {
   String hoySerieSoloReps(int reps) {
     return '× $reps';
   }
+
+  @override
+  String get asistenciaTitulo => 'Attendance';
+
+  @override
+  String get asistenciaEntrenado => 'Done';
+
+  @override
+  String get asistenciaExtra => 'Extra';
+
+  @override
+  String get asistenciaFalta => 'Missed';
+
+  @override
+  String get asistenciaPendiente => 'Pending';
+
+  @override
+  String get asistenciaPrevisto => 'Planned';
+
+  @override
+  String asistenciaMesAdherencia(
+    int porcentaje,
+    int entrenados,
+    int previstos,
+  ) {
+    return 'This month: $porcentaje% · $entrenados of $previstos days';
+  }
+
+  @override
+  String get asistenciaMesSinPrevistos => 'This month: no planned days';
+
+  @override
+  String asistenciaFaltasExtras(int faltas, int extras) {
+    String _temp0 = intl.Intl.pluralLogic(
+      faltas,
+      locale: localeName,
+      other: '$faltas missed',
+      one: '1 missed',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      extras,
+      locale: localeName,
+      other: '$extras extra',
+      one: '1 extra',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String asistencia4Semanas(int porcentaje) {
+    return 'Last 4 weeks: $porcentaje%';
+  }
+
+  @override
+  String get asistencia4SemanasSinPrevistos => 'Last 4 weeks: no planned days';
+
+  @override
+  String asistenciaRacha(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n weeks',
+      one: '1 week',
+    );
+    return 'Streak: $_temp0';
+  }
+
+  @override
+  String get asistenciaSinRacha => 'No streak';
+
+  @override
+  String get asistenciaMesAnterior => 'Previous month';
+
+  @override
+  String get asistenciaMesSiguiente => 'Next month';
+
+  @override
+  String get asistenciaVacio =>
+      'Your attendance will show here once you create a routine or log a workout.';
+
+  @override
+  String asistenciaDiaEstado(String dia, String estado) {
+    return '$dia: $estado';
+  }
 }

@@ -205,6 +205,47 @@ void main() {
     });
   });
 
+  group('diasEntrenados', () {
+    test('días con alguna serie hecha hasta la fecha, incluida', () async {
+      await guardar(DateTime(2026, 1, 12), [
+        EjercicioRealizado(
+          ejercicio: banca,
+          series: const [Serie(reps: 8), Serie(reps: 8, hecha: true)],
+        ),
+      ]);
+      // Guardado sin series hechas, vacío y posterior: no cuentan.
+      await guardar(DateTime(2026, 1, 14), [
+        EjercicioRealizado(ejercicio: banca, series: const [Serie(reps: 8)]),
+      ]);
+      await guardar(DateTime(2026, 1, 16), const []);
+      await guardar(jueves, [
+        EjercicioRealizado(
+          ejercicio: sentadilla,
+          series: const [Serie(reps: 5, hecha: true)],
+        ),
+        EjercicioRealizado(
+          ejercicio: banca,
+          series: const [Serie(reps: 5, hecha: true)],
+        ),
+      ]);
+      await guardar(DateTime(2026, 1, 23), [
+        EjercicioRealizado(
+          ejercicio: banca,
+          series: const [Serie(reps: 8, hecha: true)],
+        ),
+      ]);
+
+      expect(valor(await repo.diasEntrenados(hasta: jueves)), {
+        DateTime(2026, 1, 12),
+        jueves,
+      });
+    });
+
+    test('sin datos: vacío', () async {
+      expect(valor(await repo.diasEntrenados(hasta: jueves)), isEmpty);
+    });
+  });
+
   test('sustituir o borrar la rutina no toca los entrenamientos', () async {
     final rutinas = RutinaRepositoryDrift(database: db);
     await rutinas.crear(
@@ -251,6 +292,10 @@ void main() {
     expect(
       await repo.ultimasVeces(ejercicioIds: [banca.id], antesDe: jueves),
       isA<Error<Map<int, UltimaVez>>>(),
+    );
+    expect(
+      await repo.diasEntrenados(hasta: jueves),
+      isA<Error<Set<DateTime>>>(),
     );
   });
 }

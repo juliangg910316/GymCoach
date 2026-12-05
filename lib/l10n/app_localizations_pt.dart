@@ -499,4 +499,89 @@ class AppLocalizationsPt extends AppLocalizations {
   String hoySerieSoloReps(int reps) {
     return '× $reps';
   }
+
+  @override
+  String get asistenciaTitulo => 'Frequência';
+
+  @override
+  String get asistenciaEntrenado => 'Treinado';
+
+  @override
+  String get asistenciaExtra => 'Extra';
+
+  @override
+  String get asistenciaFalta => 'Falta';
+
+  @override
+  String get asistenciaPendiente => 'Pendente';
+
+  @override
+  String get asistenciaPrevisto => 'Previsto';
+
+  @override
+  String asistenciaMesAdherencia(
+    int porcentaje,
+    int entrenados,
+    int previstos,
+  ) {
+    return 'Este mês: $porcentaje % · $entrenados de $previstos dias';
+  }
+
+  @override
+  String get asistenciaMesSinPrevistos => 'Este mês: sem dias previstos';
+
+  @override
+  String asistenciaFaltasExtras(int faltas, int extras) {
+    String _temp0 = intl.Intl.pluralLogic(
+      faltas,
+      locale: localeName,
+      other: '$faltas faltas',
+      one: '1 falta',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      extras,
+      locale: localeName,
+      other: '$extras extras',
+      one: '1 extra',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String asistencia4Semanas(int porcentaje) {
+    return 'Últimas 4 semanas: $porcentaje %';
+  }
+
+  @override
+  String get asistencia4SemanasSinPrevistos =>
+      'Últimas 4 semanas: sem dias previstos';
+
+  @override
+  String asistenciaRacha(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n semanas',
+      one: '1 semana',
+    );
+    return 'Sequência: $_temp0';
+  }
+
+  @override
+  String get asistenciaSinRacha => 'Sem sequência';
+
+  @override
+  String get asistenciaMesAnterior => 'Mês anterior';
+
+  @override
+  String get asistenciaMesSiguiente => 'Próximo mês';
+
+  @override
+  String get asistenciaVacio =>
+      'Aqui você verá sua frequência quando criar uma rotina ou registrar um treino.';
+
+  @override
+  String asistenciaDiaEstado(String dia, String estado) {
+    return '$dia: $estado';
+  }
 }

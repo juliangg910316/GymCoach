@@ -146,5 +146,22 @@
   "hoyQuitar": "Remover",
   "hoyUltimaVez": "Da última vez ({fecha}): {series}",
   "hoySerieConPeso": "{peso} × {reps}",
-  "hoySerieSoloReps": "× {reps}"
+  "hoySerieSoloReps": "× {reps}",
+  "asistenciaTitulo": "Frequência",
+  "asistenciaEntrenado": "Treinado",
+  "asistenciaExtra": "Extra",
+  "asistenciaFalta": "Falta",
+  "asistenciaPendiente": "Pendente",
+  "asistenciaPrevisto": "Previsto",
+  "asistenciaMesAdherencia": "Este mês: {porcentaje} % · {entrenados} de {previstos} dias",
+  "asistenciaMesSinPrevistos": "Este mês: sem dias previstos",
+  "asistenciaFaltasExtras": "{faltas, plural, =1{1 falta} other{{faltas} faltas}} · {extras, plural, =1{1 extra} other{{extras} extras}}",
+  "asistencia4Semanas": "Últimas 4 semanas: {porcentaje} %",
+  "asistencia4SemanasSinPrevistos": "Últimas 4 semanas: sem dias previstos",
+  "asistenciaRacha": "Sequência: {n, plural, =1{1 semana} other{{n} semanas}}",
+  "asistenciaSinRacha": "Sem sequência",
+  "asistenciaMesAnterior": "Mês anterior",
+  "asistenciaMesSiguiente": "Próximo mês",
+  "asistenciaVacio": "Aqui você verá sua frequência quando criar uma rotina ou registrar um treino.",
+  "asistenciaDiaEstado": "{dia}: {estado}"
 }

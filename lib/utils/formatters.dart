@@ -70,3 +70,16 @@ String formatearFechaCorta(DateTime fecha, String locale) =>
 /// Fecha completa con año, para campos de formulario.
 String formatearFecha(DateTime fecha, String locale) =>
     DateFormat.yMMMMEEEEd(locale).format(fecha);
+
+/// Mes y año del calendario de asistencia: `enero de 2026`,
+/// `janeiro de 2026`, `January 2026`.
+String formatearMes(DateTime mes, String locale) =>
+    DateFormat.yMMMM(locale).format(mes);
+
+/// Iniciales de los días de la semana, de lunes a domingo, en el idioma
+/// activo (`L M X J V S D`, `S T Q Q S S D`, `M T W T F S S`).
+List<String> inicialesDias(String locale) {
+  final formato = DateFormat('EEEEE', locale);
+  // 5 de enero de 2026 es lunes.
+  return [for (var i = 0; i < 7; i++) formato.format(DateTime(2026, 1, 5 + i))];
+}

@@ -46,7 +46,8 @@ class EntrenamientoScreen extends StatelessWidget {
       );
 }
 
-/// Flechas, fecha (abre el calendario) y botón Hoy (RF-2 a RF-5).
+/// Flechas, fecha (abre el calendario), botón Hoy (RF-2 a RF-5) y botón
+/// Asistencia (spec 004, RF-1).
 class _BarraDia extends StatelessWidget implements PreferredSizeWidget {
   const _BarraDia({required this.state});
 
@@ -67,6 +68,15 @@ class _BarraDia extends StatelessWidget implements PreferredSizeWidget {
       lastDate: hoy,
     );
     if (elegida != null && !cubit.isClosed) await cubit.irA(elegida);
+  }
+
+  /// Abre la asistencia en el mes de [dia] y, si vuelve con un día
+  /// tocado, lo muestra (spec 004, RF-1 y RF-2; plan §10, D-5).
+  Future<void> _abrirAsistencia(BuildContext context, DateTime dia) async {
+    final cubit = context.read<EntrenamientoCubit>();
+    final elegido = await Navigator.of(context)
+        .pushNamed<DateTime>(RouteNames.asistencia, arguments: dia);
+    if (elegido != null && !cubit.isClosed) await cubit.irA(elegido);
   }
 
   @override
@@ -93,6 +103,11 @@ class _BarraDia extends StatelessWidget implements PreferredSizeWidget {
         ),
       ),
       actions: [
+        IconButton(
+          tooltip: l10n.asistenciaTitulo,
+          icon: const Icon(Icons.calendar_month),
+          onPressed: dia == null ? null : () => _abrirAsistencia(context, dia),
+        ),
         if (!state.esHoy && hoy != null)
           TextButton(
             onPressed: () => cubit.irA(hoy),
