@@ -1,5 +1,5 @@
 # Spec 002 — Rutinas
-Estado: aprobada
+Estado: implementada
 
 ## Contexto y objetivo
 

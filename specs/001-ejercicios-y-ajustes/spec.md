@@ -1,5 +1,5 @@
 # Spec 001 — Ejercicios y ajustes
-Estado: aprobada
+Estado: implementada
 
 ## Contexto y objetivo
 
