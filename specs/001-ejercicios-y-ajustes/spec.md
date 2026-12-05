@@ -1,11 +1,11 @@
 # Spec 001 — Ejercicios y ajustes
-Estado: implementada
+Estado: aprobada
 
 ## Contexto y objetivo
 
 Para planificar la rutina (spec 002) y registrar entrenamientos (spec 003) hace falta un **catálogo de ejercicios** del que elegir. Esta spec define ese catálogo: unos 30 ejercicios básicos **predefinidos**, ordenados por grupo muscular y con su nombre en español, portugués e inglés, y los ejercicios **propios** que el usuario añade para cubrir lo que falte.
 
-También define los **ajustes de unidades** (peso en kg o lb y medidas en cm o in) y las reglas de conversión y formato que usarán todas las specs siguientes (RC-4), y la **navegación principal** de la app, a la que las specs siguientes añadirán sus pestañas.
+También define los **ajustes de unidades** (peso en kg o lb y medidas en cm o in), el **ajuste de idioma** (el del sistema o uno de los tres de la app) y las reglas de conversión y formato que usarán todas las specs siguientes (RC-4), y la **navegación principal** de la app, a la que las specs siguientes añadirán sus pestañas.
 
 ## Usuarios
 
@@ -26,7 +26,7 @@ También define los **ajustes de unidades** (peso en kg o lb y medidas en cm o i
 - **Ejercicio en uso**: un ejercicio propio que aparece en una rutina o en un entrenamiento registrado. En esta spec todavía no hay rutinas ni entrenamientos, así que ninguno está en uso; la regla se aplica desde las specs 002 y 003.
 - **Ejercicio archivado**: un ejercicio propio que el usuario quiso borrar cuando estaba en uso. Deja de salir en el catálogo y al elegir ejercicios, pero se conserva para que el historial siga mostrando su nombre.
 - **Nombres equivalentes**: dos nombres son equivalentes si coinciden tras quitar los espacios de los extremos y sin distinguir mayúsculas de minúsculas ni letras con tilde o sin ella (`Remo Pájaro` ≡ `remo pajaro`).
-- **Idioma activo**: el del móvil si es español, portugués o inglés; en cualquier otro caso, inglés.
+- **Idioma activo**: el elegido en Ajustes (RF-36). Con **Idioma del sistema** (el valor por defecto), el del móvil si es español, portugués o inglés; en cualquier otro caso, inglés.
 
 ## Requisitos funcionales
 
@@ -75,12 +75,18 @@ También define los **ajustes de unidades** (peso en kg o lb y medidas en cm o i
 - RF-34: CUANDO el usuario introduce un número, EL SISTEMA acepta como separador decimal tanto la coma como el punto, con o sin espacios en los extremos (`22,5` y `22.5` → 22,5), y rechaza el texto que no sea un número no negativo con como máximo 2 decimales.
 - RF-35: EL SISTEMA garantiza que un valor introducido en lb o in y guardado se vuelve a mostrar con el mismo valor en esa unidad (ida y vuelta sin cambiar el número mostrado) para valores de hasta 1 decimal entre 0 y 1000.
 
+### Ajuste de idioma
+- RF-36: EL SISTEMA muestra en la pestaña Ajustes una opción **Idioma** con cuatro valores: **Idioma del sistema**, **Español**, **Português** y **English**, con la opción actual marcada. Los tres idiomas se muestran siempre con su nombre en ese idioma; **Idioma del sistema** se muestra en el idioma activo.
+- RF-37: MIENTRAS el usuario no haya elegido un idioma, o haya elegido **Idioma del sistema**, EL SISTEMA usa como idioma activo el del móvil si es español, portugués o inglés, y en cualquier otro caso inglés (como hasta ahora).
+- RF-38: CUANDO el usuario elige un idioma, EL SISTEMA lo aplica en el momento en toda la app, sin reiniciarla (textos de la app y de Flutter, nombres y orden de los ejercicios predefinidos, formato de números y de fechas), y lo conserva al cerrar y volver a abrir la app. SI falla el guardado, ENTONCES muestra **"No se pudo guardar. Inténtalo de nuevo."** y sigue con el idioma anterior (RC-1).
+- RF-39: CUANDO el usuario cambia el idioma, EL SISTEMA no modifica ningún dato guardado: los ejercicios propios conservan su nombre y las unidades, la rutina y el resto de datos no cambian.
+
 ## Requisitos no funcionales
 
 - RNF-1: El catálogo, la búsqueda, el filtro, los ejercicios propios y los ajustes funcionan sin conexión.
 - RNF-2: Los ejercicios propios y las unidades elegidas se conservan al cerrar la app, al reiniciar el móvil y al actualizar la app.
 - RNF-3: La búsqueda y el filtro actualizan la lista en cada pulsación, sin botón de buscar.
-- RNF-4: Las reglas de conversión, formato, validación del nombre y búsqueda (RF-8, RF-16 a RF-19, RF-31 a RF-35) tienen tests automáticos con los ejemplos de esta spec.
+- RNF-4: Las reglas de conversión, formato, validación del nombre, búsqueda y elección del idioma activo (RF-8, RF-16 a RF-19, RF-31 a RF-35, RF-37) tienen tests automáticos con los ejemplos de esta spec.
 - RNF-5: Los nombres de los predefinidos, los grupos musculares y todos los textos de esta spec existen en los tres idiomas (RC-3).
 
 ## Textos de la interfaz
@@ -109,6 +115,9 @@ También define los **ajustes de unidades** (peso en kg o lb y medidas en cm o i
 | Error al borrar | No se pudo borrar. Inténtalo de nuevo. | Não foi possível excluir. Tente novamente. | Couldn't delete. Please try again. |
 | Ajuste peso | Peso | Peso | Weight |
 | Ajuste medidas | Medidas | Medidas | Measurements |
+| Ajuste idioma | Idioma | Idioma | Language |
+| Idioma del sistema | Idioma del sistema | Idioma do sistema | System language |
+| Idiomas | Español / Português / English | Español / Português / English | Español / Português / English |
 | Grupos | Pecho, Espalda, Hombros, Bíceps, Tríceps, Piernas, Glúteos, Abdomen | Peito, Costas, Ombros, Bíceps, Tríceps, Pernas, Glúteos, Abdômen | Chest, Back, Shoulders, Biceps, Triceps, Legs, Glutes, Abs |
 
 ## Navegación
@@ -117,12 +126,12 @@ También define los **ajustes de unidades** (peso en kg o lb y medidas en cm o i
 - **Ejercicios** → botón **Añadir ejercicio** → formulario nuevo → **Guardar** o volver → Ejercicios.
 - **Ejercicios** → tocar un ejercicio propio → formulario de edición → **Guardar**, **Borrar** (con confirmación) o volver → Ejercicios.
 - **Ejercicios** → tocar un predefinido → sin acción en esta versión.
-- **Ajustes** → elegir unidades; no hay otras pantallas.
+- **Ajustes** → elegir unidades e idioma; no hay otras pantallas.
 - El formulario se abre por encima de la barra inferior y no la muestra.
 
 ## Casos límite
 
-- **Cambio de idioma del móvil**: los predefinidos pasan a mostrarse en el nuevo idioma y se reordenan; los propios mantienen su nombre. Si un nombre propio coincide con el de un predefinido en el nuevo idioma, ambos se muestran (el propio con la etiqueta **Propio**); la regla de RF-18 solo se aplica al guardar.
+- **Cambio del idioma activo** (desde Ajustes, o del móvil con **Idioma del sistema**): los predefinidos pasan a mostrarse en el nuevo idioma y se reordenan; los propios mantienen su nombre. Si un nombre propio coincide con el de un predefinido en el nuevo idioma, ambos se muestran (el propio con la etiqueta **Propio**); la regla de RF-18 solo se aplica al guardar.
 - **Nombre con espacios**: `"  Remo T  "` se guarda como `"Remo T"`; los espacios interiores se conservan tal cual.
 - **Nombre de 40 caracteres exactos**: válido. Con 41: error RF-17.
 - **Emojis o caracteres no latinos en el nombre**: se aceptan; cada carácter visible cuenta como uno.
@@ -132,6 +141,10 @@ También define los **ajustes de unidades** (peso en kg o lb y medidas en cm o i
 - **Peso 0** (ejercicios con peso corporal en specs siguientes): válido; se muestra `0 kg` / `0 lb`.
 - **Número negativo, con más de 2 decimales o con texto** (`-5`, `22,555`, `20kg`): rechazado por RF-34.
 - **Varias comas o puntos** (`1.000,5`): rechazado; no se aceptan separadores de miles.
+- **Idioma elegido distinto del del móvil** (Español con el móvil en inglés): toda la app sale en español, incluidos el selector de fecha y los textos de Flutter; cambiar el idioma del móvil no la afecta.
+- **Idioma del sistema con el móvil en un idioma no soportado** (p. ej. francés): la app sale en inglés (RF-37).
+- **Volver a Idioma del sistema**: la app pasa al momento al idioma del móvil (o al inglés).
+- **Búsqueda escrita al cambiar de idioma**: se conserva el texto y el filtro, y se aplica a los nombres en el nuevo idioma.
 
 ## Fuera de alcance
 
@@ -139,7 +152,8 @@ También define los **ajustes de unidades** (peso en kg o lb y medidas en cm o i
 - Ocultar, renombrar o borrar ejercicios predefinidos.
 - Ver o recuperar ejercicios archivados.
 - Imágenes, vídeos, descripciones, material o músculos secundarios de los ejercicios.
-- Elegir el idioma dentro de la app (sigue al del móvil).
+- Otros idiomas aparte de español, portugués e inglés.
+- Un idioma distinto para partes de la app (p. ej. solo para el coach de IA): el idioma elegido se aplica a todo.
 - Otros ajustes (objetivo del usuario: spec 008; tema claro/oscuro: spec 009).
 - Diseño visual definitivo: colores, tipografía e icono (spec 009); aquí basta el tema por defecto.
 - Campos para introducir pesos o medidas: llegan en las specs 002, 003, 005 y 006, que aplicarán las reglas RF-31 a RF-35.
@@ -148,7 +162,7 @@ También define los **ajustes de unidades** (peso en kg o lb y medidas en cm o i
 
 - Todos los RF tienen al menos un test automático que pasa, salvo los puramente visuales (RF-1, RF-2, RF-27), que se comprueban en el recorrido manual.
 - `dart format .` sin cambios, `flutter analyze` sin avisos y `flutter test` en verde.
-- Recorrido manual del autor en Android o iOS: el catálogo se ve en es, pt y en; la búsqueda y el filtro funcionan; se crea, edita y borra un ejercicio propio, con cada error de validación; el cambio de unidades se conserva tras cerrar la app.
+- Recorrido manual del autor en Android o iOS: el catálogo se ve en es, pt y en; la búsqueda y el filtro funcionan; se crea, edita y borra un ejercicio propio, con cada error de validación; el cambio de unidades se conserva tras cerrar la app; el idioma elegido en Ajustes se aplica al momento en las tres opciones y en Idioma del sistema, y se conserva tras cerrar la app.
 
 ## Dudas abiertas
 

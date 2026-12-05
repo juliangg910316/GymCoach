@@ -1,5 +1,5 @@
 # Plan — Spec 001: Ejercicios y ajustes
-Estado: aprobada
+Estado: borrador
 
 Spec: `specs/001-ejercicios-y-ajustes/spec.md` (aprobada el 2026-12-04).
 

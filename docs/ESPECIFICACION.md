@@ -25,7 +25,7 @@ Llevar la rutina en notas o de memoria hace difícil saber si progreso, si soy c
 | Nombre | **GymCoach** (paquete `gym_coach`, `com.juliangg.gym_coach`) |
 | Usuario | Personal (el autor). Sin cuentas visibles |
 | Plataformas | Android e iOS |
-| Idiomas de la interfaz | Español, portugués e inglés, según el idioma del móvil. Si no es ninguno de los tres: **inglés** |
+| Idiomas de la interfaz | Español, portugués e inglés, elegibles en Ajustes. Por defecto, **Idioma del sistema**: el del móvil, y si no es ninguno de los tres, **inglés** (cambio del 2026-12-05, spec 001 RF-36–RF-39) |
 | Rutina | **Una sola rutina** a la vez. El usuario elige si es **semanal** (1 semana que se repite) o **mensual** (ciclo de **4 semanas** que se repite; cada semana puede ser distinta, p. ej. subir cargas y descargar en la 4.ª). Crear otra (a mano o desde la IA) sustituye a la actual, con confirmación |
 | Entrenamiento del día | Parte de lo previsto en la rutina para ese día, pero se puede registrar un **entrenamiento distinto** (otros ejercicios, o entrenar un día sin nada previsto) |
 | Días pasados | Se puede registrar o editar el entrenamiento de **cualquier día pasado**. Los días futuros no *(por confirmar en la spec 003)* |
@@ -74,7 +74,7 @@ Se define en la spec 001 (unos 30 ejercicios básicos por grupo muscular, con su
 
 - RC-1: SI falla una operación de guardado, edición o borrado, ENTONCES EL SISTEMA muestra un mensaje de error comprensible y conserva los datos que el usuario había introducido.
 - RC-2: SI una pantalla no tiene datos que mostrar, ENTONCES EL SISTEMA muestra un mensaje que explica qué hacer para empezar, en lugar de una pantalla vacía.
-- RC-3: EL SISTEMA muestra todos los textos en español, portugués o inglés según el idioma del móvil, incluidos los textos propios de Flutter.
+- RC-3: EL SISTEMA muestra todos los textos en el idioma activo (español, portugués o inglés: el elegido en Ajustes o, con Idioma del sistema, el del móvil), incluidos los textos propios de Flutter.
 - RC-4: EL SISTEMA muestra los pesos en la unidad elegida (kg o lb) y las medidas en la elegida (cm o in), y acepta la entrada en esas mismas unidades, con el formato numérico y de fechas del idioma activo.
 - RC-5: EL SISTEMA no borra ningún dato sin una confirmación explícita del usuario.
 - RC-6: SI no hay conexión al usar el coach de IA, ENTONCES EL SISTEMA lo indica con un mensaje propio (no un error técnico); el resto de funciones no requiere conexión.

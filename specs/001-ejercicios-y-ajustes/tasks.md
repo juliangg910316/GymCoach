@@ -1,5 +1,5 @@
 # Tareas — Spec 001: Ejercicios y ajustes
-Estado: aprobada
+Estado: borrador
 
 Spec: `spec.md` (aprobada) · Plan: `plan.md` (aprobado). Cada tarea empieza con sus tests en rojo y termina con `dart format .` sin cambios, `flutter analyze` sin avisos y `flutter test` en verde.
 
