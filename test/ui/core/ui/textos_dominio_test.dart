@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_coach/domain/models/ejercicio_predefinido.dart';
 import 'package:gym_coach/domain/models/grupo_muscular.dart';
+import 'package:gym_coach/domain/models/tipo_rutina.dart';
 import 'package:gym_coach/domain/texto.dart';
 import 'package:gym_coach/l10n/app_localizations.dart';
 import 'package:gym_coach/ui/core/ui/textos_dominio.dart';
@@ -27,6 +28,14 @@ void main() {
             .toSet();
         expect(nombres, hasLength(8));
         expect(nombres.every((n) => n.trim().isNotEmpty), isTrue);
+      });
+
+      test('los 7 días de la semana y los 2 tipos de rutina tienen nombre', () {
+        final dias = [for (var d = 1; d <= 7; d++) nombreDiaSemana(l10n, d)];
+        expect(dias.toSet(), hasLength(7));
+        expect(dias.every((n) => n.trim().isNotEmpty), isTrue);
+        final tipos = TipoRutina.values.map((t) => nombreTipoRutina(l10n, t));
+        expect(tipos.toSet(), hasLength(2));
       });
     });
   }
@@ -55,5 +64,16 @@ void main() {
     );
     expect(nombreGrupo(pt, GrupoMuscular.abdomen), 'Abdômen');
     expect(nombreGrupo(en, GrupoMuscular.gluteos), 'Glutes');
+  });
+
+  test('días y tipos coinciden con la spec', () {
+    final es = lookupAppLocalizations(const Locale('es'));
+    final pt = lookupAppLocalizations(const Locale('pt'));
+    final en = lookupAppLocalizations(const Locale('en'));
+    expect(nombreDiaSemana(es, 1), 'Lunes');
+    expect(nombreDiaSemana(pt, 1), 'Segunda-feira');
+    expect(nombreDiaSemana(en, 7), 'Sunday');
+    expect(nombreTipoRutina(es, TipoRutina.mensual), 'Mensual (4 semanas)');
+    expect(nombreTipoRutina(en, TipoRutina.semanal), 'Weekly');
   });
 }

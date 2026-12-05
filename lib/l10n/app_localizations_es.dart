@@ -237,4 +237,168 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ejercicioRuedaAbdominal => 'Rueda abdominal';
+
+  @override
+  String get navRutina => 'Rutina';
+
+  @override
+  String get comunAceptar => 'Aceptar';
+
+  @override
+  String get comunDescartarCambios => '¿Descartar los cambios?';
+
+  @override
+  String get comunDescartar => 'Descartar';
+
+  @override
+  String get rutinaSinRutina =>
+      'Aún no tienes rutina. Crea una para planificar tus entrenamientos.';
+
+  @override
+  String get rutinaCrear => 'Crear rutina';
+
+  @override
+  String get rutinaMenuEditar => 'Editar rutina';
+
+  @override
+  String get rutinaMenuNueva => 'Nueva rutina';
+
+  @override
+  String get rutinaMenuBorrar => 'Borrar rutina';
+
+  @override
+  String rutinaConfirmarNueva(String nombre) {
+    return 'La rutina «$nombre» se sustituirá. Tus entrenamientos registrados no se borran.';
+  }
+
+  @override
+  String rutinaConfirmarBorrar(String nombre) {
+    return '¿Borrar la rutina «$nombre»? Tus entrenamientos registrados no se borran.';
+  }
+
+  @override
+  String get rutinaCopiarSemana => 'Copiar la semana anterior';
+
+  @override
+  String rutinaConfirmarCopia(int n) {
+    return 'Se sustituirá lo que hay en la semana $n.';
+  }
+
+  @override
+  String get rutinaErrorCopiar =>
+      'No se pudo copiar la semana. Inténtalo de nuevo.';
+
+  @override
+  String get rutinaTipoSemanal => 'Semanal';
+
+  @override
+  String get rutinaTipoMensual => 'Mensual (4 semanas)';
+
+  @override
+  String rutinaSemana(int n) {
+    return 'Semana $n';
+  }
+
+  @override
+  String get rutinaHoy => 'Hoy';
+
+  @override
+  String rutinaEmpieza(String fecha) {
+    return 'Empieza el $fecha';
+  }
+
+  @override
+  String get rutinaDescanso => 'Descanso';
+
+  @override
+  String rutinaNumEjercicios(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ejercicios',
+      one: '1 ejercicio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get diaLunes => 'Lunes';
+
+  @override
+  String get diaMartes => 'Martes';
+
+  @override
+  String get diaMiercoles => 'Miércoles';
+
+  @override
+  String get diaJueves => 'Jueves';
+
+  @override
+  String get diaViernes => 'Viernes';
+
+  @override
+  String get diaSabado => 'Sábado';
+
+  @override
+  String get diaDomingo => 'Domingo';
+
+  @override
+  String get rutinaFormTituloNueva => 'Nueva rutina';
+
+  @override
+  String get rutinaFormTituloEditar => 'Editar rutina';
+
+  @override
+  String get rutinaFormNombre => 'Nombre';
+
+  @override
+  String get rutinaFormTipo => 'Tipo';
+
+  @override
+  String get rutinaFormFechaInicio => 'Fecha de inicio';
+
+  @override
+  String diaRutinaTitulo(String dia, int n) {
+    return '$dia · Semana $n';
+  }
+
+  @override
+  String get diaRutinaNombre => 'Nombre del día (opcional)';
+
+  @override
+  String get diaRutinaAnadir => 'Añadir ejercicio';
+
+  @override
+  String get diaRutinaSeries => 'Series';
+
+  @override
+  String get diaRutinaReps => 'Repeticiones';
+
+  @override
+  String get diaRutinaPeso => 'Peso objetivo';
+
+  @override
+  String diaRutinaResumen(int series, int reps) {
+    return '$series × $reps';
+  }
+
+  @override
+  String diaRutinaResumenConPeso(int series, int reps, String peso) {
+    return '$series × $reps · $peso';
+  }
+
+  @override
+  String get diaRutinaErrorSeries => 'Entre 1 y 10';
+
+  @override
+  String get diaRutinaErrorReps => 'Entre 1 y 100';
+
+  @override
+  String get diaRutinaErrorPeso => 'Peso no válido';
+
+  @override
+  String get diaRutinaQuitar => 'Quitar';
+
+  @override
+  String get selectorEjercicioTitulo => 'Elegir ejercicio';
 }

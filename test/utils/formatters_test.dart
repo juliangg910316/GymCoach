@@ -1,8 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:gym_coach/domain/models/unidades.dart';
 import 'package:gym_coach/utils/formatters.dart';
 
 void main() {
+  setUpAll(initializeDateFormatting);
+
   test('peso en la unidad elegida, 1 decimal y sin decimal si es cero', () {
     expect(formatearPeso(45.36, UnidadPeso.lb, 'es'), '100 lb');
     expect(formatearPeso(45.36, UnidadPeso.kg, 'es'), '45,4 kg');
@@ -25,5 +28,19 @@ void main() {
   test('peso cero', () {
     expect(formatearPeso(0, UnidadPeso.kg, 'es'), '0 kg');
     expect(formatearPeso(0, UnidadPeso.lb, 'en'), '0 lb');
+  });
+
+  test('fecha larga sin año, como en la spec', () {
+    final lunes = DateTime(2025, 12, 8);
+    expect(formatearFechaLarga(lunes, 'es'), 'lunes 8 de diciembre');
+    expect(formatearFechaLarga(lunes, 'pt'), 'segunda-feira, 8 de dezembro');
+    expect(formatearFechaLarga(lunes, 'en'), 'Monday, December 8');
+  });
+
+  test('fecha con año para el formulario', () {
+    final lunes = DateTime(2025, 12, 8);
+    expect(formatearFecha(lunes, 'es'), contains('2025'));
+    expect(formatearFecha(lunes, 'es'), contains('diciembre'));
+    expect(formatearFecha(lunes, 'en'), contains('December'));
   });
 }

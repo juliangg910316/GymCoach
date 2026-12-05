@@ -4,6 +4,7 @@ library;
 
 import '../../../domain/models/ejercicio_predefinido.dart';
 import '../../../domain/models/grupo_muscular.dart';
+import '../../../domain/models/tipo_rutina.dart';
 import '../../../l10n/app_localizations.dart';
 
 /// Nombre del grupo muscular [grupo] en el idioma de [l10n].
@@ -72,4 +73,23 @@ Map<EjercicioPredefinido, String> nombresPredefinidos(AppLocalizations l10n) =>
     {
       for (final ejercicio in EjercicioPredefinido.values)
         ejercicio: nombrePredefinido(l10n, ejercicio),
+    };
+
+/// Nombre del día de la semana [diaSemana] (1 = lunes … 7 = domingo).
+String nombreDiaSemana(AppLocalizations l10n, int diaSemana) =>
+    switch (diaSemana) {
+      DateTime.monday => l10n.diaLunes,
+      DateTime.tuesday => l10n.diaMartes,
+      DateTime.wednesday => l10n.diaMiercoles,
+      DateTime.thursday => l10n.diaJueves,
+      DateTime.friday => l10n.diaViernes,
+      DateTime.saturday => l10n.diaSabado,
+      _ => l10n.diaDomingo,
+    };
+
+/// Nombre del tipo de rutina [tipo].
+String nombreTipoRutina(AppLocalizations l10n, TipoRutina tipo) =>
+    switch (tipo) {
+      TipoRutina.semanal => l10n.rutinaTipoSemanal,
+      TipoRutina.mensual => l10n.rutinaTipoMensual,
     };

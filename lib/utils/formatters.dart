@@ -1,8 +1,9 @@
-/// Formato de pesos y medidas para mostrarlos (RF-33, RC-4).
+/// Formato de pesos, medidas y fechas para mostrarlos (RC-4).
 ///
-/// Recibe el valor guardado (kg o cm), la unidad elegida y el idioma
-/// activo; muestra 1 decimal como máximo, sin decimal si es cero y sin
-/// separador de miles (decisión D-8 del plan).
+/// - Pesos y medidas: reciben el valor guardado (kg o cm), la unidad
+///   elegida y el idioma activo; 1 decimal como máximo, sin decimal si es
+///   cero y sin separador de miles (spec 001, decisión D-8).
+/// - Fechas: en el formato del idioma activo (spec 002, decisión D-6).
 library;
 
 import 'package:intl/intl.dart';
@@ -35,3 +36,22 @@ String _numero(double valor, String locale) {
     ..turnOffGrouping();
   return formato.format(redondear(valor, 1));
 }
+
+/// Patrones de la fecha larga sin año, por idioma.
+const _patronesFechaLarga = {
+  'es': "EEEE d 'de' MMMM",
+  'pt': "EEEE, d 'de' MMMM",
+  'en': 'EEEE, MMMM d',
+};
+
+/// Fecha larga sin año: `lunes 8 de diciembre`,
+/// `segunda-feira, 8 de dezembro`, `Monday, December 8`.
+String formatearFechaLarga(DateTime fecha, String locale) {
+  final idioma = locale.split(RegExp('[-_]')).first;
+  final patron = _patronesFechaLarga[idioma] ?? _patronesFechaLarga['en']!;
+  return DateFormat(patron, idioma).format(fecha);
+}
+
+/// Fecha completa con año, para campos de formulario.
+String formatearFecha(DateTime fecha, String locale) =>
+    DateFormat.yMMMMEEEEd(locale).format(fecha);

@@ -21,13 +21,13 @@ class EjercicioRepositoryDrift implements EjercicioRepository {
     final filas = await (_db.select(
       _db.ejercicios,
     )..where((t) => t.archivado.equals(false))).get();
-    return [for (final fila in filas) ?_aDominio(fila)];
+    return [for (final fila in filas) ?ejercicioDesdeFila(fila)];
   });
 
   @override
   Future<Result<Ejercicio>> obtener(int id) => _intentar(() async {
     final fila = await _fila(id);
-    return _aDominio(fila) ?? (throw EjercicioNoEncontrado(id));
+    return ejercicioDesdeFila(fila) ?? (throw EjercicioNoEncontrado(id));
   });
 
   @override
@@ -43,7 +43,7 @@ class EjercicioRepositoryDrift implements EjercicioRepository {
             grupo: grupo,
           ),
         );
-    return _aDominio(fila)!;
+    return ejercicioDesdeFila(fila)!;
   });
 
   @override
@@ -57,7 +57,7 @@ class EjercicioRepositoryDrift implements EjercicioRepository {
       await (_db.update(_db.ejercicios)..where((t) => t.id.equals(id))).write(
         EjerciciosCompanion(nombre: Value(nombre.trim()), grupo: Value(grupo)),
       );
-      return _aDominio(await _fila(id))!;
+      return ejercicioDesdeFila(await _fila(id))!;
     }),
   );
 
@@ -78,10 +78,16 @@ class EjercicioRepositoryDrift implements EjercicioRepository {
     }),
   );
 
-  /// Si el ejercicio aparece en otras tablas. En la spec 001 todavía no
-  /// hay rutinas ni entrenamientos: las specs 002 y 003 añaden aquí sus
-  /// consultas.
-  Future<bool> _usado(int id) async => false;
+  /// Si el ejercicio aparece en la rutina (spec 002). La spec 003 añadirá
+  /// aquí los entrenamientos registrados.
+  Future<bool> _usado(int id) async {
+    final uso =
+        await (_db.select(_db.ejerciciosPlanificados)
+              ..where((t) => t.ejercicioId.equals(id))
+              ..limit(1))
+            .getSingleOrNull();
+    return uso != null;
+  }
 
   Future<EjercicioRow> _fila(int id) async {
     final fila = await (_db.select(
@@ -96,23 +102,6 @@ class EjercicioRepositoryDrift implements EjercicioRepository {
     return fila;
   }
 
-  /// Convierte una fila en un ejercicio de dominio. Devuelve `null` si la
-  /// clave de un predefinido no existe en esta versión de la app.
-  Ejercicio? _aDominio(EjercicioRow fila) {
-    if (fila.clave case final clave?) {
-      final tipo = EjercicioPredefinido.values.asNameMap()[clave];
-      return tipo == null
-          ? null
-          : Ejercicio.predefinido(id: fila.id, tipo: tipo);
-    }
-    return Ejercicio.propio(
-      id: fila.id,
-      nombre: fila.nombre ?? '',
-      grupo: fila.grupo,
-      archivado: fila.archivado,
-    );
-  }
-
   Future<Result<T>> _intentar<T>(Future<T> Function() accion) async {
     try {
       return Result.ok(await accion());
@@ -120,4 +109,20 @@ class EjercicioRepositoryDrift implements EjercicioRepository {
       return Result.error(e);
     }
   }
+}
+
+/// Convierte una fila en un ejercicio de dominio. Devuelve `null` si la
+/// clave de un predefinido no existe en esta versión de la app. La usan
+/// también otros repositorios que leen ejercicios (p. ej. la rutina).
+Ejercicio? ejercicioDesdeFila(EjercicioRow fila) {
+  if (fila.clave case final clave?) {
+    final tipo = EjercicioPredefinido.values.asNameMap()[clave];
+    return tipo == null ? null : Ejercicio.predefinido(id: fila.id, tipo: tipo);
+  }
+  return Ejercicio.propio(
+    id: fila.id,
+    nombre: fila.nombre ?? '',
+    grupo: fila.grupo,
+    archivado: fila.archivado,
+  );
 }

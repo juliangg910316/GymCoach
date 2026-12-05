@@ -1,7 +1,10 @@
 /// Base de datos local (drift / SQLite): fuente de verdad de los datos.
 ///
-/// Versión 1 (spec 001): tablas `ejercicios` y `preferencias`. Los
-/// ejercicios predefinidos se siembran al abrir la base de datos si
+/// - Versión 1 (spec 001): tablas `ejercicios` y `preferencias`.
+/// - Versión 2 (spec 002): tablas `rutinas`, `dias_rutina` y
+///   `ejercicios_planificados`.
+///
+/// Los ejercicios predefinidos se siembran al abrir la base de datos si
 /// faltan, de forma idempotente (plan de la spec 001, §4.5).
 library;
 
@@ -9,6 +12,7 @@ import 'package:drift/drift.dart';
 
 import '../../../domain/models/ejercicio_predefinido.dart';
 import '../../../domain/models/grupo_muscular.dart';
+import '../../../domain/models/tipo_rutina.dart';
 import '../../../domain/models/unidades.dart';
 
 part 'app_database.g.dart';
@@ -51,17 +55,100 @@ class TablaPreferencias extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// La rutina del usuario (el repositorio garantiza que solo hay una).
+@DataClassName('RutinaRow')
+class Rutinas extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  TextColumn get nombre => text()();
+
+  TextColumn get tipo => textEnum<TipoRutina>()();
+
+  /// Lunes de inicio del ciclo, como texto `yyyy-MM-dd`.
+  TextColumn get fechaInicio => text()();
+}
+
+/// Días de entrenamiento de la rutina (los de descanso no tienen fila).
+@DataClassName('DiaRutinaRow')
+class DiasRutina extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  IntColumn get rutinaId =>
+      integer().references(Rutinas, #id, onDelete: KeyAction.cascade)();
+
+  IntColumn get semana => integer()();
+
+  /// 1 = lunes … 7 = domingo.
+  IntColumn get diaSemana => integer()();
+
+  TextColumn get nombre => text().nullable()();
+
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+    {rutinaId, semana, diaSemana},
+  ];
+
+  @override
+  List<String> get customConstraints => [
+    'CHECK (semana BETWEEN 1 AND 4)',
+    'CHECK (dia_semana BETWEEN 1 AND 7)',
+  ];
+}
+
+/// Ejercicios de cada día de la rutina, en orden.
+@DataClassName('EjercicioPlanificadoRow')
+class EjerciciosPlanificados extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  IntColumn get diaRutinaId =>
+      integer().references(DiasRutina, #id, onDelete: KeyAction.cascade)();
+
+  /// Sin cascada: un ejercicio en uso se archiva, nunca se elimina.
+  IntColumn get ejercicioId => integer().references(Ejercicios, #id)();
+
+  IntColumn get orden => integer()();
+
+  IntColumn get series => integer()();
+
+  IntColumn get repsObjetivo => integer()();
+
+  RealColumn get pesoObjetivoKg => real().nullable()();
+
+  @override
+  List<String> get customConstraints => [
+    'CHECK (series BETWEEN 1 AND 10)',
+    'CHECK (reps_objetivo BETWEEN 1 AND 100)',
+    'CHECK (peso_objetivo_kg IS NULL OR peso_objetivo_kg >= 0)',
+  ];
+}
+
 /// Base de datos de la app.
-@DriftDatabase(tables: [Ejercicios, TablaPreferencias])
+@DriftDatabase(
+  tables: [
+    Ejercicios,
+    TablaPreferencias,
+    Rutinas,
+    DiasRutina,
+    EjerciciosPlanificados,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        // Spec 002: rutinas. No toca las tablas de la versión 1.
+        await m.createTable(rutinas);
+        await m.createTable(diasRutina);
+        await m.createTable(ejerciciosPlanificados);
+      }
+    },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
       await _sembrarPredefinidos();

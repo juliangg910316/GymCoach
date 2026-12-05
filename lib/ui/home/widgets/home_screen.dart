@@ -1,7 +1,7 @@
 /// Pantalla principal: barra de navegación inferior con las pestañas.
 ///
-/// Spec 001: Ejercicios y Ajustes. Las specs siguientes añaden aquí sus
-/// pestañas.
+/// Spec 001: Ejercicios y Ajustes. Spec 002: Rutina, como primera pestaña.
+/// Las specs siguientes añaden aquí sus pestañas.
 library;
 
 import 'package:flutter/material.dart';
@@ -12,6 +12,8 @@ import '../../ajustes/view_model/ajustes_cubit.dart';
 import '../../ajustes/widgets/ajustes_screen.dart';
 import '../../ejercicios/view_model/ejercicios_cubit.dart';
 import '../../ejercicios/widgets/ejercicios_screen.dart';
+import '../../rutina/view_model/rutina_cubit.dart';
+import '../../rutina/widgets/rutina_screen.dart';
 
 /// Contenedor de las pestañas (RF-1, RF-2). La pestaña elegida es estado
 /// efímero de la interfaz (decisión D-9 del plan).
@@ -31,8 +33,10 @@ class _HomeScreenState extends State<HomeScreen> {
     // elegidas en Ajustes), ya que no hay streams.
     switch (pestana) {
       case 0:
-        context.read<EjerciciosCubit>().cargar();
+        context.read<RutinaCubit>().cargar();
       case 1:
+        context.read<EjerciciosCubit>().cargar();
+      case 2:
         context.read<AjustesCubit>().cargar();
     }
   }
@@ -43,12 +47,17 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       body: IndexedStack(
         index: _pestana,
-        children: const [EjerciciosScreen(), AjustesScreen()],
+        children: const [RutinaScreen(), EjerciciosScreen(), AjustesScreen()],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _pestana,
         onDestinationSelected: _elegir,
         destinations: [
+          NavigationDestination(
+            icon: const Icon(Icons.event_note_outlined),
+            selectedIcon: const Icon(Icons.event_note),
+            label: l10n.navRutina,
+          ),
           NavigationDestination(
             icon: const Icon(Icons.fitness_center_outlined),
             selectedIcon: const Icon(Icons.fitness_center),

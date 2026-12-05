@@ -82,5 +82,128 @@
   "ejercicioPlancha": "Plancha",
   "ejercicioCrunch": "Crunch abdominal",
   "ejercicioElevacionPiernasColgado": "Elevación de piernas colgado",
-  "ejercicioRuedaAbdominal": "Rueda abdominal"
+  "ejercicioRuedaAbdominal": "Rueda abdominal",
+  "navRutina": "Rutina",
+  "comunAceptar": "Aceptar",
+  "comunDescartarCambios": "¿Descartar los cambios?",
+  "comunDescartar": "Descartar",
+  "rutinaSinRutina": "Aún no tienes rutina. Crea una para planificar tus entrenamientos.",
+  "rutinaCrear": "Crear rutina",
+  "rutinaMenuEditar": "Editar rutina",
+  "rutinaMenuNueva": "Nueva rutina",
+  "rutinaMenuBorrar": "Borrar rutina",
+  "rutinaConfirmarNueva": "La rutina «{nombre}» se sustituirá. Tus entrenamientos registrados no se borran.",
+  "@rutinaConfirmarNueva": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "rutinaConfirmarBorrar": "¿Borrar la rutina «{nombre}»? Tus entrenamientos registrados no se borran.",
+  "@rutinaConfirmarBorrar": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "rutinaCopiarSemana": "Copiar la semana anterior",
+  "rutinaConfirmarCopia": "Se sustituirá lo que hay en la semana {n}.",
+  "@rutinaConfirmarCopia": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rutinaErrorCopiar": "No se pudo copiar la semana. Inténtalo de nuevo.",
+  "rutinaTipoSemanal": "Semanal",
+  "rutinaTipoMensual": "Mensual (4 semanas)",
+  "rutinaSemana": "Semana {n}",
+  "@rutinaSemana": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rutinaHoy": "Hoy",
+  "rutinaEmpieza": "Empieza el {fecha}",
+  "@rutinaEmpieza": {
+    "description": "Fecha ya formateada según el idioma (p. ej. «lunes 8 de diciembre»).",
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "rutinaDescanso": "Descanso",
+  "rutinaNumEjercicios": "{n, plural, =1{1 ejercicio} other{{n} ejercicios}}",
+  "@rutinaNumEjercicios": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "diaLunes": "Lunes",
+  "diaMartes": "Martes",
+  "diaMiercoles": "Miércoles",
+  "diaJueves": "Jueves",
+  "diaViernes": "Viernes",
+  "diaSabado": "Sábado",
+  "diaDomingo": "Domingo",
+  "rutinaFormTituloNueva": "Nueva rutina",
+  "rutinaFormTituloEditar": "Editar rutina",
+  "rutinaFormNombre": "Nombre",
+  "rutinaFormTipo": "Tipo",
+  "rutinaFormFechaInicio": "Fecha de inicio",
+  "diaRutinaTitulo": "{dia} · Semana {n}",
+  "@diaRutinaTitulo": {
+    "placeholders": {
+      "dia": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "diaRutinaNombre": "Nombre del día (opcional)",
+  "diaRutinaAnadir": "Añadir ejercicio",
+  "diaRutinaSeries": "Series",
+  "diaRutinaReps": "Repeticiones",
+  "diaRutinaPeso": "Peso objetivo",
+  "diaRutinaResumen": "{series} × {reps}",
+  "@diaRutinaResumen": {
+    "placeholders": {
+      "series": {
+        "type": "int"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "diaRutinaResumenConPeso": "{series} × {reps} · {peso}",
+  "@diaRutinaResumenConPeso": {
+    "description": "Peso ya formateado con su unidad.",
+    "placeholders": {
+      "series": {
+        "type": "int"
+      },
+      "reps": {
+        "type": "int"
+      },
+      "peso": {
+        "type": "String"
+      }
+    }
+  },
+  "diaRutinaErrorSeries": "Entre 1 y 10",
+  "diaRutinaErrorReps": "Entre 1 y 100",
+  "diaRutinaErrorPeso": "Peso no válido",
+  "diaRutinaQuitar": "Quitar",
+  "selectorEjercicioTitulo": "Elegir ejercicio"
 }

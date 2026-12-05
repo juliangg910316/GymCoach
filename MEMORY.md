@@ -1,7 +1,7 @@
 # MEMORY.md -- GymCoach
 
 ## Estado actual (2026-12-04)
-- Proyecto Flutter (Android e iOS, `com.juliangg.gym_coach`) con el esqueleto de arquitectura: `Result<T>`, DI (get_it), router, drift (`schemaVersion 1`, esquema en `drift_schemas/`), l10n es/pt/en y tema provisional.
+- Proyecto Flutter (Android e iOS, `com.juliangg.gym_coach`) con el esqueleto de arquitectura: `Result<T>`, DI (get_it), router, drift (`schemaVersion 2`, esquemas v1 y v2 en `drift_schemas/`, test de migración con `SchemaVerifier`), l10n es/pt/en y tema provisional.
 - Documentación SDD lista: `docs/constitution.md` y `docs/ESPECIFICACION.md` **aprobadas** (2026-12-04), skill `sdd`, comandos `/sdd-*` y reglas en `.claude/rules/`.
 - Spec 001 (`specs/001-ejercicios-y-ajustes/spec.md`) aprobada e **implementada** (2026-12-04). `plan.md` **aprobado** (2026-12-04), con sus dependencias (§2), `characters` permitido en `domain/` (D-3) y los textos `comunErrorCargar`/`comunReintentar`. `tasks.md` **aprobado** (2026-12-04): 10 tareas, bloque A (T1–T8, ⏸ catálogo y unidades en el móvil) y bloque B (T9–T10, ⏸ final). **Bloque A (T1–T8) implementado** (2026-12-04): 81 tests en verde; ⏸ de T8 confirmado por el autor. **Bloque B (T9–T10) implementado** (2026-12-04): 107 tests en verde; ⏸ final de T10 confirmado. **Spec 001 implementada** (validada el 2026-12-04; recorrido manual es/pt/en aprobado). Pendiente heredado: probar el archivado de RF-23 en drift con la spec 002 (D-7). Decisiones: barra inferior (Ejercicios, Ajustes); predefinidos no editables; propios con borrado → archivado si están en uso; 8 grupos fijos; kg/cm por defecto y unidades independientes; búsqueda + filtro por grupo.
 - Supabase: **el proyecto aún no existe** (hace falta para la spec 008). `env.json` (ignorado por git) tendrá `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`; plantilla en `env.example.json`.
@@ -25,12 +25,15 @@
 - Tests de Cubit con `cubit.stream.listen`: esperar `Future.delayed(Duration.zero)` antes de cancelar, o se pierde el último estado.
 - En widget tests, `tester.pageBack()` no encuentra el botón de volver en Flutter 3.47: usar `tester.binding.handlePopRoute()` (botón atrás del sistema).
 - `dart format` reindenta los tests: aplicar los reemplazos de texto después de formatear, no antes.
+- `valor(await repo.obtener())!` con `Result<T?>`: Dart infiere mal el genérico y da `null`; escribir `valor<Rutina?>(...)`.
+- drift: `.check(columna.isBetweenValues(...))` dentro del getter da el lint `recursive_getters`; usar `customConstraints` de la tabla.
+- Widget tests con listas largas: la pantalla de prueba es 800×600; agrandar `tester.view.physicalSize` (y `addTearDown(tester.view.reset)`).
 - (Heredado de Rueda Viva) RC-3 incluye los textos propios de Flutter/Material: hace falta `flutter_localizations`, no solo `intl`.
 - (Heredado de Rueda Viva) No controlar el móvil con `adb shell input`; las comprobaciones interactivas las hace el autor.
 
 ## Próximos pasos
 - [x] Aprobar `docs/constitution.md` y `docs/ESPECIFICACION.md` (2026-12-04).
 - [x] Spec 001 — ejercicios y ajustes, implementada (2026-12-04).
-- [ ] Spec 002 — `spec.md` **aprobada** (2026-12-04); siguiente: `/sdd-plan 002-rutinas`: pestaña Rutina (primera), mensual con «Copiar la semana anterior», inicio en lunes editable, tipo fijo, series 1–10 / reps 1–100 / peso opcional, nueva y borrar con confirmación. Al hacer el plan: `_usado()` del repositorio de ejercicios debe consultar las rutinas (RF-23 de la 001) y se añade su test de archivado en drift.
+- [ ] Spec 002 — spec, plan y tareas **aprobados** (2026-12-04/05). **Bloque A (T1–T7) implementado** (2026-12-05): 197 tests en verde, analyze limpio, APK debug compila; ⏸ de T7 confirmado por el autor (migración v1→v2 correcta en su móvil). Siguiente: bloque B (T8–T10: selector, día de la rutina, ⏸ final). `_usado()` ya consulta `ejercicios_planificados` (archivado real de RF-23 de la 001, con test). Desvíos menores del plan: `TipoRutina` en `domain/models/tipo_rutina.dart`; `semanaInicialDelSelector(inicio, tipo, hoy)`; `sumarDias` en `fechas.dart`; CHECK de las tablas como `customConstraints`; errores de nombre de rutina reutilizan `ejercicioFormErrorNombre*`.
 - [ ] Specs 002–009 (ver `docs/ESPECIFICACION.md`, sección 7).
 - [ ] Antes de la 008: crear el proyecto de Supabase y la API key de Claude (y de Gemini) siguiendo `docs/setup/supabase-y-ia.md`.

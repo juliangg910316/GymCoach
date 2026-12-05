@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:drift/drift.dart' show Value, driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_coach/data/repositories/ejercicio_repository.dart';
@@ -9,6 +9,7 @@ import 'package:gym_coach/data/services/database/app_database.dart';
 import 'package:gym_coach/domain/models/ejercicio.dart';
 import 'package:gym_coach/domain/models/ejercicio_predefinido.dart';
 import 'package:gym_coach/domain/models/grupo_muscular.dart';
+import 'package:gym_coach/domain/models/tipo_rutina.dart';
 import 'package:gym_coach/utils/result.dart';
 
 T valor<T>(Result<T> resultado) => switch (resultado) {
@@ -121,6 +122,54 @@ void main() {
     expect(await repo.obtener(creado.id), isA<Error<Ejercicio>>());
     expect(valor(await repo.listar()), hasLength(35));
   });
+
+  test(
+    'un propio usado en la rutina está en uso y se archiva al borrarlo',
+    () async {
+      final creado = valor(
+        await repo.crear(nombre: 'Remo T', grupo: GrupoMuscular.espalda),
+      );
+      final rutinaId = await db
+          .into(db.rutinas)
+          .insert(
+            RutinasCompanion.insert(
+              nombre: 'Fuerza',
+              tipo: TipoRutina.semanal,
+              fechaInicio: '2026-01-19',
+            ),
+          );
+      final diaId = await db
+          .into(db.diasRutina)
+          .insert(
+            DiasRutinaCompanion.insert(
+              rutinaId: rutinaId,
+              semana: 1,
+              diaSemana: 1,
+              nombre: const Value('Espalda'),
+            ),
+          );
+      await db
+          .into(db.ejerciciosPlanificados)
+          .insert(
+            EjerciciosPlanificadosCompanion.insert(
+              diaRutinaId: diaId,
+              ejercicioId: creado.id,
+              orden: 0,
+              series: 4,
+              repsObjetivo: 8,
+            ),
+          );
+
+      expect(valor(await repo.estaEnUso(creado.id)), isTrue);
+      expect(valor(await repo.borrar(creado.id)), ResultadoBorrado.archivado);
+      expect(
+        valor(await repo.listar()).map((e) => e.id),
+        isNot(contains(creado.id)),
+      );
+      final archivado = valor(await repo.obtener(creado.id)) as Propio;
+      expect(archivado.archivado, isTrue);
+    },
+  );
 
   test('editar o borrar un predefinido devuelve un error', () async {
     final predefinido = valor(await repo.listar()).first;

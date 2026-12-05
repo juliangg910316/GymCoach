@@ -8,4 +8,7 @@ abstract final class RouteNames {
 
   /// Formulario de ejercicio propio. Argumento: `int?` (id; `null` = nuevo).
   static const ejercicioForm = '/ejercicio';
+
+  /// Formulario de rutina. Argumento: `bool` (`true` = editar la actual).
+  static const rutinaForm = '/rutina/formulario';
 }

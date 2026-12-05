@@ -543,6 +543,282 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Rueda abdominal'**
   String get ejercicioRuedaAbdominal;
+
+  /// No description provided for @navRutina.
+  ///
+  /// In es, this message translates to:
+  /// **'Rutina'**
+  String get navRutina;
+
+  /// No description provided for @comunAceptar.
+  ///
+  /// In es, this message translates to:
+  /// **'Aceptar'**
+  String get comunAceptar;
+
+  /// No description provided for @comunDescartarCambios.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Descartar los cambios?'**
+  String get comunDescartarCambios;
+
+  /// No description provided for @comunDescartar.
+  ///
+  /// In es, this message translates to:
+  /// **'Descartar'**
+  String get comunDescartar;
+
+  /// No description provided for @rutinaSinRutina.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no tienes rutina. Crea una para planificar tus entrenamientos.'**
+  String get rutinaSinRutina;
+
+  /// No description provided for @rutinaCrear.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear rutina'**
+  String get rutinaCrear;
+
+  /// No description provided for @rutinaMenuEditar.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar rutina'**
+  String get rutinaMenuEditar;
+
+  /// No description provided for @rutinaMenuNueva.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva rutina'**
+  String get rutinaMenuNueva;
+
+  /// No description provided for @rutinaMenuBorrar.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar rutina'**
+  String get rutinaMenuBorrar;
+
+  /// No description provided for @rutinaConfirmarNueva.
+  ///
+  /// In es, this message translates to:
+  /// **'La rutina «{nombre}» se sustituirá. Tus entrenamientos registrados no se borran.'**
+  String rutinaConfirmarNueva(String nombre);
+
+  /// No description provided for @rutinaConfirmarBorrar.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Borrar la rutina «{nombre}»? Tus entrenamientos registrados no se borran.'**
+  String rutinaConfirmarBorrar(String nombre);
+
+  /// No description provided for @rutinaCopiarSemana.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar la semana anterior'**
+  String get rutinaCopiarSemana;
+
+  /// No description provided for @rutinaConfirmarCopia.
+  ///
+  /// In es, this message translates to:
+  /// **'Se sustituirá lo que hay en la semana {n}.'**
+  String rutinaConfirmarCopia(int n);
+
+  /// No description provided for @rutinaErrorCopiar.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo copiar la semana. Inténtalo de nuevo.'**
+  String get rutinaErrorCopiar;
+
+  /// No description provided for @rutinaTipoSemanal.
+  ///
+  /// In es, this message translates to:
+  /// **'Semanal'**
+  String get rutinaTipoSemanal;
+
+  /// No description provided for @rutinaTipoMensual.
+  ///
+  /// In es, this message translates to:
+  /// **'Mensual (4 semanas)'**
+  String get rutinaTipoMensual;
+
+  /// No description provided for @rutinaSemana.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana {n}'**
+  String rutinaSemana(int n);
+
+  /// No description provided for @rutinaHoy.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy'**
+  String get rutinaHoy;
+
+  /// Fecha ya formateada según el idioma (p. ej. «lunes 8 de diciembre»).
+  ///
+  /// In es, this message translates to:
+  /// **'Empieza el {fecha}'**
+  String rutinaEmpieza(String fecha);
+
+  /// No description provided for @rutinaDescanso.
+  ///
+  /// In es, this message translates to:
+  /// **'Descanso'**
+  String get rutinaDescanso;
+
+  /// No description provided for @rutinaNumEjercicios.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 ejercicio} other{{n} ejercicios}}'**
+  String rutinaNumEjercicios(int n);
+
+  /// No description provided for @diaLunes.
+  ///
+  /// In es, this message translates to:
+  /// **'Lunes'**
+  String get diaLunes;
+
+  /// No description provided for @diaMartes.
+  ///
+  /// In es, this message translates to:
+  /// **'Martes'**
+  String get diaMartes;
+
+  /// No description provided for @diaMiercoles.
+  ///
+  /// In es, this message translates to:
+  /// **'Miércoles'**
+  String get diaMiercoles;
+
+  /// No description provided for @diaJueves.
+  ///
+  /// In es, this message translates to:
+  /// **'Jueves'**
+  String get diaJueves;
+
+  /// No description provided for @diaViernes.
+  ///
+  /// In es, this message translates to:
+  /// **'Viernes'**
+  String get diaViernes;
+
+  /// No description provided for @diaSabado.
+  ///
+  /// In es, this message translates to:
+  /// **'Sábado'**
+  String get diaSabado;
+
+  /// No description provided for @diaDomingo.
+  ///
+  /// In es, this message translates to:
+  /// **'Domingo'**
+  String get diaDomingo;
+
+  /// No description provided for @rutinaFormTituloNueva.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva rutina'**
+  String get rutinaFormTituloNueva;
+
+  /// No description provided for @rutinaFormTituloEditar.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar rutina'**
+  String get rutinaFormTituloEditar;
+
+  /// No description provided for @rutinaFormNombre.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get rutinaFormNombre;
+
+  /// No description provided for @rutinaFormTipo.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo'**
+  String get rutinaFormTipo;
+
+  /// No description provided for @rutinaFormFechaInicio.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha de inicio'**
+  String get rutinaFormFechaInicio;
+
+  /// No description provided for @diaRutinaTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'{dia} · Semana {n}'**
+  String diaRutinaTitulo(String dia, int n);
+
+  /// No description provided for @diaRutinaNombre.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre del día (opcional)'**
+  String get diaRutinaNombre;
+
+  /// No description provided for @diaRutinaAnadir.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir ejercicio'**
+  String get diaRutinaAnadir;
+
+  /// No description provided for @diaRutinaSeries.
+  ///
+  /// In es, this message translates to:
+  /// **'Series'**
+  String get diaRutinaSeries;
+
+  /// No description provided for @diaRutinaReps.
+  ///
+  /// In es, this message translates to:
+  /// **'Repeticiones'**
+  String get diaRutinaReps;
+
+  /// No description provided for @diaRutinaPeso.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso objetivo'**
+  String get diaRutinaPeso;
+
+  /// No description provided for @diaRutinaResumen.
+  ///
+  /// In es, this message translates to:
+  /// **'{series} × {reps}'**
+  String diaRutinaResumen(int series, int reps);
+
+  /// Peso ya formateado con su unidad.
+  ///
+  /// In es, this message translates to:
+  /// **'{series} × {reps} · {peso}'**
+  String diaRutinaResumenConPeso(int series, int reps, String peso);
+
+  /// No description provided for @diaRutinaErrorSeries.
+  ///
+  /// In es, this message translates to:
+  /// **'Entre 1 y 10'**
+  String get diaRutinaErrorSeries;
+
+  /// No description provided for @diaRutinaErrorReps.
+  ///
+  /// In es, this message translates to:
+  /// **'Entre 1 y 100'**
+  String get diaRutinaErrorReps;
+
+  /// No description provided for @diaRutinaErrorPeso.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso no válido'**
+  String get diaRutinaErrorPeso;
+
+  /// No description provided for @diaRutinaQuitar.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar'**
+  String get diaRutinaQuitar;
+
+  /// No description provided for @selectorEjercicioTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir ejercicio'**
+  String get selectorEjercicioTitulo;
 }
 
 class _AppLocalizationsDelegate
