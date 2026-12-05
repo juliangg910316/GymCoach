@@ -78,15 +78,21 @@ class EjercicioRepositoryDrift implements EjercicioRepository {
     }),
   );
 
-  /// Si el ejercicio aparece en la rutina (spec 002). La spec 003 añadirá
-  /// aquí los entrenamientos registrados.
+  /// Si el ejercicio aparece en la rutina (spec 002) o en algún
+  /// entrenamiento guardado (spec 003, RF-27).
   Future<bool> _usado(int id) async {
-    final uso =
+    final enRutina =
         await (_db.select(_db.ejerciciosPlanificados)
               ..where((t) => t.ejercicioId.equals(id))
               ..limit(1))
             .getSingleOrNull();
-    return uso != null;
+    if (enRutina != null) return true;
+    final enEntrenamiento =
+        await (_db.select(_db.ejerciciosRealizados)
+              ..where((t) => t.ejercicioId.equals(id))
+              ..limit(1))
+            .getSingleOrNull();
+    return enEntrenamiento != null;
   }
 
   Future<EjercicioRow> _fila(int id) async {

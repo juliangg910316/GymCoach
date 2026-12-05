@@ -8,6 +8,8 @@ import 'package:get_it/get_it.dart';
 
 import '../data/repositories/ejercicio_repository.dart';
 import '../data/repositories/ejercicio_repository_drift.dart';
+import '../data/repositories/entrenamiento_repository.dart';
+import '../data/repositories/entrenamiento_repository_drift.dart';
 import '../data/repositories/preferencias_repository.dart';
 import '../data/repositories/preferencias_repository_drift.dart';
 import '../data/repositories/rutina_repository.dart';
@@ -18,6 +20,7 @@ import '../ui/app/view_model/idioma_cubit.dart';
 import '../ui/dia_rutina/view_model/dia_rutina_cubit.dart';
 import '../ui/ejercicio_form/view_model/ejercicio_form_cubit.dart';
 import '../ui/ejercicios/view_model/ejercicios_cubit.dart';
+import '../ui/entrenamiento/view_model/entrenamiento_cubit.dart';
 import '../ui/rutina/view_model/rutina_cubit.dart';
 import '../ui/rutina_form/view_model/rutina_form_cubit.dart';
 
@@ -41,6 +44,9 @@ void setupDependencies() {
     )
     ..registerLazySingleton<RutinaRepository>(
       () => RutinaRepositoryDrift(database: getIt()),
+    )
+    ..registerLazySingleton<EntrenamientoRepository>(
+      () => EntrenamientoRepositoryDrift(database: getIt()),
     );
 
   // Cubits (uno nuevo por pantalla; IdiomaCubit, uno para toda la app)
@@ -58,6 +64,13 @@ void setupDependencies() {
       () => AjustesCubit(preferenciasRepository: getIt()),
     )
     ..registerFactory<RutinaCubit>(() => RutinaCubit(rutinaRepository: getIt()))
+    ..registerFactory<EntrenamientoCubit>(
+      () => EntrenamientoCubit(
+        entrenamientoRepository: getIt(),
+        rutinaRepository: getIt(),
+        preferenciasRepository: getIt(),
+      ),
+    )
     ..registerFactory<RutinaFormCubit>(
       () => RutinaFormCubit(rutinaRepository: getIt()),
     )

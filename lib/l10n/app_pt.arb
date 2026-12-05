@@ -124,5 +124,18 @@
   "ajustesIdiomaSistema": "Idioma do sistema",
   "idiomaEspanol": "Español",
   "idiomaPortugues": "Português",
-  "idiomaIngles": "English"
+  "idiomaIngles": "English",
+  "navHoy": "Hoje",
+  "hoyCabeceraHoy": "Hoje · {fecha}",
+  "hoyVolverHoy": "Hoje",
+  "hoyDiaAnterior": "Dia anterior",
+  "hoyDiaSiguiente": "Próximo dia",
+  "hoyNombreYSemana": "{nombre} · Semana {n}",
+  "hoyEntrenado": "Treinado",
+  "hoySinRutina": "Você ainda não tem uma rotina. Adicione exercícios para registrar seu treino.",
+  "hoyDescanso": "Dia de descanso. Se for treinar mesmo assim, adicione um exercício.",
+  "hoySinEjercicios": "Não há exercícios neste treino.",
+  "hoyColSerie": "Série",
+  "hoyColPeso": "Peso",
+  "hoyColReps": "Reps"
 }

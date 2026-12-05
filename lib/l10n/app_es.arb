@@ -219,5 +219,36 @@
   "idiomaIngles": "English",
   "@idiomaIngles": {
     "description": "Nombre del idioma en ese idioma: igual en los tres ARB (D-16)."
-  }
+  },
+  "navHoy": "Hoy",
+  "hoyCabeceraHoy": "Hoy · {fecha}",
+  "@hoyCabeceraHoy": {
+    "description": "Fecha ya formateada según el idioma (p. ej. «jueves 22 de enero»).",
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "hoyVolverHoy": "Hoy",
+  "hoyDiaAnterior": "Día anterior",
+  "hoyDiaSiguiente": "Día siguiente",
+  "hoyNombreYSemana": "{nombre} · Semana {n}",
+  "@hoyNombreYSemana": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hoyEntrenado": "Entrenado",
+  "hoySinRutina": "Aún no tienes rutina. Añade ejercicios para registrar lo que entrenas.",
+  "hoyDescanso": "Día de descanso. Si entrenas igualmente, añade un ejercicio.",
+  "hoySinEjercicios": "No hay ejercicios en este entrenamiento.",
+  "hoyColSerie": "Serie",
+  "hoyColPeso": "Peso",
+  "hoyColReps": "Reps"
 }

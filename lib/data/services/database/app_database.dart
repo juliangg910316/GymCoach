@@ -4,6 +4,8 @@
 /// - Versión 2 (spec 002): tablas `rutinas`, `dias_rutina` y
 ///   `ejercicios_planificados`.
 /// - Versión 3 (cambio de la spec 001): columna `idioma` en `preferencias`.
+/// - Versión 4 (spec 003): tablas `entrenamientos`, `ejercicios_realizados`
+///   y `series`.
 ///
 /// Los ejercicios predefinidos se siembran al abrir la base de datos si
 /// faltan, de forma idempotente (plan de la spec 001, §4.5).
@@ -128,6 +130,60 @@ class EjerciciosPlanificados extends Table {
   ];
 }
 
+/// Entrenamiento de un día. Un día guardado sin ejercicios conserva su
+/// fila (plan de la spec 003, D-6).
+@DataClassName('EntrenamientoRow')
+class Entrenamientos extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  /// Fecha local como texto `yyyy-MM-dd`.
+  TextColumn get dia => text().unique()();
+}
+
+/// Ejercicios de cada entrenamiento, en orden.
+@DataClassName('EjercicioRealizadoRow')
+class EjerciciosRealizados extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  IntColumn get entrenamientoId =>
+      integer().references(Entrenamientos, #id, onDelete: KeyAction.cascade)();
+
+  /// Sin cascada: un ejercicio en uso se archiva, nunca se elimina.
+  IntColumn get ejercicioId => integer().references(Ejercicios, #id)();
+
+  IntColumn get orden => integer()();
+}
+
+/// Series de cada ejercicio realizado, en orden.
+@DataClassName('SerieRow')
+class SeriesRealizadas extends Table {
+  @override
+  String get tableName => 'series';
+
+  IntColumn get id => integer().autoIncrement()();
+
+  IntColumn get ejercicioRealizadoId => integer().references(
+    EjerciciosRealizados,
+    #id,
+    onDelete: KeyAction.cascade,
+  )();
+
+  IntColumn get orden => integer()();
+
+  /// Peso en kg; 0 es peso corporal.
+  RealColumn get pesoKg => real()();
+
+  IntColumn get reps => integer()();
+
+  BoolColumn get hecha => boolean().withDefault(const Constant(false))();
+
+  @override
+  List<String> get customConstraints => [
+    'CHECK (peso_kg >= 0)',
+    'CHECK (reps BETWEEN 1 AND 100)',
+  ];
+}
+
 /// Base de datos de la app.
 @DriftDatabase(
   tables: [
@@ -136,13 +192,16 @@ class EjerciciosPlanificados extends Table {
     Rutinas,
     DiasRutina,
     EjerciciosPlanificados,
+    Entrenamientos,
+    EjerciciosRealizados,
+    SeriesRealizadas,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -158,6 +217,12 @@ class AppDatabase extends _$AppDatabase {
         // Selector de idioma (spec 001, RF-36): las filas existentes quedan
         // con 'sistema', el comportamiento de siempre.
         await m.addColumn(tablaPreferencias, tablaPreferencias.idioma);
+      }
+      if (from < 4) {
+        // Spec 003: entrenamientos. No toca las tablas anteriores.
+        await m.createTable(entrenamientos);
+        await m.createTable(ejerciciosRealizados);
+        await m.createTable(seriesRealizadas);
       }
     },
     beforeOpen: (details) async {

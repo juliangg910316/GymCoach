@@ -171,6 +171,32 @@ void main() {
     },
   );
 
+  test(
+    'un propio usado solo en un entrenamiento se archiva al borrarlo',
+    () async {
+      final creado = valor(
+        await repo.crear(nombre: 'Remo T', grupo: GrupoMuscular.espalda),
+      );
+      final entrenamientoId = await db
+          .into(db.entrenamientos)
+          .insert(EntrenamientosCompanion.insert(dia: '2026-01-22'));
+      await db
+          .into(db.ejerciciosRealizados)
+          .insert(
+            EjerciciosRealizadosCompanion.insert(
+              entrenamientoId: entrenamientoId,
+              ejercicioId: creado.id,
+              orden: 0,
+            ),
+          );
+
+      expect(valor(await repo.estaEnUso(creado.id)), isTrue);
+      expect(valor(await repo.borrar(creado.id)), ResultadoBorrado.archivado);
+      final archivado = valor(await repo.obtener(creado.id)) as Propio;
+      expect(archivado.archivado, isTrue);
+    },
+  );
+
   test('editar o borrar un predefinido devuelve un error', () async {
     final predefinido = valor(await repo.listar()).first;
     expect(

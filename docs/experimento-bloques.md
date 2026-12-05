@@ -19,6 +19,7 @@
 | 2026-12-05 | 002 | A | T1–T7 (7) | No | 197 en verde; analyze sin avisos; APK debug compila | 0 (confirmado por el autor) | Fallos resueltos dentro del bloque: inferencia del genérico en un helper de test, lint `recursive_getters` con los CHECK de drift (pasados a `customConstraints`), dos tests mal planteados (borrar sin días, lista fuera de la pantalla de prueba). Desvíos menores del plan, ver la entrega |
 | 2026-12-05 | 002 | B | T8–T10 (3) | No | 228 en verde; analyze sin avisos; APK debug compila | 1 (corregido y confirmado por el autor): la app se cerraba al mantener pulsado un ejercicio para reordenarlo (la fila arrastrada leía el Cubit desde el Overlay). Corregido con un test que arrastra | Dos fallos de test resueltos dentro del bloque (montar la app dos veces en un test; falta de `pump()` antes de volver con `PopScope`). Dos ayudas pequeñas no previstas en el plan (`nombreEjercicio`, `formatearPesoEditable`) |
 | 2026-12-05 | 001 (cambio: idioma) | C | T11–T12 (2) | No | 244 en verde; analyze sin avisos; APK debug compila | 0 (confirmado por el autor) | Un aviso de import sin usar resuelto dentro del bloque (expectativa del test de migración sin actualizar). Sin desvíos del plan |
+| 2026-12-05 | 003 | A | T1–T5 (5) | No | 294 en verde; analyze sin avisos; APK debug compila | 0 (confirmado por el autor) | Dos fallos resueltos dentro del bloque: un test de error de BD mal planteado (la tabla borrada no se llegaba a tocar) y un aviso `prefer_initializing_formals`. Sin desvíos del plan |
 
 ## Conclusiones
 

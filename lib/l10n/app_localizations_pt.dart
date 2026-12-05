@@ -415,4 +415,49 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get idiomaIngles => 'English';
+
+  @override
+  String get navHoy => 'Hoje';
+
+  @override
+  String hoyCabeceraHoy(String fecha) {
+    return 'Hoje · $fecha';
+  }
+
+  @override
+  String get hoyVolverHoy => 'Hoje';
+
+  @override
+  String get hoyDiaAnterior => 'Dia anterior';
+
+  @override
+  String get hoyDiaSiguiente => 'Próximo dia';
+
+  @override
+  String hoyNombreYSemana(String nombre, int n) {
+    return '$nombre · Semana $n';
+  }
+
+  @override
+  String get hoyEntrenado => 'Treinado';
+
+  @override
+  String get hoySinRutina =>
+      'Você ainda não tem uma rotina. Adicione exercícios para registrar seu treino.';
+
+  @override
+  String get hoyDescanso =>
+      'Dia de descanso. Se for treinar mesmo assim, adicione um exercício.';
+
+  @override
+  String get hoySinEjercicios => 'Não há exercícios neste treino.';
+
+  @override
+  String get hoyColSerie => 'Série';
+
+  @override
+  String get hoyColPeso => 'Peso';
+
+  @override
+  String get hoyColReps => 'Reps';
 }

@@ -1,0 +1,217 @@
+/// Pestaña Hoy (spec 003): el entrenamiento del día mostrado, o lo
+/// previsto en la rutina, con la elección del día.
+library;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../domain/fechas.dart';
+import '../../../domain/models/tipo_rutina.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../utils/formatters.dart';
+import '../../core/themes/dimens.dart';
+import '../../core/ui/estado_error.dart';
+import '../../core/ui/estado_vacio.dart';
+import '../view_model/entrenamiento_cubit.dart';
+import '../view_model/entrenamiento_state.dart';
+import 'tarjeta_ejercicio.dart';
+
+/// Pestaña Hoy (RF-1 a RF-8, RF-23 y RF-29).
+class EntrenamientoScreen extends StatelessWidget {
+  const EntrenamientoScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      BlocBuilder<EntrenamientoCubit, EntrenamientoState>(
+        builder: (context, state) => Scaffold(
+          appBar: _BarraDia(state: state),
+          body: switch (state.status) {
+            EntrenamientoStatus.cargando => const Center(
+              child: CircularProgressIndicator(),
+            ),
+            EntrenamientoStatus.error => EstadoError(
+              onReintentar: context.read<EntrenamientoCubit>().cargar,
+            ),
+            EntrenamientoStatus.listo => _Contenido(state: state),
+          },
+        ),
+      );
+}
+
+/// Flechas, fecha (abre el calendario) y botón Hoy (RF-2 a RF-5).
+class _BarraDia extends StatelessWidget implements PreferredSizeWidget {
+  const _BarraDia({required this.state});
+
+  final EntrenamientoState state;
+
+  @override
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+
+  Future<void> _elegirFecha(BuildContext context) async {
+    final (dia, hoy) = (state.dia, state.hoy);
+    if (dia == null || hoy == null) return;
+    final cubit = context.read<EntrenamientoCubit>();
+    final elegida = await showDatePicker(
+      context: context,
+      initialDate: dia,
+      // El calendario necesita un primer día (plan §10, D-10).
+      firstDate: DateTime(2000),
+      lastDate: hoy,
+    );
+    if (elegida != null && !cubit.isClosed) await cubit.irA(elegida);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final cubit = context.read<EntrenamientoCubit>();
+    final (dia, hoy) = (state.dia, state.hoy);
+    final idioma = Localizations.localeOf(context).languageCode;
+    final fecha = dia == null ? '' : formatearFechaLarga(dia, idioma);
+    return AppBar(
+      leading: IconButton(
+        tooltip: l10n.hoyDiaAnterior,
+        icon: const Icon(Icons.chevron_left),
+        onPressed: dia == null ? null : () => cubit.irA(sumarDias(dia, -1)),
+      ),
+      title: InkWell(
+        onTap: () => _elegirFecha(context),
+        child: Text(
+          dia == null
+              ? l10n.navHoy
+              : state.esHoy
+              ? l10n.hoyCabeceraHoy(fecha)
+              : fecha,
+        ),
+      ),
+      actions: [
+        if (!state.esHoy && hoy != null)
+          TextButton(
+            onPressed: () => cubit.irA(hoy),
+            child: Text(l10n.hoyVolverHoy),
+          ),
+        IconButton(
+          tooltip: l10n.hoyDiaSiguiente,
+          icon: const Icon(Icons.chevron_right),
+          onPressed: state.puedeAvanzar && dia != null
+              ? () => cubit.irA(sumarDias(dia, 1))
+              : null,
+        ),
+      ],
+    );
+  }
+}
+
+/// Día de la rutina, marca Entrenado y los ejercicios (o un mensaje).
+class _Contenido extends StatelessWidget {
+  const _Contenido({required this.state});
+
+  final EntrenamientoState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final resumen = _resumen(l10n);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (resumen != null || state.entrenado)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              Dimens.margen,
+              Dimens.separacion,
+              Dimens.margen,
+              0,
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    resumen ?? '',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                if (state.entrenado)
+                  Chip(
+                    avatar: const Icon(Icons.check_circle),
+                    label: Text(l10n.hoyEntrenado),
+                  ),
+              ],
+            ),
+          ),
+        Expanded(
+          child: state.ejercicios.isEmpty
+              ? _SinEjercicios(state: state)
+              : ListView(
+                  padding: const EdgeInsets.all(Dimens.separacion),
+                  children: [
+                    for (final realizado in state.ejercicios)
+                      TarjetaEjercicio(
+                        realizado: realizado,
+                        unidadPeso: state.unidadPeso,
+                      ),
+                    const _AnadirEjercicio(),
+                  ],
+                ),
+        ),
+      ],
+    );
+  }
+
+  /// "Pecho · Semana 2", "Semana 2" o "Pecho" según lo previsto (RF-2).
+  String? _resumen(AppLocalizations l10n) {
+    final previsto = state.previsto;
+    if (previsto == null) return null;
+    final nombre = previsto.nombre;
+    final mensual = state.tipoRutina == TipoRutina.mensual;
+    return switch ((nombre, mensual)) {
+      (final nombre?, true) => l10n.hoyNombreYSemana(nombre, previsto.semana),
+      (null, true) => l10n.rutinaSemana(previsto.semana),
+      (final nombre?, false) => nombre,
+      (null, false) => null,
+    };
+  }
+}
+
+/// Mensaje cuando no hay ejercicios (RF-8, RF-23, RC-2).
+class _SinEjercicios extends StatelessWidget {
+  const _SinEjercicios({required this.state});
+
+  final EntrenamientoState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final mensaje = state.guardado
+        ? l10n.hoySinEjercicios
+        : state.tipoRutina == null
+        ? l10n.hoySinRutina
+        : l10n.hoyDescanso;
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          EstadoVacio(icono: Icons.fitness_center, mensaje: mensaje),
+          const _AnadirEjercicio(),
+        ],
+      ),
+    );
+  }
+}
+
+/// Botón Añadir ejercicio. Se activa en la tarea T8 de la spec 003.
+class _AnadirEjercicio extends StatelessWidget {
+  const _AnadirEjercicio();
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(Dimens.separacion),
+    child: Center(
+      child: FilledButton.icon(
+        onPressed: null,
+        icon: const Icon(Icons.add),
+        label: Text(AppLocalizations.of(context).diaRutinaAnadir),
+      ),
+    ),
+  );
+}

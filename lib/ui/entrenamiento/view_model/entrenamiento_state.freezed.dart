@@ -1,0 +1,357 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'entrenamiento_state.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
+T _$identity<T>(T value) => value;
+/// @nodoc
+mixin _$EntrenamientoState {
+
+ EntrenamientoStatus get status;/// Día mostrado (fecha local sin hora); `null` antes de la primera
+/// carga.
+ DateTime? get dia;/// Hoy, según el reloj, en la última carga.
+ DateTime? get hoy;/// Lo previsto en la rutina para el día mostrado; `null` si no hay.
+ DiaRutina? get previsto;/// Tipo de la rutina actual; `null` si no hay rutina.
+ TipoRutina? get tipoRutina;/// `true` si el día mostrado tiene entrenamiento guardado.
+ bool get guardado;/// Ejercicios en pantalla: lo guardado o, si no hay, lo previsto.
+ List<EjercicioRealizado> get ejercicios;/// La última vez de cada ejercicio del día, por id de ejercicio.
+ Map<int, UltimaVez> get ultimasVeces; UnidadPeso get unidadPeso;
+/// Create a copy of EntrenamientoState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$EntrenamientoStateCopyWith<EntrenamientoState> get copyWith => _$EntrenamientoStateCopyWithImpl<EntrenamientoState>(this as EntrenamientoState, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as EntrenamientoState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EntrenamientoState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.dia, _this.dia) || other.dia == _this.dia)&&(identical(other.hoy, _this.hoy) || other.hoy == _this.hoy)&&(identical(other.previsto, _this.previsto) || other.previsto == _this.previsto)&&(identical(other.tipoRutina, _this.tipoRutina) || other.tipoRutina == _this.tipoRutina)&&(identical(other.guardado, _this.guardado) || other.guardado == _this.guardado)&&const DeepCollectionEquality().equals(other.ejercicios, _this.ejercicios)&&const DeepCollectionEquality().equals(other.ultimasVeces, _this.ultimasVeces)&&(identical(other.unidadPeso, _this.unidadPeso) || other.unidadPeso == _this.unidadPeso));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as EntrenamientoState;
+  return Object.hash(runtimeType,_this.status,_this.dia,_this.hoy,_this.previsto,_this.tipoRutina,_this.guardado,const DeepCollectionEquality().hash(_this.ejercicios),const DeepCollectionEquality().hash(_this.ultimasVeces),_this.unidadPeso);
+}
+
+@override
+String toString() {
+  final _this = this as EntrenamientoState;
+  return 'EntrenamientoState(status: ${_this.status}, dia: ${_this.dia}, hoy: ${_this.hoy}, previsto: ${_this.previsto}, tipoRutina: ${_this.tipoRutina}, guardado: ${_this.guardado}, ejercicios: ${_this.ejercicios}, ultimasVeces: ${_this.ultimasVeces}, unidadPeso: ${_this.unidadPeso})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $EntrenamientoStateCopyWith<$Res>  {
+  factory $EntrenamientoStateCopyWith(EntrenamientoState value, $Res Function(EntrenamientoState) _then) = _$EntrenamientoStateCopyWithImpl;
+@useResult
+$Res call({
+ EntrenamientoStatus status, DateTime? dia, DateTime? hoy, DiaRutina? previsto, TipoRutina? tipoRutina, bool guardado, List<EjercicioRealizado> ejercicios, Map<int, UltimaVez> ultimasVeces, UnidadPeso unidadPeso
+});
+
+
+$DiaRutinaCopyWith<$Res>? get previsto;
+
+}
+/// @nodoc
+class _$EntrenamientoStateCopyWithImpl<$Res>
+    implements $EntrenamientoStateCopyWith<$Res> {
+  _$EntrenamientoStateCopyWithImpl(this._self, this._then);
+
+  final EntrenamientoState _self;
+  final $Res Function(EntrenamientoState) _then;
+
+/// Create a copy of EntrenamientoState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? dia = freezed,Object? hoy = freezed,Object? previsto = freezed,Object? tipoRutina = freezed,Object? guardado = null,Object? ejercicios = null,Object? ultimasVeces = null,Object? unidadPeso = null,}) {
+  return _then(EntrenamientoState(
+status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as EntrenamientoStatus,dia: freezed == dia ? _self.dia : dia // ignore: cast_nullable_to_non_nullable
+as DateTime?,hoy: freezed == hoy ? _self.hoy : hoy // ignore: cast_nullable_to_non_nullable
+as DateTime?,previsto: freezed == previsto ? _self.previsto : previsto // ignore: cast_nullable_to_non_nullable
+as DiaRutina?,tipoRutina: freezed == tipoRutina ? _self.tipoRutina : tipoRutina // ignore: cast_nullable_to_non_nullable
+as TipoRutina?,guardado: null == guardado ? _self.guardado : guardado // ignore: cast_nullable_to_non_nullable
+as bool,ejercicios: null == ejercicios ? _self.ejercicios : ejercicios // ignore: cast_nullable_to_non_nullable
+as List<EjercicioRealizado>,ultimasVeces: null == ultimasVeces ? _self.ultimasVeces : ultimasVeces // ignore: cast_nullable_to_non_nullable
+as Map<int, UltimaVez>,unidadPeso: null == unidadPeso ? _self.unidadPeso : unidadPeso // ignore: cast_nullable_to_non_nullable
+as UnidadPeso,
+  ));
+}
+/// Create a copy of EntrenamientoState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$DiaRutinaCopyWith<$Res>? get previsto {
+    if (_self.previsto == null) {
+    return null;
+  }
+
+  return $DiaRutinaCopyWith<$Res>(_self.previsto!, (value) {
+    return _then(_self.copyWith(previsto: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [EntrenamientoState].
+extension EntrenamientoStatePatterns on EntrenamientoState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _EntrenamientoState value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _EntrenamientoState() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _EntrenamientoState value)  $default,){
+final _that = this;
+switch (_that) {
+case _EntrenamientoState():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _EntrenamientoState value)?  $default,){
+final _that = this;
+switch (_that) {
+case _EntrenamientoState() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( EntrenamientoStatus status,  DateTime? dia,  DateTime? hoy,  DiaRutina? previsto,  TipoRutina? tipoRutina,  bool guardado,  List<EjercicioRealizado> ejercicios,  Map<int, UltimaVez> ultimasVeces,  UnidadPeso unidadPeso)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _EntrenamientoState() when $default != null:
+return $default(_that.status,_that.dia,_that.hoy,_that.previsto,_that.tipoRutina,_that.guardado,_that.ejercicios,_that.ultimasVeces,_that.unidadPeso);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( EntrenamientoStatus status,  DateTime? dia,  DateTime? hoy,  DiaRutina? previsto,  TipoRutina? tipoRutina,  bool guardado,  List<EjercicioRealizado> ejercicios,  Map<int, UltimaVez> ultimasVeces,  UnidadPeso unidadPeso)  $default,) {final _that = this;
+switch (_that) {
+case _EntrenamientoState():
+return $default(_that.status,_that.dia,_that.hoy,_that.previsto,_that.tipoRutina,_that.guardado,_that.ejercicios,_that.ultimasVeces,_that.unidadPeso);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( EntrenamientoStatus status,  DateTime? dia,  DateTime? hoy,  DiaRutina? previsto,  TipoRutina? tipoRutina,  bool guardado,  List<EjercicioRealizado> ejercicios,  Map<int, UltimaVez> ultimasVeces,  UnidadPeso unidadPeso)?  $default,) {final _that = this;
+switch (_that) {
+case _EntrenamientoState() when $default != null:
+return $default(_that.status,_that.dia,_that.hoy,_that.previsto,_that.tipoRutina,_that.guardado,_that.ejercicios,_that.ultimasVeces,_that.unidadPeso);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _EntrenamientoState extends EntrenamientoState {
+  const _EntrenamientoState({this.status = EntrenamientoStatus.cargando, this.dia, this.hoy, this.previsto, this.tipoRutina, this.guardado = false,  List<EjercicioRealizado> ejercicios = const <EjercicioRealizado>[],  Map<int, UltimaVez> ultimasVeces = const <int, UltimaVez>{}, this.unidadPeso = UnidadPeso.kg}): _ejercicios = ejercicios,_ultimasVeces = ultimasVeces,super._();
+  
+
+@override@JsonKey() final  EntrenamientoStatus status;
+/// Día mostrado (fecha local sin hora); `null` antes de la primera
+/// carga.
+@override final  DateTime? dia;
+/// Hoy, según el reloj, en la última carga.
+@override final  DateTime? hoy;
+/// Lo previsto en la rutina para el día mostrado; `null` si no hay.
+@override final  DiaRutina? previsto;
+/// Tipo de la rutina actual; `null` si no hay rutina.
+@override final  TipoRutina? tipoRutina;
+/// `true` si el día mostrado tiene entrenamiento guardado.
+@override@JsonKey() final  bool guardado;
+/// Ejercicios en pantalla: lo guardado o, si no hay, lo previsto.
+ final  List<EjercicioRealizado> _ejercicios;
+/// Ejercicios en pantalla: lo guardado o, si no hay, lo previsto.
+@override@JsonKey() List<EjercicioRealizado> get ejercicios {
+  if (_ejercicios is EqualUnmodifiableListView) return _ejercicios;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_ejercicios);
+}
+
+/// La última vez de cada ejercicio del día, por id de ejercicio.
+ final  Map<int, UltimaVez> _ultimasVeces;
+/// La última vez de cada ejercicio del día, por id de ejercicio.
+@override@JsonKey() Map<int, UltimaVez> get ultimasVeces {
+  if (_ultimasVeces is EqualUnmodifiableMapView) return _ultimasVeces;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_ultimasVeces);
+}
+
+@override@JsonKey() final  UnidadPeso unidadPeso;
+
+/// Create a copy of EntrenamientoState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$EntrenamientoStateCopyWith<_EntrenamientoState> get copyWith => __$EntrenamientoStateCopyWithImpl<_EntrenamientoState>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EntrenamientoState&&(identical(other.status, status) || other.status == status)&&(identical(other.dia, dia) || other.dia == dia)&&(identical(other.hoy, hoy) || other.hoy == hoy)&&(identical(other.previsto, previsto) || other.previsto == previsto)&&(identical(other.tipoRutina, tipoRutina) || other.tipoRutina == tipoRutina)&&(identical(other.guardado, guardado) || other.guardado == guardado)&&const DeepCollectionEquality().equals(other.ejercicios, _ejercicios)&&const DeepCollectionEquality().equals(other.ultimasVeces, _ultimasVeces)&&(identical(other.unidadPeso, unidadPeso) || other.unidadPeso == unidadPeso));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,status,dia,hoy,previsto,tipoRutina,guardado,const DeepCollectionEquality().hash(_ejercicios),const DeepCollectionEquality().hash(_ultimasVeces),unidadPeso);
+}
+
+@override
+String toString() {
+    return 'EntrenamientoState(status: $status, dia: $dia, hoy: $hoy, previsto: $previsto, tipoRutina: $tipoRutina, guardado: $guardado, ejercicios: $ejercicios, ultimasVeces: $ultimasVeces, unidadPeso: $unidadPeso)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$EntrenamientoStateCopyWith<$Res> implements $EntrenamientoStateCopyWith<$Res> {
+  factory _$EntrenamientoStateCopyWith(_EntrenamientoState value, $Res Function(_EntrenamientoState) _then) = __$EntrenamientoStateCopyWithImpl;
+@override @useResult
+$Res call({
+ EntrenamientoStatus status, DateTime? dia, DateTime? hoy, DiaRutina? previsto, TipoRutina? tipoRutina, bool guardado, List<EjercicioRealizado> ejercicios, Map<int, UltimaVez> ultimasVeces, UnidadPeso unidadPeso
+});
+
+
+@override $DiaRutinaCopyWith<$Res>? get previsto;
+
+}
+/// @nodoc
+class __$EntrenamientoStateCopyWithImpl<$Res>
+    implements _$EntrenamientoStateCopyWith<$Res> {
+  __$EntrenamientoStateCopyWithImpl(this._self, this._then);
+
+  final _EntrenamientoState _self;
+  final $Res Function(_EntrenamientoState) _then;
+
+/// Create a copy of EntrenamientoState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? dia = freezed,Object? hoy = freezed,Object? previsto = freezed,Object? tipoRutina = freezed,Object? guardado = null,Object? ejercicios = null,Object? ultimasVeces = null,Object? unidadPeso = null,}) {
+  return _then(_EntrenamientoState(
+status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as EntrenamientoStatus,dia: freezed == dia ? _self.dia : dia // ignore: cast_nullable_to_non_nullable
+as DateTime?,hoy: freezed == hoy ? _self.hoy : hoy // ignore: cast_nullable_to_non_nullable
+as DateTime?,previsto: freezed == previsto ? _self.previsto : previsto // ignore: cast_nullable_to_non_nullable
+as DiaRutina?,tipoRutina: freezed == tipoRutina ? _self.tipoRutina : tipoRutina // ignore: cast_nullable_to_non_nullable
+as TipoRutina?,guardado: null == guardado ? _self.guardado : guardado // ignore: cast_nullable_to_non_nullable
+as bool,ejercicios: null == ejercicios ? _self._ejercicios : ejercicios // ignore: cast_nullable_to_non_nullable
+as List<EjercicioRealizado>,ultimasVeces: null == ultimasVeces ? _self._ultimasVeces : ultimasVeces // ignore: cast_nullable_to_non_nullable
+as Map<int, UltimaVez>,unidadPeso: null == unidadPeso ? _self.unidadPeso : unidadPeso // ignore: cast_nullable_to_non_nullable
+as UnidadPeso,
+  ));
+}
+
+/// Create a copy of EntrenamientoState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$DiaRutinaCopyWith<$Res>? get previsto {
+    if (_self.previsto == null) {
+    return null;
+  }
+
+  return $DiaRutinaCopyWith<$Res>(_self.previsto!, (value) {
+    return _then(_self.copyWith(previsto: value));
+  });
+}
+}
+
+// dart format on

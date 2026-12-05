@@ -849,6 +849,84 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'English'**
   String get idiomaIngles;
+
+  /// No description provided for @navHoy.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy'**
+  String get navHoy;
+
+  /// Fecha ya formateada según el idioma (p. ej. «jueves 22 de enero»).
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy · {fecha}'**
+  String hoyCabeceraHoy(String fecha);
+
+  /// No description provided for @hoyVolverHoy.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy'**
+  String get hoyVolverHoy;
+
+  /// No description provided for @hoyDiaAnterior.
+  ///
+  /// In es, this message translates to:
+  /// **'Día anterior'**
+  String get hoyDiaAnterior;
+
+  /// No description provided for @hoyDiaSiguiente.
+  ///
+  /// In es, this message translates to:
+  /// **'Día siguiente'**
+  String get hoyDiaSiguiente;
+
+  /// No description provided for @hoyNombreYSemana.
+  ///
+  /// In es, this message translates to:
+  /// **'{nombre} · Semana {n}'**
+  String hoyNombreYSemana(String nombre, int n);
+
+  /// No description provided for @hoyEntrenado.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenado'**
+  String get hoyEntrenado;
+
+  /// No description provided for @hoySinRutina.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no tienes rutina. Añade ejercicios para registrar lo que entrenas.'**
+  String get hoySinRutina;
+
+  /// No description provided for @hoyDescanso.
+  ///
+  /// In es, this message translates to:
+  /// **'Día de descanso. Si entrenas igualmente, añade un ejercicio.'**
+  String get hoyDescanso;
+
+  /// No description provided for @hoySinEjercicios.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay ejercicios en este entrenamiento.'**
+  String get hoySinEjercicios;
+
+  /// No description provided for @hoyColSerie.
+  ///
+  /// In es, this message translates to:
+  /// **'Serie'**
+  String get hoyColSerie;
+
+  /// No description provided for @hoyColPeso.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso'**
+  String get hoyColPeso;
+
+  /// No description provided for @hoyColReps.
+  ///
+  /// In es, this message translates to:
+  /// **'Reps'**
+  String get hoyColReps;
 }
 
 class _AppLocalizationsDelegate

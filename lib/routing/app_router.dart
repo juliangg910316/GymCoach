@@ -13,6 +13,7 @@ import '../ui/dia_rutina/widgets/dia_rutina_screen.dart';
 import '../ui/ejercicio_form/view_model/ejercicio_form_cubit.dart';
 import '../ui/ejercicio_form/widgets/ejercicio_form_screen.dart';
 import '../ui/ejercicios/view_model/ejercicios_cubit.dart';
+import '../ui/entrenamiento/view_model/entrenamiento_cubit.dart';
 import '../ui/home/widgets/home_screen.dart';
 import '../ui/rutina/view_model/rutina_cubit.dart';
 import '../ui/rutina_form/view_model/rutina_form_cubit.dart';
@@ -34,6 +35,9 @@ abstract final class AppRouter {
           settings: settings,
           builder: (_) => MultiBlocProvider(
             providers: [
+              BlocProvider(
+                create: (_) => getIt<EntrenamientoCubit>()..cargar(),
+              ),
               BlocProvider(create: (_) => getIt<RutinaCubit>()..cargar()),
               BlocProvider(create: (_) => getIt<EjerciciosCubit>()..cargar()),
               BlocProvider(create: (_) => getIt<AjustesCubit>()..cargar()),
