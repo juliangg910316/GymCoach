@@ -3,6 +3,7 @@
 /// - Versión 1 (spec 001): tablas `ejercicios` y `preferencias`.
 /// - Versión 2 (spec 002): tablas `rutinas`, `dias_rutina` y
 ///   `ejercicios_planificados`.
+/// - Versión 3 (cambio de la spec 001): columna `idioma` en `preferencias`.
 ///
 /// Los ejercicios predefinidos se siembran al abrir la base de datos si
 /// faltan, de forma idempotente (plan de la spec 001, §4.5).
@@ -12,6 +13,7 @@ import 'package:drift/drift.dart';
 
 import '../../../domain/models/ejercicio_predefinido.dart';
 import '../../../domain/models/grupo_muscular.dart';
+import '../../../domain/models/idioma.dart';
 import '../../../domain/models/tipo_rutina.dart';
 import '../../../domain/models/unidades.dart';
 
@@ -50,6 +52,10 @@ class TablaPreferencias extends Table {
   TextColumn get unidadPeso => textEnum<UnidadPeso>()();
 
   TextColumn get unidadMedida => textEnum<UnidadMedida>()();
+
+  /// Idioma elegido en Ajustes (versión 3); `sistema` sigue al del móvil.
+  TextColumn get idioma =>
+      textEnum<Idioma>().withDefault(Constant(Idioma.sistema.name))();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
@@ -136,7 +142,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -147,6 +153,11 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(rutinas);
         await m.createTable(diasRutina);
         await m.createTable(ejerciciosPlanificados);
+      }
+      if (from < 3) {
+        // Selector de idioma (spec 001, RF-36): las filas existentes quedan
+        // con 'sistema', el comportamiento de siempre.
+        await m.addColumn(tablaPreferencias, tablaPreferencias.idioma);
       }
     },
     beforeOpen: (details) async {

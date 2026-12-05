@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Preferencias {
 
- UnidadPeso get unidadPeso; UnidadMedida get unidadMedida;
+ UnidadPeso get unidadPeso; UnidadMedida get unidadMedida; Idioma get idioma;
 /// Create a copy of Preferencias
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $PreferenciasCopyWith<Preferencias> get copyWith => _$PreferenciasCopyWithImpl<P
 @override
 bool operator ==(Object other) {
   final _this = this as Preferencias;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Preferencias&&(identical(other.unidadPeso, _this.unidadPeso) || other.unidadPeso == _this.unidadPeso)&&(identical(other.unidadMedida, _this.unidadMedida) || other.unidadMedida == _this.unidadMedida));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Preferencias&&(identical(other.unidadPeso, _this.unidadPeso) || other.unidadPeso == _this.unidadPeso)&&(identical(other.unidadMedida, _this.unidadMedida) || other.unidadMedida == _this.unidadMedida)&&(identical(other.idioma, _this.idioma) || other.idioma == _this.idioma));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Preferencias;
-  return Object.hash(runtimeType,_this.unidadPeso,_this.unidadMedida);
+  return Object.hash(runtimeType,_this.unidadPeso,_this.unidadMedida,_this.idioma);
 }
 
 @override
 String toString() {
   final _this = this as Preferencias;
-  return 'Preferencias(unidadPeso: ${_this.unidadPeso}, unidadMedida: ${_this.unidadMedida})';
+  return 'Preferencias(unidadPeso: ${_this.unidadPeso}, unidadMedida: ${_this.unidadMedida}, idioma: ${_this.idioma})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $PreferenciasCopyWith<$Res>  {
   factory $PreferenciasCopyWith(Preferencias value, $Res Function(Preferencias) _then) = _$PreferenciasCopyWithImpl;
 @useResult
 $Res call({
- UnidadPeso unidadPeso, UnidadMedida unidadMedida
+ UnidadPeso unidadPeso, UnidadMedida unidadMedida, Idioma idioma
 });
 
 
@@ -68,11 +68,12 @@ class _$PreferenciasCopyWithImpl<$Res>
 
 /// Create a copy of Preferencias
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? unidadPeso = null,Object? unidadMedida = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? unidadPeso = null,Object? unidadMedida = null,Object? idioma = null,}) {
   return _then(Preferencias(
 unidadPeso: null == unidadPeso ? _self.unidadPeso : unidadPeso // ignore: cast_nullable_to_non_nullable
 as UnidadPeso,unidadMedida: null == unidadMedida ? _self.unidadMedida : unidadMedida // ignore: cast_nullable_to_non_nullable
-as UnidadMedida,
+as UnidadMedida,idioma: null == idioma ? _self.idioma : idioma // ignore: cast_nullable_to_non_nullable
+as Idioma,
   ));
 }
 
@@ -157,10 +158,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( UnidadPeso unidadPeso,  UnidadMedida unidadMedida)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( UnidadPeso unidadPeso,  UnidadMedida unidadMedida,  Idioma idioma)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Preferencias() when $default != null:
-return $default(_that.unidadPeso,_that.unidadMedida);case _:
+return $default(_that.unidadPeso,_that.unidadMedida,_that.idioma);case _:
   return orElse();
 
 }
@@ -178,10 +179,10 @@ return $default(_that.unidadPeso,_that.unidadMedida);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( UnidadPeso unidadPeso,  UnidadMedida unidadMedida)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( UnidadPeso unidadPeso,  UnidadMedida unidadMedida,  Idioma idioma)  $default,) {final _that = this;
 switch (_that) {
 case _Preferencias():
-return $default(_that.unidadPeso,_that.unidadMedida);case _:
+return $default(_that.unidadPeso,_that.unidadMedida,_that.idioma);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +199,10 @@ return $default(_that.unidadPeso,_that.unidadMedida);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( UnidadPeso unidadPeso,  UnidadMedida unidadMedida)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( UnidadPeso unidadPeso,  UnidadMedida unidadMedida,  Idioma idioma)?  $default,) {final _that = this;
 switch (_that) {
 case _Preferencias() when $default != null:
-return $default(_that.unidadPeso,_that.unidadMedida);case _:
+return $default(_that.unidadPeso,_that.unidadMedida,_that.idioma);case _:
   return null;
 
 }
@@ -213,11 +214,12 @@ return $default(_that.unidadPeso,_that.unidadMedida);case _:
 
 
 class _Preferencias implements Preferencias {
-  const _Preferencias({this.unidadPeso = UnidadPeso.kg, this.unidadMedida = UnidadMedida.cm});
+  const _Preferencias({this.unidadPeso = UnidadPeso.kg, this.unidadMedida = UnidadMedida.cm, this.idioma = Idioma.sistema});
   
 
 @override@JsonKey() final  UnidadPeso unidadPeso;
 @override@JsonKey() final  UnidadMedida unidadMedida;
+@override@JsonKey() final  Idioma idioma;
 
 /// Create a copy of Preferencias
 /// with the given fields replaced by the non-null parameter values.
@@ -229,18 +231,18 @@ _$PreferenciasCopyWith<_Preferencias> get copyWith => __$PreferenciasCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Preferencias&&(identical(other.unidadPeso, unidadPeso) || other.unidadPeso == unidadPeso)&&(identical(other.unidadMedida, unidadMedida) || other.unidadMedida == unidadMedida));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Preferencias&&(identical(other.unidadPeso, unidadPeso) || other.unidadPeso == unidadPeso)&&(identical(other.unidadMedida, unidadMedida) || other.unidadMedida == unidadMedida)&&(identical(other.idioma, idioma) || other.idioma == idioma));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,unidadPeso,unidadMedida);
+    return Object.hash(runtimeType,unidadPeso,unidadMedida,idioma);
 }
 
 @override
 String toString() {
-    return 'Preferencias(unidadPeso: $unidadPeso, unidadMedida: $unidadMedida)';
+    return 'Preferencias(unidadPeso: $unidadPeso, unidadMedida: $unidadMedida, idioma: $idioma)';
 }
 
 
@@ -251,7 +253,7 @@ abstract mixin class _$PreferenciasCopyWith<$Res> implements $PreferenciasCopyWi
   factory _$PreferenciasCopyWith(_Preferencias value, $Res Function(_Preferencias) _then) = __$PreferenciasCopyWithImpl;
 @override @useResult
 $Res call({
- UnidadPeso unidadPeso, UnidadMedida unidadMedida
+ UnidadPeso unidadPeso, UnidadMedida unidadMedida, Idioma idioma
 });
 
 
@@ -268,11 +270,12 @@ class __$PreferenciasCopyWithImpl<$Res>
 
 /// Create a copy of Preferencias
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? unidadPeso = null,Object? unidadMedida = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? unidadPeso = null,Object? unidadMedida = null,Object? idioma = null,}) {
   return _then(_Preferencias(
 unidadPeso: null == unidadPeso ? _self.unidadPeso : unidadPeso // ignore: cast_nullable_to_non_nullable
 as UnidadPeso,unidadMedida: null == unidadMedida ? _self.unidadMedida : unidadMedida // ignore: cast_nullable_to_non_nullable
-as UnidadMedida,
+as UnidadMedida,idioma: null == idioma ? _self.idioma : idioma // ignore: cast_nullable_to_non_nullable
+as Idioma,
   ));
 }
 

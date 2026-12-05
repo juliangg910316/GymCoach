@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../config/dependencies.dart';
 import '../domain/models/ejercicio.dart';
 import '../ui/ajustes/view_model/ajustes_cubit.dart';
+import '../ui/app/view_model/idioma_cubit.dart';
 import '../ui/dia_rutina/view_model/dia_rutina_cubit.dart';
 import '../ui/dia_rutina/widgets/dia_rutina_screen.dart';
 import '../ui/ejercicio_form/view_model/ejercicio_form_cubit.dart';
@@ -21,6 +22,11 @@ import 'route_names.dart';
 
 /// Router de rutas nombradas nativas.
 abstract final class AppRouter {
+  /// Envuelve la app con los Cubits de app, que viven por encima del
+  /// `MaterialApp` (el del idioma, plan §13, D-13).
+  static Widget conProveedoresDeApp(Widget app) =>
+      BlocProvider(create: (_) => getIt<IdiomaCubit>()..cargar(), child: app);
+
   /// `onGenerateRoute` de la app.
   static Route<void>? onGenerateRoute(RouteSettings settings) =>
       switch (settings.name) {

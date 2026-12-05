@@ -400,4 +400,19 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get selectorEjercicioTitulo => 'Escolher exercício';
+
+  @override
+  String get ajustesIdioma => 'Idioma';
+
+  @override
+  String get ajustesIdiomaSistema => 'Idioma do sistema';
+
+  @override
+  String get idiomaEspanol => 'Español';
+
+  @override
+  String get idiomaPortugues => 'Português';
+
+  @override
+  String get idiomaIngles => 'English';
 }

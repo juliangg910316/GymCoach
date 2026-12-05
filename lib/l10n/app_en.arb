@@ -119,5 +119,10 @@
   "diaRutinaErrorReps": "Between 1 and 100",
   "diaRutinaErrorPeso": "Invalid weight",
   "diaRutinaQuitar": "Remove",
-  "selectorEjercicioTitulo": "Choose exercise"
+  "selectorEjercicioTitulo": "Choose exercise",
+  "ajustesIdioma": "Language",
+  "ajustesIdiomaSistema": "System language",
+  "idiomaEspanol": "Español",
+  "idiomaPortugues": "Português",
+  "idiomaIngles": "English"
 }

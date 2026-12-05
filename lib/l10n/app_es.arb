@@ -205,5 +205,19 @@
   "diaRutinaErrorReps": "Entre 1 y 100",
   "diaRutinaErrorPeso": "Peso no válido",
   "diaRutinaQuitar": "Quitar",
-  "selectorEjercicioTitulo": "Elegir ejercicio"
+  "selectorEjercicioTitulo": "Elegir ejercicio",
+  "ajustesIdioma": "Idioma",
+  "ajustesIdiomaSistema": "Idioma del sistema",
+  "idiomaEspanol": "Español",
+  "@idiomaEspanol": {
+    "description": "Nombre del idioma en ese idioma: igual en los tres ARB (D-16)."
+  },
+  "idiomaPortugues": "Português",
+  "@idiomaPortugues": {
+    "description": "Nombre del idioma en ese idioma: igual en los tres ARB (D-16)."
+  },
+  "idiomaIngles": "English",
+  "@idiomaIngles": {
+    "description": "Nombre del idioma en ese idioma: igual en los tres ARB (D-16)."
+  }
 }

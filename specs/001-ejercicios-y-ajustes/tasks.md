@@ -1,5 +1,5 @@
 # Tareas — Spec 001: Ejercicios y ajustes
-Estado: borrador
+Estado: aprobada
 
 Spec: `spec.md` (aprobada) · Plan: `plan.md` (aprobado). Cada tarea empieza con sus tests en rojo y termina con `dart format .` sin cambios, `flutter analyze` sin avisos y `flutter test` en verde.
 
@@ -73,3 +73,23 @@ Spec: `spec.md` (aprobada) · Plan: `plan.md` (aprobado). Cada tarea empieza con
     7. Volver atrás sin guardar desde un formulario nuevo: no se crea nada.
 
     Por qué: es el último punto de la spec, y los diálogos, el teclado y la persistencia real de los ejercicios propios solo se ven en el móvil.
+
+## Bloque C — Selector de idioma en Ajustes (cambio del 2026-12-05, plan §13)
+
+- [x] **T11. Idioma guardado en las preferencias: dominio, base de datos v3 y repositorio.** RF-37, RF-38, RF-39
+  - Crear `domain/models/idioma.dart` (`enum Idioma { sistema, es, pt, en }`) y añadir `idioma` a `Preferencias` (por defecto `sistema`). Añadir `localeElegido(Idioma)` en `l10n/resolver_idioma.dart`. Columna `idioma` en `preferencias` (`textEnum`, `DEFAULT 'sistema'`), `schemaVersion` 3 con `addColumn` en `onUpgrade`, `drift_schema_v3.json` y `test/generated_migrations/` regenerados. `PreferenciasRepository.guardarIdioma` y lectura del idioma en `obtener`. Actualizar el fake.
+  - Tests: ampliar `test/l10n/resolver_idioma_test.dart` (`sistema` → `null`; es/pt/en → su `Locale`; francés con `resolverIdioma` → inglés); `preferencias_repository_drift_test.dart` (por defecto `sistema`; `guardarIdioma` persiste; cambiar el idioma no toca las unidades y al revés); `migracion_test.dart` (v2 → v3 con preferencias en lb/in, un ejercicio propio y una rutina con un día: todo igual e `idioma = sistema`; v1 → v3; el esquema coincide con el v3).
+  - Hecho cuando: esos tests pasan junto con todos los anteriores.
+
+- [x] **T12. Cubit del idioma en la raíz de la app y selector en Ajustes.** RF-36, RF-37, RF-38
+  - Crear `ui/app/view_model/idioma_cubit.dart` + `idioma_state.dart` (`cargar`, `cambiar`; si falla la carga, `sistema`). `AppRouter.conProveedoresDeApp` con el `BlocProvider` de `IdiomaCubit`; `main.dart` lo usa y `GymCoachApp` pinta el `MaterialApp` con `locale: localeElegido(idioma)` (fondo del tema mientras carga; `onGenerateRoute` e `initialRoute` opcionales para los tests). `registerFactory<IdiomaCubit>`. Textos `ajustesIdioma`, `ajustesIdiomaSistema`, `idiomaEspanol`, `idiomaPortugues`, `idiomaIngles` en los tres ARB. En `AjustesScreen`, opción **Idioma** con `RadioGroup` + 4 `RadioListTile` y `SnackBar` si falla el guardado. Dar un `IdiomaCubit` con fake a los tests de Ajustes y Home.
+  - Tests: `test/ui/app/view_model/idioma_cubit_test.dart` (cargar por defecto, guardado y con error; cambiar Ok; error que conserva el anterior y marca el fallo); `test/ui/app/gym_coach_app_test.dart` (con `sistema` y el idioma de prueba en francés sale en inglés; elegir Português y luego English cambia los textos al momento; los nombres de los idiomas no cambian; error de guardado con aviso y la opción anterior marcada); ampliar `ajustes_screen_test.dart` (4 opciones con la actual marcada; las unidades siguen igual).
+  - Hecho cuando: los tests pasan y `flutter build apk --debug` compila.
+  - ⏸ **Punto de control (autor):** instala la nueva versión **encima** de la actual, sin desinstalar (`flutter run --dart-define-from-file=env.json`).
+    1. La app abre en el idioma del móvil, y tu rutina, tus ejercicios propios y tus unidades siguen igual.
+    2. En **Ajustes → Idioma** sale marcada "Idioma del sistema". Elige **Português**: todo cambia al momento (barra inferior, Ajustes, la pestaña Rutina con "Semana", "Descanso" y los días, el catálogo con sus nombres y su orden). Abre **Editar rotina**: el selector de fecha y sus botones salen en portugués.
+    3. Elige **English**: lo mismo en inglés. Abre el formulario de un ejercicio propio, toca **Delete** y cancela: el diálogo sale en inglés.
+    4. Cierra la app del todo y ábrela: sigue en inglés.
+    5. Vuelve a **Idioma del sistema** ("System language"): la app pasa al idioma del móvil. Con la app abierta, cambia el idioma del móvil a portugués y vuelve a la app: la sigue.
+
+    Por qué: es la segunda migración con tus datos reales, y los textos propios de Flutter y el cambio de idioma del sistema solo se comprueban de verdad en el móvil.

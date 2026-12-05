@@ -1,7 +1,9 @@
 # Plan — Spec 001: Ejercicios y ajustes
-Estado: borrador
+Estado: aprobada
 
-Spec: `specs/001-ejercicios-y-ajustes/spec.md` (aprobada el 2026-12-04).
+Spec: `specs/001-ejercicios-y-ajustes/spec.md` (aprobada el 2026-12-04; cambio del selector de idioma aprobado el 2026-12-05).
+
+> **Cambio del 2026-12-05 (RF-36 a RF-39, selector de idioma):** las secciones 1 a 12 describen la implementación original, ya hecha. El cambio se planifica en la **sección 13**.
 
 ## 1. Qué existe ya
 
@@ -254,3 +256,119 @@ Antes de cada ⏸: `dart format .` sin cambios, `flutter analyze` sin avisos y `
 | RC-4 | `unidades.dart` + `formatters.dart` (los campos de entrada llegan en 002, 003, 005 y 006) |
 | RC-5 | Diálogo de confirmación (RF-21) |
 | RC-6 | No aplica (sin coach en esta spec) |
+| RF-36–RF-39 | Sección 13 (`Idioma`, `localeElegido`, columna `idioma`, `IdiomaCubit`, `GymCoachApp`, `AjustesScreen`) |
+
+## 13. Cambio del 2026-12-05: selector de idioma (RF-36 a RF-39)
+
+### 13.1 Qué existe ya
+- `GymCoachApp` (`lib/main.dart`) crea el `MaterialApp` **sin `locale`** y con `localeResolutionCallback: resolverIdioma`, que elige es, pt o en según el móvil, con inglés de reserva. Eso ya cumple RF-37 cuando no hay idioma elegido.
+- Todo lo que depende del idioma se recalcula solo cuando cambia el `Locale` del `MaterialApp`, porque cada pantalla lo lee de `Localizations`:
+  - textos de los ARB y de Flutter;
+  - fechas (`formatearFecha*` con `Localizations.localeOf`) y números (`formatearPeso`);
+  - nombres de los predefinidos y su orden: `CatalogoEjercicios.didChangeDependencies` → `EjerciciosCubit.actualizarNombres`.
+
+  La búsqueda y el filtro viven en `EjerciciosCubit`, así que se conservan (caso límite).
+- Preferencias: una fila en `preferencias` (`unidad_peso`, `unidad_medida`), con `PreferenciasRepository` (`obtener`, `guardarUnidadPeso`, `guardarUnidadMedida`), `AjustesCubit` y `AjustesScreen` (dos `SegmentedButton`).
+- Base de datos en `schemaVersion` **2** (spec 002), con esquemas v1 y v2 y test de migración con `SchemaVerifier`.
+
+**Lo que falta:** guardar el idioma elegido, pasarlo al `MaterialApp` en el momento (hoy nada por encima del `MaterialApp` conoce las preferencias) y el selector en Ajustes.
+
+### 13.2 Archivos y responsabilidades
+
+| Archivo | Responsabilidad | RF |
+| --- | --- | --- |
+| `domain/models/idioma.dart` (nuevo) | `enum Idioma { sistema, es, pt, en }` | RF-36 |
+| `domain/models/preferencias.dart` (modifica) | Campo `@Default(Idioma.sistema) Idioma idioma` | RF-36, RF-37 |
+| `l10n/resolver_idioma.dart` (modifica) | Nueva `Locale? localeElegido(Idioma idioma)`: `sistema` → `null`; `es`/`pt`/`en` → `Locale(código)`. `resolverIdioma` no cambia | RF-37, RF-38 |
+| `data/services/database/app_database.dart` (modifica) | Columna `idioma` en `preferencias` (`textEnum<Idioma>`, por defecto `'sistema'`); `schemaVersion` 3 y migración | RF-38 |
+| `data/repositories/preferencias_repository(_drift).dart` (modifica) | `obtener()` lee también el idioma; nuevo `guardarIdioma(Idioma)`. Guardar una unidad conserva el idioma, y al revés | RF-38, RF-39 |
+| `ui/app/view_model/idioma_cubit.dart` + `idioma_state.dart` (nuevos) | Cubit **de la app** (no de una pantalla). Estado: `status` (`cargando`, `listo`), `idioma`, `falloGuardar`. Métodos `cargar()` y `cambiar(Idioma)` | RF-36–RF-38 |
+| `routing/app_router.dart` (modifica) | `AppRouter.conProveedoresDeApp(Widget app)`: envuelve la app en `BlocProvider(create: (_) => getIt<IdiomaCubit>()..cargar())` (D-13) | RF-38 |
+| `main.dart` (modifica) | `runApp(AppRouter.conProveedoresDeApp(const GymCoachApp()))`. `GymCoachApp` pinta el `MaterialApp` con `BlocBuilder<IdiomaCubit>`: `locale: localeElegido(idioma)`. Mientras carga, no monta el `MaterialApp` (D-14). Admite `onGenerateRoute` e `initialRoute` opcionales para los tests | RF-37, RF-38 |
+| `ui/ajustes/widgets/ajustes_screen.dart` (modifica) | Tercera opción **Idioma**: `RadioGroup<Idioma>` con 4 `RadioListTile` (D-15), que lee y cambia `IdiomaCubit`. `BlocListener` del `falloGuardar` de `IdiomaCubit` → `SnackBar` "No se pudo guardar…" | RF-36, RF-38 |
+| `config/dependencies.dart` (modifica) | `registerFactory<IdiomaCubit>` | — |
+| `test/fakes/fake_preferencias_repository.dart` (modifica) | `guardarIdioma` | — |
+
+`AjustesCubit` no cambia: sigue con las unidades. Al guardar una unidad, el repositorio conserva el idioma.
+
+### 13.3 Algoritmo
+```
+// Arranque
+main: setupDependencies(); runApp(AppRouter.conProveedoresDeApp(GymCoachApp()))
+IdiomaCubit.cargar():
+   repo.obtener() → Ok(p): emit(listo, idioma = p.idioma)
+                  → Error: emit(listo, idioma = sistema)        // no bloquea la app: se usa el del móvil (RF-37)
+GymCoachApp.build:
+   si estado.cargando → ColoredBox(color del tema)              // D-14: sin parpadeo de otro idioma
+   si no → MaterialApp(locale: localeElegido(estado.idioma), localeResolutionCallback: resolverIdioma, …)
+
+localeElegido(idioma) = idioma == sistema ? null : Locale(idioma.name)
+   // null → Flutter usa el idioma del móvil con resolverIdioma (en si no está soportado) y sigue sus cambios
+
+// Cambio desde Ajustes
+IdiomaCubit.cambiar(nuevo):
+   anterior = estado.idioma
+   emit(falloGuardar = false)
+   repo.guardarIdioma(nuevo) → Ok: emit(idioma = nuevo)          // el MaterialApp se reconstruye con el nuevo Locale (RF-38)
+                             → Error: emit(idioma = anterior, falloGuardar = true)
+
+// Repositorio (transacción, fila id = 1)
+guardarIdioma(i): actual = leer() ?? Preferencias(); upsert(actual.copyWith(idioma: i))   // unidades intactas (RF-39)
+```
+
+### 13.4 Interfaz
+- **Ajustes:** debajo de Peso y Medidas, el título **Idioma** y 4 opciones con radio: "Idioma del sistema" (traducido), "Español", "Português" y "English" (iguales en los tres idiomas, RF-36). La opción actual aparece marcada.
+- Al tocar una opción, toda la app cambia al momento, incluida la propia pantalla de Ajustes, sin cambiar de pestaña ni perder la posición: el `MaterialApp` conserva el árbol de widgets y solo cambian sus `Localizations`.
+- Sin rutas nuevas. La pestaña sigue en la misma posición (Rutina, Ejercicios, Ajustes).
+
+### 13.5 Textos nuevos en los ARB (es, pt, en)
+- `ajustesIdioma`: Idioma / Idioma / Language
+- `ajustesIdiomaSistema`: Idioma del sistema / Idioma do sistema / System language
+- `idiomaEspanol`: Español; `idiomaPortugues`: Português; `idiomaIngles`: English. Son el mismo valor en los tres ARB: están en los ARB porque ningún texto visible se escribe en un widget.
+- El error de guardado reutiliza `comunErrorGuardar`.
+
+### 13.6 Base de datos (drift)
+- `schemaVersion` **2 → 3**. En `preferencias`, columna nueva `idioma` (`textEnum<Idioma>`, `NOT NULL`, `DEFAULT 'sistema'`). Las demás tablas no cambian.
+- **Migración** (`onUpgrade`): se mantiene `if (from < 2) {…}` y se añade `if (from < 3) await m.addColumn(tablaPreferencias, tablaPreferencias.idioma);`. Las filas existentes reciben `'sistema'`, que es el comportamiento de hoy (RF-37).
+- Esquemas: `drift_dev schema dump` → `drift_schemas/drift_schema_v3.json`, y `schema generate` → `test/generated_migrations/` (código generado).
+- **Necesita tu aprobación ("Pregunta antes": modificar tablas de drift).**
+
+### 13.7 Supabase y Edge Function
+Sin cambios. Cuando exista el coach (spec 008), el idioma que se le envíe será el idioma activo resultante, como dice RC-3.
+
+### 13.8 Tests (se escriben primero)
+| Archivo | Qué prueba | RF |
+| --- | --- | --- |
+| `test/l10n/resolver_idioma_test.dart` (amplía) | `localeElegido`: `sistema` → `null`; `es`/`pt`/`en` → su `Locale`. Los casos existentes de `resolverIdioma` (francés → inglés) siguen | RF-37 |
+| `test/data/repositories/preferencias_repository_drift_test.dart` (amplía) | Por defecto, `sistema`; `guardarIdioma` se conserva al reabrir; cambiar el idioma no toca las unidades, y cambiar una unidad no toca el idioma | RF-38, RF-39 |
+| `test/data/services/database/migracion_test.dart` (amplía) | v2 → v3 con datos (preferencias en lb e in, un ejercicio propio, una rutina con un día): siguen igual y `idioma = sistema`; v1 → v3; el esquema coincide con el v3 | RF-37, RF-39 |
+| `test/ui/app/view_model/idioma_cubit_test.dart` (nuevo) | `cargar` (por defecto `sistema`, guardado `pt`, error → `sistema` y listo); `cambiar` Ok; `cambiar` con error conserva el anterior y marca `falloGuardar` | RF-37, RF-38 |
+| `test/ui/app/gym_coach_app_test.dart` (nuevo) | `GymCoachApp` con `IdiomaCubit` y repositorio fake, y una ruta de prueba con `AjustesScreen`: con `sistema` y el idioma de prueba en francés sale en inglés; elegir **Português** cambia los textos al momento ("Idioma do sistema", "Peso"); elegir **English** → "Settings", "System language"; los tres nombres de idioma no cambian; el error de guardado muestra el aviso y deja marcada la opción anterior | RF-36–RF-38 |
+| `test/ui/ajustes/widgets/ajustes_screen_test.dart` (amplía) | Las 4 opciones con la actual marcada; los selectores de unidades siguen igual | RF-36 |
+| `test/helpers/app_de_prueba.dart` (amplía) | Proveer un `IdiomaCubit` con fake a las pantallas que lo necesitan (Ajustes y Home) | — |
+
+### 13.9 Decisiones (con la alternativa descartada)
+- **D-11. El idioma se guarda en la tabla `preferencias`** (columna nueva), igual que las unidades (D-5). *Descartado:* `shared_preferences`, que sería una dependencia nueva y una segunda fuente de verdad.
+- **D-12. Un Cubit de app, `IdiomaCubit`, por encima del `MaterialApp`.** Es lo único que permite cambiar el `Locale` al momento sin streams. **Necesita tu aprobación ("Pregunta antes": cambiar la arquitectura):** hasta ahora todos los Cubits eran uno por pantalla. *Descartado:*
+  - que `AjustesCubit` avise a la raíz: un Cubit llamando a otro va contra las reglas;
+  - un `Stream` del repositorio: también va contra las reglas;
+  - pedir que se reinicie la app: no cumple RF-38.
+- **D-13. El `BlocProvider` de la app se crea en `AppRouter.conProveedoresDeApp`**, para cumplir la regla "`getIt` solo en `config/` y en el `create:` de los `BlocProvider` del router". *Alternativa:* crearlo en `main.dart` y ampliar esa regla. Es más directo, pero cambia una regla.
+- **D-14. Mientras carga el idioma no se monta el `MaterialApp`**: se pinta un fondo del color del tema, unos milisegundos (una lectura de SQLite local). Así no se ve un instante la app en el idioma del móvil. Si la carga falla, se usa **Idioma del sistema** y la app abre igual. *Descartado:* leer las preferencias en `main()` antes de `runApp`, que necesitaría `getIt` en `main.dart`.
+- **D-15. `RadioGroup` + `RadioListTile`** en lugar de un `SegmentedButton`: cuatro opciones, una larga ("Idioma del sistema"), no caben en una fila en un móvil estrecho. En Flutter 3.47, `groupValue` de `RadioListTile` está obsoleto; se usa `RadioGroup`.
+- **D-16. Los nombres de los idiomas no se traducen** (Español / Português / English en los tres ARB), para que cualquiera reconozca el suyo aunque la app esté en un idioma que no entiende.
+
+### 13.10 Verificación
+**Cubierto por tests:** la regla del idioma activo, la persistencia, la migración v2 → v3 con datos, el Cubit y el cambio al momento en el árbol real de `MaterialApp` (es → pt → en), incluido el error de guardado.
+
+**Lo que debe probar el autor a mano** (de aquí sale el ⏸):
+1. Instalar **encima** de la versión actual. La app abre en el idioma del móvil, y la rutina, los ejercicios y las unidades siguen ahí (migración v2 → v3 con datos reales).
+2. En Ajustes, elegir **Português** y luego **English**. Todo cambia al momento: la barra inferior, la pestaña Rutina ("Começa em…" / "Week 1"), el catálogo (nombres y orden), el selector de fecha del formulario de rutina y un diálogo de Flutter (p. ej. el de borrar).
+3. Cerrar la app del todo y abrirla: sigue en inglés.
+4. Volver a **Idioma del sistema**: la app pasa al idioma del móvil. Cambiar el idioma del móvil con la app abierta: la app lo sigue.
+
+*Por qué:* la migración con tus datos, los textos propios de Flutter y el cambio del idioma del sistema solo se comprueban de verdad en el móvil.
+
+### 13.11 Tareas previstas (orientativo para `tasks.md`)
+- **T11.** `Idioma`, `localeElegido`, columna, migración v3, repositorio y fake (tests de §13.8: resolver, repositorio y migración).
+- **T12.** `IdiomaCubit`, `GymCoachApp` con `BlocBuilder`, `AppRouter.conProveedoresDeApp`, DI, ARB y selector en Ajustes. ⏸ con los pasos de §13.10.

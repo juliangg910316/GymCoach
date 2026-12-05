@@ -392,7 +392,17 @@ class $TablaPreferenciasTable extends TablaPreferencias
     requiredDuringInsert: true,
   ).withConverter<UnidadMedida>($TablaPreferenciasTable.$converterunidadMedida);
   @override
-  List<GeneratedColumn> get $columns => [id, unidadPeso, unidadMedida];
+  late final GeneratedColumnWithTypeConverter<Idioma, String> idioma =
+      GeneratedColumn<String>(
+        'idioma',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: Constant(Idioma.sistema.name),
+      ).withConverter<Idioma>($TablaPreferenciasTable.$converteridioma);
+  @override
+  List<GeneratedColumn> get $columns => [id, unidadPeso, unidadMedida, idioma];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -433,6 +443,12 @@ class $TablaPreferenciasTable extends TablaPreferencias
           data['${effectivePrefix}unidad_medida'],
         )!,
       ),
+      idioma: $TablaPreferenciasTable.$converteridioma.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}idioma'],
+        )!,
+      ),
     );
   }
 
@@ -447,16 +463,22 @@ class $TablaPreferenciasTable extends TablaPreferencias
   $converterunidadMedida = const EnumNameConverter<UnidadMedida>(
     UnidadMedida.values,
   );
+  static JsonTypeConverter2<Idioma, String, String> $converteridioma =
+      const EnumNameConverter<Idioma>(Idioma.values);
 }
 
 class PreferenciaRow extends DataClass implements Insertable<PreferenciaRow> {
   final int id;
   final UnidadPeso unidadPeso;
   final UnidadMedida unidadMedida;
+
+  /// Idioma elegido en Ajustes (versión 3); `sistema` sigue al del móvil.
+  final Idioma idioma;
   const PreferenciaRow({
     required this.id,
     required this.unidadPeso,
     required this.unidadMedida,
+    required this.idioma,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -472,6 +494,11 @@ class PreferenciaRow extends DataClass implements Insertable<PreferenciaRow> {
         $TablaPreferenciasTable.$converterunidadMedida.toSql(unidadMedida),
       );
     }
+    {
+      map['idioma'] = Variable<String>(
+        $TablaPreferenciasTable.$converteridioma.toSql(idioma),
+      );
+    }
     return map;
   }
 
@@ -480,6 +507,7 @@ class PreferenciaRow extends DataClass implements Insertable<PreferenciaRow> {
       id: Value(id),
       unidadPeso: Value(unidadPeso),
       unidadMedida: Value(unidadMedida),
+      idioma: Value(idioma),
     );
   }
 
@@ -496,6 +524,9 @@ class PreferenciaRow extends DataClass implements Insertable<PreferenciaRow> {
       unidadMedida: $TablaPreferenciasTable.$converterunidadMedida.fromJson(
         serializer.fromJson<String>(json['unidadMedida']),
       ),
+      idioma: $TablaPreferenciasTable.$converteridioma.fromJson(
+        serializer.fromJson<String>(json['idioma']),
+      ),
     );
   }
   @override
@@ -509,6 +540,9 @@ class PreferenciaRow extends DataClass implements Insertable<PreferenciaRow> {
       'unidadMedida': serializer.toJson<String>(
         $TablaPreferenciasTable.$converterunidadMedida.toJson(unidadMedida),
       ),
+      'idioma': serializer.toJson<String>(
+        $TablaPreferenciasTable.$converteridioma.toJson(idioma),
+      ),
     };
   }
 
@@ -516,10 +550,12 @@ class PreferenciaRow extends DataClass implements Insertable<PreferenciaRow> {
     int? id,
     UnidadPeso? unidadPeso,
     UnidadMedida? unidadMedida,
+    Idioma? idioma,
   }) => PreferenciaRow(
     id: id ?? this.id,
     unidadPeso: unidadPeso ?? this.unidadPeso,
     unidadMedida: unidadMedida ?? this.unidadMedida,
+    idioma: idioma ?? this.idioma,
   );
   PreferenciaRow copyWithCompanion(TablaPreferenciasCompanion data) {
     return PreferenciaRow(
@@ -530,6 +566,7 @@ class PreferenciaRow extends DataClass implements Insertable<PreferenciaRow> {
       unidadMedida: data.unidadMedida.present
           ? data.unidadMedida.value
           : this.unidadMedida,
+      idioma: data.idioma.present ? data.idioma.value : this.idioma,
     );
   }
 
@@ -538,46 +575,53 @@ class PreferenciaRow extends DataClass implements Insertable<PreferenciaRow> {
     return (StringBuffer('PreferenciaRow(')
           ..write('id: $id, ')
           ..write('unidadPeso: $unidadPeso, ')
-          ..write('unidadMedida: $unidadMedida')
+          ..write('unidadMedida: $unidadMedida, ')
+          ..write('idioma: $idioma')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, unidadPeso, unidadMedida);
+  int get hashCode => Object.hash(id, unidadPeso, unidadMedida, idioma);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is PreferenciaRow &&
           other.id == this.id &&
           other.unidadPeso == this.unidadPeso &&
-          other.unidadMedida == this.unidadMedida);
+          other.unidadMedida == this.unidadMedida &&
+          other.idioma == this.idioma);
 }
 
 class TablaPreferenciasCompanion extends UpdateCompanion<PreferenciaRow> {
   final Value<int> id;
   final Value<UnidadPeso> unidadPeso;
   final Value<UnidadMedida> unidadMedida;
+  final Value<Idioma> idioma;
   const TablaPreferenciasCompanion({
     this.id = const Value.absent(),
     this.unidadPeso = const Value.absent(),
     this.unidadMedida = const Value.absent(),
+    this.idioma = const Value.absent(),
   });
   TablaPreferenciasCompanion.insert({
     this.id = const Value.absent(),
     required UnidadPeso unidadPeso,
     required UnidadMedida unidadMedida,
+    this.idioma = const Value.absent(),
   }) : unidadPeso = Value(unidadPeso),
        unidadMedida = Value(unidadMedida);
   static Insertable<PreferenciaRow> custom({
     Expression<int>? id,
     Expression<String>? unidadPeso,
     Expression<String>? unidadMedida,
+    Expression<String>? idioma,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (unidadPeso != null) 'unidad_peso': unidadPeso,
       if (unidadMedida != null) 'unidad_medida': unidadMedida,
+      if (idioma != null) 'idioma': idioma,
     });
   }
 
@@ -585,11 +629,13 @@ class TablaPreferenciasCompanion extends UpdateCompanion<PreferenciaRow> {
     Value<int>? id,
     Value<UnidadPeso>? unidadPeso,
     Value<UnidadMedida>? unidadMedida,
+    Value<Idioma>? idioma,
   }) {
     return TablaPreferenciasCompanion(
       id: id ?? this.id,
       unidadPeso: unidadPeso ?? this.unidadPeso,
       unidadMedida: unidadMedida ?? this.unidadMedida,
+      idioma: idioma ?? this.idioma,
     );
   }
 
@@ -611,6 +657,11 @@ class TablaPreferenciasCompanion extends UpdateCompanion<PreferenciaRow> {
         ),
       );
     }
+    if (idioma.present) {
+      map['idioma'] = Variable<String>(
+        $TablaPreferenciasTable.$converteridioma.toSql(idioma.value),
+      );
+    }
     return map;
   }
 
@@ -619,7 +670,8 @@ class TablaPreferenciasCompanion extends UpdateCompanion<PreferenciaRow> {
     return (StringBuffer('TablaPreferenciasCompanion(')
           ..write('id: $id, ')
           ..write('unidadPeso: $unidadPeso, ')
-          ..write('unidadMedida: $unidadMedida')
+          ..write('unidadMedida: $unidadMedida, ')
+          ..write('idioma: $idioma')
           ..write(')'))
         .toString();
   }
@@ -2129,12 +2181,14 @@ typedef $$TablaPreferenciasTableCreateCompanionBuilder =
       Value<int> id,
       required UnidadPeso unidadPeso,
       required UnidadMedida unidadMedida,
+      Value<Idioma> idioma,
     });
 typedef $$TablaPreferenciasTableUpdateCompanionBuilder =
     TablaPreferenciasCompanion Function({
       Value<int> id,
       Value<UnidadPeso> unidadPeso,
       Value<UnidadMedida> unidadMedida,
+      Value<Idioma> idioma,
     });
 
 class $$TablaPreferenciasTableFilterComposer
@@ -2162,6 +2216,12 @@ class $$TablaPreferenciasTableFilterComposer
     column: $table.unidadMedida,
     builder: (column) => ColumnWithTypeConverterFilters(column),
   );
+
+  ColumnWithTypeConverterFilters<Idioma, Idioma, String> get idioma =>
+      $composableBuilder(
+        column: $table.idioma,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
 }
 
 class $$TablaPreferenciasTableOrderingComposer
@@ -2185,6 +2245,11 @@ class $$TablaPreferenciasTableOrderingComposer
 
   ColumnOrderings<String> get unidadMedida => $composableBuilder(
     column: $table.unidadMedida,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get idioma => $composableBuilder(
+    column: $table.idioma,
     builder: (column) => ColumnOrderings(column),
   );
 }
@@ -2212,6 +2277,9 @@ class $$TablaPreferenciasTableAnnotationComposer
         column: $table.unidadMedida,
         builder: (column) => column,
       );
+
+  GeneratedColumnWithTypeConverter<Idioma, String> get idioma =>
+      $composableBuilder(column: $table.idioma, builder: (column) => column);
 }
 
 class $$TablaPreferenciasTableTableManager
@@ -2257,20 +2325,24 @@ class $$TablaPreferenciasTableTableManager
                 Value<int> id = const Value.absent(),
                 Value<UnidadPeso> unidadPeso = const Value.absent(),
                 Value<UnidadMedida> unidadMedida = const Value.absent(),
+                Value<Idioma> idioma = const Value.absent(),
               }) => TablaPreferenciasCompanion(
                 id: id,
                 unidadPeso: unidadPeso,
                 unidadMedida: unidadMedida,
+                idioma: idioma,
               ),
           createCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
                 required UnidadPeso unidadPeso,
                 required UnidadMedida unidadMedida,
+                Value<Idioma> idioma = const Value.absent(),
               }) => TablaPreferenciasCompanion.insert(
                 id: id,
                 unidadPeso: unidadPeso,
                 unidadMedida: unidadMedida,
+                idioma: idioma,
               ),
           withReferenceMapper: (p0) => p0
               .map(

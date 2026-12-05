@@ -1,11 +1,12 @@
 /// Contrato del repositorio de preferencias del usuario.
 library;
 
+import '../../domain/models/idioma.dart';
 import '../../domain/models/preferencias.dart';
 import '../../domain/models/unidades.dart';
 import '../../utils/result.dart';
 
-/// Acceso a las preferencias del usuario (unidades).
+/// Acceso a las preferencias del usuario (unidades e idioma).
 abstract interface class PreferenciasRepository {
   /// Preferencias guardadas, o las de por defecto (kg y cm) si no hay.
   Future<Result<Preferencias>> obtener();
@@ -15,4 +16,7 @@ abstract interface class PreferenciasRepository {
 
   /// Guarda la unidad de medida sin tocar la de peso.
   Future<Result<void>> guardarUnidadMedida(UnidadMedida unidad);
+
+  /// Guarda el idioma sin tocar las unidades (RF-38, RF-39).
+  Future<Result<void>> guardarIdioma(Idioma idioma);
 }

@@ -1,4 +1,5 @@
-/// Elección del idioma de la interfaz a partir del idioma del móvil.
+/// Elección del idioma de la interfaz: el elegido en Ajustes o, con
+/// Idioma del sistema, el del móvil.
 ///
 /// Se usa como `localeResolutionCallback` de la app: español, portugués o
 /// inglés según el código de idioma; en cualquier otro caso, inglés
@@ -6,6 +7,8 @@
 library;
 
 import 'dart:ui';
+
+import '../domain/models/idioma.dart';
 
 /// Idioma de reserva cuando el del móvil no está soportado.
 const idiomaReserva = Locale('en');
@@ -20,3 +23,9 @@ Locale resolverIdioma(Locale? locale, Iterable<Locale> soportados) {
   }
   return idiomaReserva;
 }
+
+/// Idioma que fija la app según lo elegido en Ajustes: `null` con
+/// [Idioma.sistema], para que Flutter use el del móvil con
+/// [resolverIdioma] (RF-37, RF-38).
+Locale? localeElegido(Idioma idioma) =>
+    idioma == Idioma.sistema ? null : Locale(idioma.name);

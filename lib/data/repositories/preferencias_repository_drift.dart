@@ -3,6 +3,7 @@ library;
 
 import 'package:drift/drift.dart';
 
+import '../../domain/models/idioma.dart';
 import '../../domain/models/preferencias.dart';
 import '../../domain/models/unidades.dart';
 import '../../utils/result.dart';
@@ -20,15 +21,7 @@ class PreferenciasRepositoryDrift implements PreferenciasRepository {
   @override
   Future<Result<Preferencias>> obtener() async {
     try {
-      final fila = await _leer();
-      return Result.ok(
-        fila == null
-            ? const Preferencias()
-            : Preferencias(
-                unidadPeso: fila.unidadPeso,
-                unidadMedida: fila.unidadMedida,
-              ),
-      );
+      return Result.ok(_aDominio(await _leer()));
     } on Exception catch (e) {
       return Result.error(e);
     }
@@ -42,6 +35,18 @@ class PreferenciasRepositoryDrift implements PreferenciasRepository {
   Future<Result<void>> guardarUnidadMedida(UnidadMedida unidad) =>
       _guardar((actual) => actual.copyWith(unidadMedida: unidad));
 
+  @override
+  Future<Result<void>> guardarIdioma(Idioma idioma) =>
+      _guardar((actual) => actual.copyWith(idioma: idioma));
+
+  Preferencias _aDominio(PreferenciaRow? fila) => fila == null
+      ? const Preferencias()
+      : Preferencias(
+          unidadPeso: fila.unidadPeso,
+          unidadMedida: fila.unidadMedida,
+          idioma: fila.idioma,
+        );
+
   Future<PreferenciaRow?> _leer() => (_db.select(
     _db.tablaPreferencias,
   )..where((t) => t.id.equals(_id))).getSingleOrNull();
@@ -51,14 +56,7 @@ class PreferenciasRepositoryDrift implements PreferenciasRepository {
   ) async {
     try {
       await _db.transaction(() async {
-        final fila = await _leer();
-        final actual = fila == null
-            ? const Preferencias()
-            : Preferencias(
-                unidadPeso: fila.unidadPeso,
-                unidadMedida: fila.unidadMedida,
-              );
-        final nuevas = cambiar(actual);
+        final nuevas = cambiar(_aDominio(await _leer()));
         await _db
             .into(_db.tablaPreferencias)
             .insertOnConflictUpdate(
@@ -66,6 +64,7 @@ class PreferenciasRepositoryDrift implements PreferenciasRepository {
                 id: const Value(_id),
                 unidadPeso: nuevas.unidadPeso,
                 unidadMedida: nuevas.unidadMedida,
+                idioma: Value(nuevas.idioma),
               ),
             );
       });

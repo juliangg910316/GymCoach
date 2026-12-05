@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gym_coach/domain/models/idioma.dart';
 import 'package:gym_coach/domain/models/preferencias.dart';
 import 'package:gym_coach/domain/models/unidades.dart';
 import 'package:gym_coach/ui/ajustes/view_model/ajustes_cubit.dart';
@@ -23,6 +24,7 @@ void main() {
           child: const AjustesScreen(),
         ),
         locale: locale,
+        preferencias: repo,
       ),
     );
     await tester.pumpAndSettle();
@@ -74,5 +76,30 @@ void main() {
       findsOneWidget,
     );
     expect(marcado(tester, UnidadMedida.cm), isTrue);
+  });
+
+  testWidgets('la opción Idioma tiene 4 valores con el actual marcado', (
+    tester,
+  ) async {
+    repo.preferencias = const Preferencias(idioma: Idioma.pt);
+    await abrir(tester);
+    expect(find.text('Idioma'), findsOneWidget);
+    for (final opcion in [
+      'Idioma del sistema',
+      'Español',
+      'Português',
+      'English',
+    ]) {
+      expect(find.text(opcion), findsOneWidget, reason: opcion);
+    }
+    expect(find.byType(RadioListTile<Idioma>), findsNWidgets(4));
+    expect(
+      tester
+          .widget<RadioGroup<Idioma>>(find.byType(RadioGroup<Idioma>))
+          .groupValue,
+      Idioma.pt,
+    );
+    // Las unidades siguen como estaban.
+    expect(marcado(tester, UnidadPeso.kg), isTrue);
   });
 }

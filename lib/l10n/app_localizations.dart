@@ -819,6 +819,36 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Elegir ejercicio'**
   String get selectorEjercicioTitulo;
+
+  /// No description provided for @ajustesIdioma.
+  ///
+  /// In es, this message translates to:
+  /// **'Idioma'**
+  String get ajustesIdioma;
+
+  /// No description provided for @ajustesIdiomaSistema.
+  ///
+  /// In es, this message translates to:
+  /// **'Idioma del sistema'**
+  String get ajustesIdiomaSistema;
+
+  /// Nombre del idioma en ese idioma: igual en los tres ARB (D-16).
+  ///
+  /// In es, this message translates to:
+  /// **'Español'**
+  String get idiomaEspanol;
+
+  /// Nombre del idioma en ese idioma: igual en los tres ARB (D-16).
+  ///
+  /// In es, this message translates to:
+  /// **'Português'**
+  String get idiomaPortugues;
+
+  /// Nombre del idioma en ese idioma: igual en los tres ARB (D-16).
+  ///
+  /// In es, this message translates to:
+  /// **'English'**
+  String get idiomaIngles;
 }
 
 class _AppLocalizationsDelegate

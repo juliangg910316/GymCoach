@@ -401,4 +401,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get selectorEjercicioTitulo => 'Elegir ejercicio';
+
+  @override
+  String get ajustesIdioma => 'Idioma';
+
+  @override
+  String get ajustesIdiomaSistema => 'Idioma del sistema';
+
+  @override
+  String get idiomaEspanol => 'Español';
+
+  @override
+  String get idiomaPortugues => 'Português';
+
+  @override
+  String get idiomaIngles => 'English';
 }
