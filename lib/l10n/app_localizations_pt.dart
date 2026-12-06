@@ -584,4 +584,91 @@ class AppLocalizationsPt extends AppLocalizations {
   String asistenciaDiaEstado(String dia, String estado) {
     return '$dia: $estado';
   }
+
+  @override
+  String get pesoTitulo => 'Peso corporal';
+
+  @override
+  String pesoActual(String peso, String fecha) {
+    return '$peso · $fecha';
+  }
+
+  @override
+  String pesoCambio7(String cambio) {
+    return '$cambio em 7 dias';
+  }
+
+  @override
+  String pesoCambio30(String cambio) {
+    return '$cambio em 30 dias';
+  }
+
+  @override
+  String pesoDistanciaObjetivo(String distancia, String objetivo) {
+    return 'A $distancia da meta ($objetivo)';
+  }
+
+  @override
+  String get pesoObjetivoAlcanzado => 'Meta alcançada';
+
+  @override
+  String pesoObjetivoActual(String objetivo) {
+    return 'Meta: $objetivo';
+  }
+
+  @override
+  String get pesoPeriodo30 => '30 dias';
+
+  @override
+  String get pesoPeriodo90 => '90 dias';
+
+  @override
+  String get pesoPeriodoTodo => 'Tudo';
+
+  @override
+  String get pesoGraficaSinDatos =>
+      'Registre pelo menos 2 pesos neste período para ver o gráfico.';
+
+  @override
+  String get pesoAnadir => 'Adicionar peso';
+
+  @override
+  String get pesoEditar => 'Editar peso';
+
+  @override
+  String get pesoCampoFecha => 'Data';
+
+  @override
+  String get pesoCampoPeso => 'Peso';
+
+  @override
+  String pesoErrorRango(String min, String max, String unidad) {
+    return 'Entre $min e $max $unidad';
+  }
+
+  @override
+  String pesoSustituirPregunta(String fecha) {
+    return 'Já existe um peso de $fecha. Substituir?';
+  }
+
+  @override
+  String get pesoSustituir => 'Substituir';
+
+  @override
+  String pesoBorrarPregunta(String fecha) {
+    return 'Apagar o peso de $fecha?';
+  }
+
+  @override
+  String get pesoBorrar => 'Apagar';
+
+  @override
+  String get pesoObjetivo => 'Peso meta';
+
+  @override
+  String get pesoQuitarObjetivo => 'Remover meta';
+
+  @override
+  String get pesoVacio =>
+      'Você ainda não registrou seu peso. Toque em Adicionar peso para começar.';
 }

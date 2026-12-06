@@ -57,6 +57,13 @@ void main() {
     expect(inicialesDias('en'), ['M', 'T', 'W', 'T', 'F', 'S', 'S']);
   });
 
+  test('cambio de peso con signo', () {
+    expect(formatearCambioPeso(-0.8, UnidadPeso.kg, 'es'), '−0,8 kg');
+    expect(formatearCambioPeso(1.2, UnidadPeso.kg, 'en'), '+1.2 kg');
+    expect(formatearCambioPeso(0.01, UnidadPeso.kg, 'es'), '0 kg');
+    expect(formatearCambioPeso(-2.8, UnidadPeso.lb, 'es'), '−6,2 lb');
+  });
+
   test('fecha con año para el formulario', () {
     final lunes = DateTime(2025, 12, 8);
     expect(formatearFecha(lunes, 'es'), contains('2025'));

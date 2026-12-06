@@ -1083,6 +1083,144 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{dia}: {estado}'**
   String asistenciaDiaEstado(String dia, String estado);
+
+  /// No description provided for @pesoTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso corporal'**
+  String get pesoTitulo;
+
+  /// Peso ya formateado con su unidad y fecha corta.
+  ///
+  /// In es, this message translates to:
+  /// **'{peso} · {fecha}'**
+  String pesoActual(String peso, String fecha);
+
+  /// Cambio ya formateado con signo y unidad (p. ej. «−0,8 kg»).
+  ///
+  /// In es, this message translates to:
+  /// **'{cambio} en 7 días'**
+  String pesoCambio7(String cambio);
+
+  /// No description provided for @pesoCambio30.
+  ///
+  /// In es, this message translates to:
+  /// **'{cambio} en 30 días'**
+  String pesoCambio30(String cambio);
+
+  /// Distancia y objetivo ya formateados con su unidad.
+  ///
+  /// In es, this message translates to:
+  /// **'A {distancia} del objetivo ({objetivo})'**
+  String pesoDistanciaObjetivo(String distancia, String objetivo);
+
+  /// No description provided for @pesoObjetivoAlcanzado.
+  ///
+  /// In es, this message translates to:
+  /// **'Objetivo alcanzado'**
+  String get pesoObjetivoAlcanzado;
+
+  /// No description provided for @pesoObjetivoActual.
+  ///
+  /// In es, this message translates to:
+  /// **'Objetivo: {objetivo}'**
+  String pesoObjetivoActual(String objetivo);
+
+  /// No description provided for @pesoPeriodo30.
+  ///
+  /// In es, this message translates to:
+  /// **'30 días'**
+  String get pesoPeriodo30;
+
+  /// No description provided for @pesoPeriodo90.
+  ///
+  /// In es, this message translates to:
+  /// **'90 días'**
+  String get pesoPeriodo90;
+
+  /// No description provided for @pesoPeriodoTodo.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo'**
+  String get pesoPeriodoTodo;
+
+  /// No description provided for @pesoGraficaSinDatos.
+  ///
+  /// In es, this message translates to:
+  /// **'Registra al menos 2 pesos en este periodo para ver la gráfica.'**
+  String get pesoGraficaSinDatos;
+
+  /// No description provided for @pesoAnadir.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir peso'**
+  String get pesoAnadir;
+
+  /// No description provided for @pesoEditar.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar peso'**
+  String get pesoEditar;
+
+  /// No description provided for @pesoCampoFecha.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha'**
+  String get pesoCampoFecha;
+
+  /// No description provided for @pesoCampoPeso.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso'**
+  String get pesoCampoPeso;
+
+  /// Límites ya formateados sin unidad (p. ej. «44,1») y el símbolo de la unidad.
+  ///
+  /// In es, this message translates to:
+  /// **'Entre {min} y {max} {unidad}'**
+  String pesoErrorRango(String min, String max, String unidad);
+
+  /// No description provided for @pesoSustituirPregunta.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya hay un peso del {fecha}. ¿Sustituirlo?'**
+  String pesoSustituirPregunta(String fecha);
+
+  /// No description provided for @pesoSustituir.
+  ///
+  /// In es, this message translates to:
+  /// **'Sustituir'**
+  String get pesoSustituir;
+
+  /// No description provided for @pesoBorrarPregunta.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Borrar el peso del {fecha}?'**
+  String pesoBorrarPregunta(String fecha);
+
+  /// No description provided for @pesoBorrar.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar'**
+  String get pesoBorrar;
+
+  /// No description provided for @pesoObjetivo.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso objetivo'**
+  String get pesoObjetivo;
+
+  /// No description provided for @pesoQuitarObjetivo.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar objetivo'**
+  String get pesoQuitarObjetivo;
+
+  /// No description provided for @pesoVacio.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no has registrado tu peso. Toca Añadir peso para empezar.'**
+  String get pesoVacio;
 }
 
 class _AppLocalizationsDelegate

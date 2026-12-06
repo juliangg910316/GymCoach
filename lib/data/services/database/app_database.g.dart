@@ -401,8 +401,25 @@ class $TablaPreferenciasTable extends TablaPreferencias
         requiredDuringInsert: false,
         defaultValue: Constant(Idioma.sistema.name),
       ).withConverter<Idioma>($TablaPreferenciasTable.$converteridioma);
+  static const VerificationMeta _pesoObjetivoKgMeta = const VerificationMeta(
+    'pesoObjetivoKg',
+  );
   @override
-  List<GeneratedColumn> get $columns => [id, unidadPeso, unidadMedida, idioma];
+  late final GeneratedColumn<double> pesoObjetivoKg = GeneratedColumn<double>(
+    'peso_objetivo_kg',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    unidadPeso,
+    unidadMedida,
+    idioma,
+    pesoObjetivoKg,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -417,6 +434,15 @@ class $TablaPreferenciasTable extends TablaPreferencias
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('peso_objetivo_kg')) {
+      context.handle(
+        _pesoObjetivoKgMeta,
+        pesoObjetivoKg.isAcceptableOrUnknown(
+          data['peso_objetivo_kg']!,
+          _pesoObjetivoKgMeta,
+        ),
+      );
     }
     return context;
   }
@@ -449,6 +475,10 @@ class $TablaPreferenciasTable extends TablaPreferencias
           data['${effectivePrefix}idioma'],
         )!,
       ),
+      pesoObjetivoKg: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}peso_objetivo_kg'],
+      ),
     );
   }
 
@@ -474,11 +504,15 @@ class PreferenciaRow extends DataClass implements Insertable<PreferenciaRow> {
 
   /// Idioma elegido en Ajustes (versión 3); `sistema` sigue al del móvil.
   final Idioma idioma;
+
+  /// Peso objetivo en kg (versión 5, spec 005); `null` si no hay.
+  final double? pesoObjetivoKg;
   const PreferenciaRow({
     required this.id,
     required this.unidadPeso,
     required this.unidadMedida,
     required this.idioma,
+    this.pesoObjetivoKg,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -499,6 +533,9 @@ class PreferenciaRow extends DataClass implements Insertable<PreferenciaRow> {
         $TablaPreferenciasTable.$converteridioma.toSql(idioma),
       );
     }
+    if (!nullToAbsent || pesoObjetivoKg != null) {
+      map['peso_objetivo_kg'] = Variable<double>(pesoObjetivoKg);
+    }
     return map;
   }
 
@@ -508,6 +545,9 @@ class PreferenciaRow extends DataClass implements Insertable<PreferenciaRow> {
       unidadPeso: Value(unidadPeso),
       unidadMedida: Value(unidadMedida),
       idioma: Value(idioma),
+      pesoObjetivoKg: pesoObjetivoKg == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pesoObjetivoKg),
     );
   }
 
@@ -527,6 +567,7 @@ class PreferenciaRow extends DataClass implements Insertable<PreferenciaRow> {
       idioma: $TablaPreferenciasTable.$converteridioma.fromJson(
         serializer.fromJson<String>(json['idioma']),
       ),
+      pesoObjetivoKg: serializer.fromJson<double?>(json['pesoObjetivoKg']),
     );
   }
   @override
@@ -543,6 +584,7 @@ class PreferenciaRow extends DataClass implements Insertable<PreferenciaRow> {
       'idioma': serializer.toJson<String>(
         $TablaPreferenciasTable.$converteridioma.toJson(idioma),
       ),
+      'pesoObjetivoKg': serializer.toJson<double?>(pesoObjetivoKg),
     };
   }
 
@@ -551,11 +593,15 @@ class PreferenciaRow extends DataClass implements Insertable<PreferenciaRow> {
     UnidadPeso? unidadPeso,
     UnidadMedida? unidadMedida,
     Idioma? idioma,
+    Value<double?> pesoObjetivoKg = const Value.absent(),
   }) => PreferenciaRow(
     id: id ?? this.id,
     unidadPeso: unidadPeso ?? this.unidadPeso,
     unidadMedida: unidadMedida ?? this.unidadMedida,
     idioma: idioma ?? this.idioma,
+    pesoObjetivoKg: pesoObjetivoKg.present
+        ? pesoObjetivoKg.value
+        : this.pesoObjetivoKg,
   );
   PreferenciaRow copyWithCompanion(TablaPreferenciasCompanion data) {
     return PreferenciaRow(
@@ -567,6 +613,9 @@ class PreferenciaRow extends DataClass implements Insertable<PreferenciaRow> {
           ? data.unidadMedida.value
           : this.unidadMedida,
       idioma: data.idioma.present ? data.idioma.value : this.idioma,
+      pesoObjetivoKg: data.pesoObjetivoKg.present
+          ? data.pesoObjetivoKg.value
+          : this.pesoObjetivoKg,
     );
   }
 
@@ -576,13 +625,15 @@ class PreferenciaRow extends DataClass implements Insertable<PreferenciaRow> {
           ..write('id: $id, ')
           ..write('unidadPeso: $unidadPeso, ')
           ..write('unidadMedida: $unidadMedida, ')
-          ..write('idioma: $idioma')
+          ..write('idioma: $idioma, ')
+          ..write('pesoObjetivoKg: $pesoObjetivoKg')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, unidadPeso, unidadMedida, idioma);
+  int get hashCode =>
+      Object.hash(id, unidadPeso, unidadMedida, idioma, pesoObjetivoKg);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -590,7 +641,8 @@ class PreferenciaRow extends DataClass implements Insertable<PreferenciaRow> {
           other.id == this.id &&
           other.unidadPeso == this.unidadPeso &&
           other.unidadMedida == this.unidadMedida &&
-          other.idioma == this.idioma);
+          other.idioma == this.idioma &&
+          other.pesoObjetivoKg == this.pesoObjetivoKg);
 }
 
 class TablaPreferenciasCompanion extends UpdateCompanion<PreferenciaRow> {
@@ -598,17 +650,20 @@ class TablaPreferenciasCompanion extends UpdateCompanion<PreferenciaRow> {
   final Value<UnidadPeso> unidadPeso;
   final Value<UnidadMedida> unidadMedida;
   final Value<Idioma> idioma;
+  final Value<double?> pesoObjetivoKg;
   const TablaPreferenciasCompanion({
     this.id = const Value.absent(),
     this.unidadPeso = const Value.absent(),
     this.unidadMedida = const Value.absent(),
     this.idioma = const Value.absent(),
+    this.pesoObjetivoKg = const Value.absent(),
   });
   TablaPreferenciasCompanion.insert({
     this.id = const Value.absent(),
     required UnidadPeso unidadPeso,
     required UnidadMedida unidadMedida,
     this.idioma = const Value.absent(),
+    this.pesoObjetivoKg = const Value.absent(),
   }) : unidadPeso = Value(unidadPeso),
        unidadMedida = Value(unidadMedida);
   static Insertable<PreferenciaRow> custom({
@@ -616,12 +671,14 @@ class TablaPreferenciasCompanion extends UpdateCompanion<PreferenciaRow> {
     Expression<String>? unidadPeso,
     Expression<String>? unidadMedida,
     Expression<String>? idioma,
+    Expression<double>? pesoObjetivoKg,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (unidadPeso != null) 'unidad_peso': unidadPeso,
       if (unidadMedida != null) 'unidad_medida': unidadMedida,
       if (idioma != null) 'idioma': idioma,
+      if (pesoObjetivoKg != null) 'peso_objetivo_kg': pesoObjetivoKg,
     });
   }
 
@@ -630,12 +687,14 @@ class TablaPreferenciasCompanion extends UpdateCompanion<PreferenciaRow> {
     Value<UnidadPeso>? unidadPeso,
     Value<UnidadMedida>? unidadMedida,
     Value<Idioma>? idioma,
+    Value<double?>? pesoObjetivoKg,
   }) {
     return TablaPreferenciasCompanion(
       id: id ?? this.id,
       unidadPeso: unidadPeso ?? this.unidadPeso,
       unidadMedida: unidadMedida ?? this.unidadMedida,
       idioma: idioma ?? this.idioma,
+      pesoObjetivoKg: pesoObjetivoKg ?? this.pesoObjetivoKg,
     );
   }
 
@@ -662,6 +721,9 @@ class TablaPreferenciasCompanion extends UpdateCompanion<PreferenciaRow> {
         $TablaPreferenciasTable.$converteridioma.toSql(idioma.value),
       );
     }
+    if (pesoObjetivoKg.present) {
+      map['peso_objetivo_kg'] = Variable<double>(pesoObjetivoKg.value);
+    }
     return map;
   }
 
@@ -671,7 +733,8 @@ class TablaPreferenciasCompanion extends UpdateCompanion<PreferenciaRow> {
           ..write('id: $id, ')
           ..write('unidadPeso: $unidadPeso, ')
           ..write('unidadMedida: $unidadMedida, ')
-          ..write('idioma: $idioma')
+          ..write('idioma: $idioma, ')
+          ..write('pesoObjetivoKg: $pesoObjetivoKg')
           ..write(')'))
         .toString();
   }
@@ -2751,6 +2814,256 @@ class SeriesRealizadasCompanion extends UpdateCompanion<SerieRow> {
   }
 }
 
+class $RegistrosPesoTable extends RegistrosPeso
+    with TableInfo<$RegistrosPesoTable, RegistroPesoRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RegistrosPesoTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _diaMeta = const VerificationMeta('dia');
+  @override
+  late final GeneratedColumn<String> dia = GeneratedColumn<String>(
+    'dia',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _pesoKgMeta = const VerificationMeta('pesoKg');
+  @override
+  late final GeneratedColumn<double> pesoKg = GeneratedColumn<double>(
+    'peso_kg',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, dia, pesoKg];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'registros_peso';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RegistroPesoRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('dia')) {
+      context.handle(
+        _diaMeta,
+        dia.isAcceptableOrUnknown(data['dia']!, _diaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_diaMeta);
+    }
+    if (data.containsKey('peso_kg')) {
+      context.handle(
+        _pesoKgMeta,
+        pesoKg.isAcceptableOrUnknown(data['peso_kg']!, _pesoKgMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_pesoKgMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RegistroPesoRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RegistroPesoRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      dia: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}dia'],
+      )!,
+      pesoKg: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}peso_kg'],
+      )!,
+    );
+  }
+
+  @override
+  $RegistrosPesoTable createAlias(String alias) {
+    return $RegistrosPesoTable(attachedDatabase, alias);
+  }
+}
+
+class RegistroPesoRow extends DataClass implements Insertable<RegistroPesoRow> {
+  final int id;
+
+  /// Fecha local como texto `yyyy-MM-dd`.
+  final String dia;
+  final double pesoKg;
+  const RegistroPesoRow({
+    required this.id,
+    required this.dia,
+    required this.pesoKg,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['dia'] = Variable<String>(dia);
+    map['peso_kg'] = Variable<double>(pesoKg);
+    return map;
+  }
+
+  RegistrosPesoCompanion toCompanion(bool nullToAbsent) {
+    return RegistrosPesoCompanion(
+      id: Value(id),
+      dia: Value(dia),
+      pesoKg: Value(pesoKg),
+    );
+  }
+
+  factory RegistroPesoRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RegistroPesoRow(
+      id: serializer.fromJson<int>(json['id']),
+      dia: serializer.fromJson<String>(json['dia']),
+      pesoKg: serializer.fromJson<double>(json['pesoKg']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'dia': serializer.toJson<String>(dia),
+      'pesoKg': serializer.toJson<double>(pesoKg),
+    };
+  }
+
+  RegistroPesoRow copyWith({int? id, String? dia, double? pesoKg}) =>
+      RegistroPesoRow(
+        id: id ?? this.id,
+        dia: dia ?? this.dia,
+        pesoKg: pesoKg ?? this.pesoKg,
+      );
+  RegistroPesoRow copyWithCompanion(RegistrosPesoCompanion data) {
+    return RegistroPesoRow(
+      id: data.id.present ? data.id.value : this.id,
+      dia: data.dia.present ? data.dia.value : this.dia,
+      pesoKg: data.pesoKg.present ? data.pesoKg.value : this.pesoKg,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RegistroPesoRow(')
+          ..write('id: $id, ')
+          ..write('dia: $dia, ')
+          ..write('pesoKg: $pesoKg')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, dia, pesoKg);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RegistroPesoRow &&
+          other.id == this.id &&
+          other.dia == this.dia &&
+          other.pesoKg == this.pesoKg);
+}
+
+class RegistrosPesoCompanion extends UpdateCompanion<RegistroPesoRow> {
+  final Value<int> id;
+  final Value<String> dia;
+  final Value<double> pesoKg;
+  const RegistrosPesoCompanion({
+    this.id = const Value.absent(),
+    this.dia = const Value.absent(),
+    this.pesoKg = const Value.absent(),
+  });
+  RegistrosPesoCompanion.insert({
+    this.id = const Value.absent(),
+    required String dia,
+    required double pesoKg,
+  }) : dia = Value(dia),
+       pesoKg = Value(pesoKg);
+  static Insertable<RegistroPesoRow> custom({
+    Expression<int>? id,
+    Expression<String>? dia,
+    Expression<double>? pesoKg,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (dia != null) 'dia': dia,
+      if (pesoKg != null) 'peso_kg': pesoKg,
+    });
+  }
+
+  RegistrosPesoCompanion copyWith({
+    Value<int>? id,
+    Value<String>? dia,
+    Value<double>? pesoKg,
+  }) {
+    return RegistrosPesoCompanion(
+      id: id ?? this.id,
+      dia: dia ?? this.dia,
+      pesoKg: pesoKg ?? this.pesoKg,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (dia.present) {
+      map['dia'] = Variable<String>(dia.value);
+    }
+    if (pesoKg.present) {
+      map['peso_kg'] = Variable<double>(pesoKg.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RegistrosPesoCompanion(')
+          ..write('id: $id, ')
+          ..write('dia: $dia, ')
+          ..write('pesoKg: $pesoKg')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2767,6 +3080,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SeriesRealizadasTable seriesRealizadas = $SeriesRealizadasTable(
     this,
   );
+  late final $RegistrosPesoTable registrosPeso = $RegistrosPesoTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2780,6 +3094,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     entrenamientos,
     ejerciciosRealizados,
     seriesRealizadas,
+    registrosPeso,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -3233,6 +3548,7 @@ typedef $$TablaPreferenciasTableCreateCompanionBuilder =
       required UnidadPeso unidadPeso,
       required UnidadMedida unidadMedida,
       Value<Idioma> idioma,
+      Value<double?> pesoObjetivoKg,
     });
 typedef $$TablaPreferenciasTableUpdateCompanionBuilder =
     TablaPreferenciasCompanion Function({
@@ -3240,6 +3556,7 @@ typedef $$TablaPreferenciasTableUpdateCompanionBuilder =
       Value<UnidadPeso> unidadPeso,
       Value<UnidadMedida> unidadMedida,
       Value<Idioma> idioma,
+      Value<double?> pesoObjetivoKg,
     });
 
 class $$TablaPreferenciasTableFilterComposer
@@ -3273,6 +3590,11 @@ class $$TablaPreferenciasTableFilterComposer
         column: $table.idioma,
         builder: (column) => ColumnWithTypeConverterFilters(column),
       );
+
+  ColumnFilters<double> get pesoObjetivoKg => $composableBuilder(
+    column: $table.pesoObjetivoKg,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$TablaPreferenciasTableOrderingComposer
@@ -3303,6 +3625,11 @@ class $$TablaPreferenciasTableOrderingComposer
     column: $table.idioma,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<double> get pesoObjetivoKg => $composableBuilder(
+    column: $table.pesoObjetivoKg,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$TablaPreferenciasTableAnnotationComposer
@@ -3331,6 +3658,11 @@ class $$TablaPreferenciasTableAnnotationComposer
 
   GeneratedColumnWithTypeConverter<Idioma, String> get idioma =>
       $composableBuilder(column: $table.idioma, builder: (column) => column);
+
+  GeneratedColumn<double> get pesoObjetivoKg => $composableBuilder(
+    column: $table.pesoObjetivoKg,
+    builder: (column) => column,
+  );
 }
 
 class $$TablaPreferenciasTableTableManager
@@ -3377,11 +3709,13 @@ class $$TablaPreferenciasTableTableManager
                 Value<UnidadPeso> unidadPeso = const Value.absent(),
                 Value<UnidadMedida> unidadMedida = const Value.absent(),
                 Value<Idioma> idioma = const Value.absent(),
+                Value<double?> pesoObjetivoKg = const Value.absent(),
               }) => TablaPreferenciasCompanion(
                 id: id,
                 unidadPeso: unidadPeso,
                 unidadMedida: unidadMedida,
                 idioma: idioma,
+                pesoObjetivoKg: pesoObjetivoKg,
               ),
           createCompanionCallback:
               ({
@@ -3389,11 +3723,13 @@ class $$TablaPreferenciasTableTableManager
                 required UnidadPeso unidadPeso,
                 required UnidadMedida unidadMedida,
                 Value<Idioma> idioma = const Value.absent(),
+                Value<double?> pesoObjetivoKg = const Value.absent(),
               }) => TablaPreferenciasCompanion.insert(
                 id: id,
                 unidadPeso: unidadPeso,
                 unidadMedida: unidadMedida,
                 idioma: idioma,
+                pesoObjetivoKg: pesoObjetivoKg,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -5667,6 +6003,161 @@ typedef $$SeriesRealizadasTableProcessedTableManager =
       SerieRow,
       PrefetchHooks Function({bool ejercicioRealizadoId})
     >;
+typedef $$RegistrosPesoTableCreateCompanionBuilder =
+    RegistrosPesoCompanion Function({
+      Value<int> id,
+      required String dia,
+      required double pesoKg,
+    });
+typedef $$RegistrosPesoTableUpdateCompanionBuilder =
+    RegistrosPesoCompanion Function({
+      Value<int> id,
+      Value<String> dia,
+      Value<double> pesoKg,
+    });
+
+class $$RegistrosPesoTableFilterComposer
+    extends Composer<_$AppDatabase, $RegistrosPesoTable> {
+  $$RegistrosPesoTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dia => $composableBuilder(
+    column: $table.dia,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get pesoKg => $composableBuilder(
+    column: $table.pesoKg,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RegistrosPesoTableOrderingComposer
+    extends Composer<_$AppDatabase, $RegistrosPesoTable> {
+  $$RegistrosPesoTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dia => $composableBuilder(
+    column: $table.dia,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get pesoKg => $composableBuilder(
+    column: $table.pesoKg,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RegistrosPesoTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RegistrosPesoTable> {
+  $$RegistrosPesoTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get dia =>
+      $composableBuilder(column: $table.dia, builder: (column) => column);
+
+  GeneratedColumn<double> get pesoKg =>
+      $composableBuilder(column: $table.pesoKg, builder: (column) => column);
+}
+
+class $$RegistrosPesoTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RegistrosPesoTable,
+          RegistroPesoRow,
+          $$RegistrosPesoTableFilterComposer,
+          $$RegistrosPesoTableOrderingComposer,
+          $$RegistrosPesoTableAnnotationComposer,
+          $$RegistrosPesoTableCreateCompanionBuilder,
+          $$RegistrosPesoTableUpdateCompanionBuilder,
+          (
+            RegistroPesoRow,
+            BaseReferences<_$AppDatabase, $RegistrosPesoTable, RegistroPesoRow>,
+          ),
+          RegistroPesoRow,
+          PrefetchHooks Function()
+        > {
+  $$RegistrosPesoTableTableManager(_$AppDatabase db, $RegistrosPesoTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RegistrosPesoTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RegistrosPesoTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RegistrosPesoTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<String> dia = const Value.absent(),
+            Value<double> pesoKg = const Value.absent(),
+          }) => RegistrosPesoCompanion(id: id, dia: dia, pesoKg: pesoKg),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required String dia,
+            required double pesoKg,
+          }) => RegistrosPesoCompanion.insert(id: id, dia: dia, pesoKg: pesoKg),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RegistrosPesoTable, RegistroPesoRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RegistrosPesoTable,
+                    RegistroPesoRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RegistrosPesoTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RegistrosPesoTable,
+      RegistroPesoRow,
+      $$RegistrosPesoTableFilterComposer,
+      $$RegistrosPesoTableOrderingComposer,
+      $$RegistrosPesoTableAnnotationComposer,
+      $$RegistrosPesoTableCreateCompanionBuilder,
+      $$RegistrosPesoTableUpdateCompanionBuilder,
+      (
+        RegistroPesoRow,
+        BaseReferences<_$AppDatabase, $RegistrosPesoTable, RegistroPesoRow>,
+      ),
+      RegistroPesoRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5690,4 +6181,6 @@ class $AppDatabaseManager {
       $$EjerciciosRealizadosTableTableManager(_db, _db.ejerciciosRealizados);
   $$SeriesRealizadasTableTableManager get seriesRealizadas =>
       $$SeriesRealizadasTableTableManager(_db, _db.seriesRealizadas);
+  $$RegistrosPesoTableTableManager get registrosPeso =>
+      $$RegistrosPesoTableTableManager(_db, _db.registrosPeso);
 }

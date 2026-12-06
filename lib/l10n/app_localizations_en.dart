@@ -581,4 +581,91 @@ class AppLocalizationsEn extends AppLocalizations {
   String asistenciaDiaEstado(String dia, String estado) {
     return '$dia: $estado';
   }
+
+  @override
+  String get pesoTitulo => 'Body weight';
+
+  @override
+  String pesoActual(String peso, String fecha) {
+    return '$peso · $fecha';
+  }
+
+  @override
+  String pesoCambio7(String cambio) {
+    return '$cambio in 7 days';
+  }
+
+  @override
+  String pesoCambio30(String cambio) {
+    return '$cambio in 30 days';
+  }
+
+  @override
+  String pesoDistanciaObjetivo(String distancia, String objetivo) {
+    return '$distancia to goal ($objetivo)';
+  }
+
+  @override
+  String get pesoObjetivoAlcanzado => 'Goal reached';
+
+  @override
+  String pesoObjetivoActual(String objetivo) {
+    return 'Goal: $objetivo';
+  }
+
+  @override
+  String get pesoPeriodo30 => '30 days';
+
+  @override
+  String get pesoPeriodo90 => '90 days';
+
+  @override
+  String get pesoPeriodoTodo => 'All';
+
+  @override
+  String get pesoGraficaSinDatos =>
+      'Log at least 2 weights in this period to see the chart.';
+
+  @override
+  String get pesoAnadir => 'Add weight';
+
+  @override
+  String get pesoEditar => 'Edit weight';
+
+  @override
+  String get pesoCampoFecha => 'Date';
+
+  @override
+  String get pesoCampoPeso => 'Weight';
+
+  @override
+  String pesoErrorRango(String min, String max, String unidad) {
+    return 'Between $min and $max $unidad';
+  }
+
+  @override
+  String pesoSustituirPregunta(String fecha) {
+    return 'There is already a weight for $fecha. Replace it?';
+  }
+
+  @override
+  String get pesoSustituir => 'Replace';
+
+  @override
+  String pesoBorrarPregunta(String fecha) {
+    return 'Delete the weight for $fecha?';
+  }
+
+  @override
+  String get pesoBorrar => 'Delete';
+
+  @override
+  String get pesoObjetivo => 'Goal weight';
+
+  @override
+  String get pesoQuitarObjetivo => 'Remove goal';
+
+  @override
+  String get pesoVacio =>
+      'You haven\'t logged your weight yet. Tap Add weight to start.';
 }

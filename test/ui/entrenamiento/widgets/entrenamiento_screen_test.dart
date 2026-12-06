@@ -106,6 +106,10 @@ void main() {
               );
             },
           ),
+          RouteNames.pesoCorporal => MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const Scaffold(body: Text('Pantalla de peso')),
+          ),
           // Selector de prueba: un botón que devuelve [alElegir].
           _ => MaterialPageRoute<Ejercicio>(
             settings: settings,
@@ -517,6 +521,13 @@ void main() {
       await tester.tap(find.text('Volver con el 14'));
       await tester.pumpAndSettle();
       expect(find.text('miércoles 14 de enero'), findsOneWidget);
+    });
+
+    testWidgets('el botón Peso corporal abre su pantalla', (tester) async {
+      await abrir(tester);
+      await tester.tap(find.byTooltip('Peso corporal'));
+      await tester.pumpAndSettle();
+      expect(find.text('Pantalla de peso'), findsOneWidget);
     });
 
     testWidgets('el botón tiene su nombre en inglés', (tester) async {

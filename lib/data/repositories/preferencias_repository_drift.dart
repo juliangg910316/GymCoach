@@ -39,12 +39,17 @@ class PreferenciasRepositoryDrift implements PreferenciasRepository {
   Future<Result<void>> guardarIdioma(Idioma idioma) =>
       _guardar((actual) => actual.copyWith(idioma: idioma));
 
+  @override
+  Future<Result<void>> guardarPesoObjetivo(double? kg) =>
+      _guardar((actual) => actual.copyWith(pesoObjetivoKg: kg));
+
   Preferencias _aDominio(PreferenciaRow? fila) => fila == null
       ? const Preferencias()
       : Preferencias(
           unidadPeso: fila.unidadPeso,
           unidadMedida: fila.unidadMedida,
           idioma: fila.idioma,
+          pesoObjetivoKg: fila.pesoObjetivoKg,
         );
 
   Future<PreferenciaRow?> _leer() => (_db.select(
@@ -65,6 +70,7 @@ class PreferenciasRepositoryDrift implements PreferenciasRepository {
                 unidadPeso: nuevas.unidadPeso,
                 unidadMedida: nuevas.unidadMedida,
                 idioma: Value(nuevas.idioma),
+                pesoObjetivoKg: Value(nuevas.pesoObjetivoKg),
               ),
             );
       });

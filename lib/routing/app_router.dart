@@ -17,6 +17,8 @@ import '../ui/ejercicio_form/widgets/ejercicio_form_screen.dart';
 import '../ui/ejercicios/view_model/ejercicios_cubit.dart';
 import '../ui/entrenamiento/view_model/entrenamiento_cubit.dart';
 import '../ui/home/widgets/home_screen.dart';
+import '../ui/peso/view_model/peso_cubit.dart';
+import '../ui/peso/widgets/peso_screen.dart';
 import '../ui/rutina/view_model/rutina_cubit.dart';
 import '../ui/rutina_form/view_model/rutina_form_cubit.dart';
 import '../ui/rutina_form/widgets/rutina_form_screen.dart';
@@ -87,6 +89,13 @@ abstract final class AppRouter {
                 getIt<AsistenciaCubit>()
                   ..cargar(mes: settings.arguments! as DateTime),
             child: const AsistenciaScreen(),
+          ),
+        ),
+        RouteNames.pesoCorporal => MaterialPageRoute(
+          settings: settings,
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<PesoCubit>()..cargar(),
+            child: const PesoScreen(),
           ),
         ),
         RouteNames.selectorEjercicio => MaterialPageRoute<Ejercicio>(

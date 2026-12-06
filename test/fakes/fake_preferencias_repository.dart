@@ -37,4 +37,11 @@ class FakePreferenciasRepository implements PreferenciasRepository {
     preferencias = preferencias.copyWith(idioma: idioma);
     return const Result.ok(null);
   }
+
+  @override
+  Future<Result<void>> guardarPesoObjetivo(double? kg) async {
+    if (fallarGuardar) return Result.error(Exception('guardar'));
+    preferencias = preferencias.copyWith(pesoObjetivoKg: kg);
+    return const Result.ok(null);
+  }
 }

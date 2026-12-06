@@ -1,4 +1,5 @@
-/// Preferencias del usuario (unidades de peso y medida).
+/// Preferencias del usuario (unidades de peso y medida, idioma y peso
+/// objetivo).
 library;
 
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -16,5 +17,8 @@ abstract class Preferencias with _$Preferencias {
     @Default(UnidadPeso.kg) UnidadPeso unidadPeso,
     @Default(UnidadMedida.cm) UnidadMedida unidadMedida,
     @Default(Idioma.sistema) Idioma idioma,
+
+    /// Peso objetivo en kg; `null` si no hay (spec 005, RF-17).
+    double? pesoObjetivoKg,
   }) = _Preferencias;
 }

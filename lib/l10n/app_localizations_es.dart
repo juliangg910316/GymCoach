@@ -585,4 +585,91 @@ class AppLocalizationsEs extends AppLocalizations {
   String asistenciaDiaEstado(String dia, String estado) {
     return '$dia: $estado';
   }
+
+  @override
+  String get pesoTitulo => 'Peso corporal';
+
+  @override
+  String pesoActual(String peso, String fecha) {
+    return '$peso · $fecha';
+  }
+
+  @override
+  String pesoCambio7(String cambio) {
+    return '$cambio en 7 días';
+  }
+
+  @override
+  String pesoCambio30(String cambio) {
+    return '$cambio en 30 días';
+  }
+
+  @override
+  String pesoDistanciaObjetivo(String distancia, String objetivo) {
+    return 'A $distancia del objetivo ($objetivo)';
+  }
+
+  @override
+  String get pesoObjetivoAlcanzado => 'Objetivo alcanzado';
+
+  @override
+  String pesoObjetivoActual(String objetivo) {
+    return 'Objetivo: $objetivo';
+  }
+
+  @override
+  String get pesoPeriodo30 => '30 días';
+
+  @override
+  String get pesoPeriodo90 => '90 días';
+
+  @override
+  String get pesoPeriodoTodo => 'Todo';
+
+  @override
+  String get pesoGraficaSinDatos =>
+      'Registra al menos 2 pesos en este periodo para ver la gráfica.';
+
+  @override
+  String get pesoAnadir => 'Añadir peso';
+
+  @override
+  String get pesoEditar => 'Editar peso';
+
+  @override
+  String get pesoCampoFecha => 'Fecha';
+
+  @override
+  String get pesoCampoPeso => 'Peso';
+
+  @override
+  String pesoErrorRango(String min, String max, String unidad) {
+    return 'Entre $min y $max $unidad';
+  }
+
+  @override
+  String pesoSustituirPregunta(String fecha) {
+    return 'Ya hay un peso del $fecha. ¿Sustituirlo?';
+  }
+
+  @override
+  String get pesoSustituir => 'Sustituir';
+
+  @override
+  String pesoBorrarPregunta(String fecha) {
+    return '¿Borrar el peso del $fecha?';
+  }
+
+  @override
+  String get pesoBorrar => 'Borrar';
+
+  @override
+  String get pesoObjetivo => 'Peso objetivo';
+
+  @override
+  String get pesoQuitarObjetivo => 'Quitar objetivo';
+
+  @override
+  String get pesoVacio =>
+      'Aún no has registrado tu peso. Toca Añadir peso para empezar.';
 }

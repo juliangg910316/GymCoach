@@ -21,4 +21,7 @@ abstract final class RouteNames {
   /// Asistencia. Argumento: `DateTime` (día mostrado en Hoy). Devuelve el
   /// día tocado o `null`.
   static const asistencia = '/asistencia';
+
+  /// Peso corporal (spec 005). Sin argumentos.
+  static const pesoCorporal = '/peso';
 }

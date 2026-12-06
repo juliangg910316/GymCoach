@@ -12,13 +12,18 @@ import '../domain/models/unidades.dart';
 import '../domain/unidades.dart';
 
 /// Peso guardado en [kg] mostrado en [unidad] (`45,4 kg`, `100 lb`).
-String formatearPeso(double kg, UnidadPeso unidad, String locale) {
-  final simbolo = switch (unidad) {
-    UnidadPeso.kg => 'kg',
-    UnidadPeso.lb => 'lb',
-  };
-  return '${_numero(desdeKg(kg, unidad), locale)} $simbolo';
-}
+String formatearPeso(double kg, UnidadPeso unidad, String locale) =>
+    formatearPesoEnUnidad(desdeKg(kg, unidad), unidad, locale);
+
+String _simboloPeso(UnidadPeso unidad) => switch (unidad) {
+  UnidadPeso.kg => 'kg',
+  UnidadPeso.lb => 'lb',
+};
+
+/// Peso ya expresado en [unidad] (no en kg) con su símbolo, p. ej. una
+/// distancia al objetivo o un punto de la gráfica (spec 005).
+String formatearPesoEnUnidad(double valor, UnidadPeso unidad, String locale) =>
+    '${_numero(valor, locale)} ${_simboloPeso(unidad)}';
 
 /// Medida guardada en [cm] mostrada en [unidad] (`92,6 cm`, `15 in`).
 String formatearMedida(double cm, UnidadMedida unidad, String locale) {
@@ -31,13 +36,27 @@ String formatearMedida(double cm, UnidadMedida unidad, String locale) {
 
 /// Peso guardado en [kg] como número en [unidad], sin símbolo y con hasta
 /// 2 decimales, para rellenar un campo editable (`45,36`, `100`).
-String formatearPesoEditable(double kg, UnidadPeso unidad, String locale) {
+///
+/// Con [decimales] = 1 sirve para los campos que solo admiten 1 decimal
+/// (el peso corporal, spec 005).
+String formatearPesoEditable(
+  double kg,
+  UnidadPeso unidad,
+  String locale, {
+  int decimales = 2,
+}) {
   final formato = NumberFormat.decimalPattern(locale)
     ..minimumFractionDigits = 0
-    ..maximumFractionDigits = 2
+    ..maximumFractionDigits = decimales
     ..turnOffGrouping();
-  return formato.format(redondear(desdeKg(kg, unidad), 2));
+  return formato.format(redondear(desdeKg(kg, unidad), decimales));
 }
+
+/// Número con 1 decimal como máximo y sin separador de miles (`44,1`).
+String formatearNumero(double valor, String locale) => _numero(valor, locale);
+
+/// Símbolo de la unidad de peso (`kg`, `lb`).
+String simboloPeso(UnidadPeso unidad) => _simboloPeso(unidad);
 
 String _numero(double valor, String locale) {
   final formato = NumberFormat.decimalPattern(locale)
@@ -82,4 +101,16 @@ List<String> inicialesDias(String locale) {
   final formato = DateFormat('EEEEE', locale);
   // 5 de enero de 2026 es lunes.
   return [for (var i = 0; i < 7; i++) formato.format(DateTime(2026, 1, 5 + i))];
+}
+
+/// Cambio de peso guardado en [kg] mostrado en [unidad] con su signo
+/// (`−0,8 kg`, `+1,2 lb`, `0 kg`; spec 005, RF-2 y RF-9).
+String formatearCambioPeso(double kg, UnidadPeso unidad, String locale) {
+  final valor = redondear(desdeKg(kg, unidad), 1);
+  final signo = valor > 0
+      ? '+'
+      : valor < 0
+      ? '−'
+      : '';
+  return '$signo${formatearPesoEnUnidad(valor.abs(), unidad, locale)}';
 }

@@ -47,7 +47,7 @@ class EntrenamientoScreen extends StatelessWidget {
 }
 
 /// Flechas, fecha (abre el calendario), botón Hoy (RF-2 a RF-5) y botón
-/// Asistencia (spec 004, RF-1).
+/// Asistencia (spec 004, RF-1) y Peso corporal (spec 005, RF-1).
 class _BarraDia extends StatelessWidget implements PreferredSizeWidget {
   const _BarraDia({required this.state});
 
@@ -107,6 +107,12 @@ class _BarraDia extends StatelessWidget implements PreferredSizeWidget {
           tooltip: l10n.asistenciaTitulo,
           icon: const Icon(Icons.calendar_month),
           onPressed: dia == null ? null : () => _abrirAsistencia(context, dia),
+        ),
+        IconButton(
+          tooltip: l10n.pesoTitulo,
+          icon: const Icon(Icons.monitor_weight),
+          onPressed: () =>
+              Navigator.of(context).pushNamed(RouteNames.pesoCorporal),
         ),
         if (!state.esHoy && hoy != null)
           TextButton(

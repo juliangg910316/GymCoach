@@ -60,6 +60,26 @@ void main() {
     await db.close();
   });
 
+  test('peso objetivo: fijar, leer y quitar sin tocar lo demás', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final repo = PreferenciasRepositoryDrift(database: db);
+    valor(await repo.guardarUnidadPeso(UnidadPeso.lb));
+
+    valor(await repo.guardarPesoObjetivo(74.84));
+    expect(
+      valor(await repo.obtener()),
+      const Preferencias(unidadPeso: UnidadPeso.lb, pesoObjetivoKg: 74.84),
+    );
+    // Cambiar otra preferencia conserva el objetivo.
+    valor(await repo.guardarIdioma(Idioma.en));
+    expect(valor(await repo.obtener()).pesoObjetivoKg, 74.84);
+
+    valor(await repo.guardarPesoObjetivo(null));
+    expect(valor(await repo.obtener()).pesoObjetivoKg, isNull);
+    expect(valor(await repo.obtener()).unidadPeso, UnidadPeso.lb);
+    await db.close();
+  });
+
   test('guarda cada unidad por separado', () async {
     final db = AppDatabase(NativeDatabase.memory());
     final repo = PreferenciasRepositoryDrift(database: db);

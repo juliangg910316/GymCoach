@@ -59,6 +59,9 @@ class TablaPreferencias extends Table {
   TextColumn get idioma =>
       textEnum<Idioma>().withDefault(Constant(Idioma.sistema.name))();
 
+  /// Peso objetivo en kg (versión 5, spec 005); `null` si no hay.
+  RealColumn get pesoObjetivoKg => real().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -140,6 +143,21 @@ class Entrenamientos extends Table {
   TextColumn get dia => text().unique()();
 }
 
+/// Peso corporal: uno por día (spec 005, D-1). El rango lo valida el
+/// dominio; aquí solo se exige que sea positivo (D-4).
+@DataClassName('RegistroPesoRow')
+class RegistrosPeso extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  /// Fecha local como texto `yyyy-MM-dd`.
+  TextColumn get dia => text().unique()();
+
+  RealColumn get pesoKg => real()();
+
+  @override
+  List<String> get customConstraints => ['CHECK (peso_kg > 0)'];
+}
+
 /// Ejercicios de cada entrenamiento, en orden.
 @DataClassName('EjercicioRealizadoRow')
 class EjerciciosRealizados extends Table {
@@ -195,13 +213,14 @@ class SeriesRealizadas extends Table {
     Entrenamientos,
     EjerciciosRealizados,
     SeriesRealizadas,
+    RegistrosPeso,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -223,6 +242,12 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(entrenamientos);
         await m.createTable(ejerciciosRealizados);
         await m.createTable(seriesRealizadas);
+      }
+      if (from < 5) {
+        // Spec 005: peso corporal y objetivo. No toca nada anterior; las
+        // preferencias existentes quedan sin objetivo.
+        await m.createTable(registrosPeso);
+        await m.addColumn(tablaPreferencias, tablaPreferencias.pesoObjetivoKg);
       }
     },
     beforeOpen: (details) async {

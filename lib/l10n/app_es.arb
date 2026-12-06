@@ -376,5 +376,100 @@
         "type": "String"
       }
     }
-  }
+  },
+  "pesoTitulo": "Peso corporal",
+  "pesoActual": "{peso} · {fecha}",
+  "@pesoActual": {
+    "description": "Peso ya formateado con su unidad y fecha corta.",
+    "placeholders": {
+      "peso": {
+        "type": "String"
+      },
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "pesoCambio7": "{cambio} en 7 días",
+  "@pesoCambio7": {
+    "description": "Cambio ya formateado con signo y unidad (p. ej. «−0,8 kg»).",
+    "placeholders": {
+      "cambio": {
+        "type": "String"
+      }
+    }
+  },
+  "pesoCambio30": "{cambio} en 30 días",
+  "@pesoCambio30": {
+    "placeholders": {
+      "cambio": {
+        "type": "String"
+      }
+    }
+  },
+  "pesoDistanciaObjetivo": "A {distancia} del objetivo ({objetivo})",
+  "@pesoDistanciaObjetivo": {
+    "description": "Distancia y objetivo ya formateados con su unidad.",
+    "placeholders": {
+      "distancia": {
+        "type": "String"
+      },
+      "objetivo": {
+        "type": "String"
+      }
+    }
+  },
+  "pesoObjetivoAlcanzado": "Objetivo alcanzado",
+  "pesoObjetivoActual": "Objetivo: {objetivo}",
+  "@pesoObjetivoActual": {
+    "placeholders": {
+      "objetivo": {
+        "type": "String"
+      }
+    }
+  },
+  "pesoPeriodo30": "30 días",
+  "pesoPeriodo90": "90 días",
+  "pesoPeriodoTodo": "Todo",
+  "pesoGraficaSinDatos": "Registra al menos 2 pesos en este periodo para ver la gráfica.",
+  "pesoAnadir": "Añadir peso",
+  "pesoEditar": "Editar peso",
+  "pesoCampoFecha": "Fecha",
+  "pesoCampoPeso": "Peso",
+  "pesoErrorRango": "Entre {min} y {max} {unidad}",
+  "@pesoErrorRango": {
+    "description": "Límites ya formateados sin unidad (p. ej. «44,1») y el símbolo de la unidad.",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      },
+      "unidad": {
+        "type": "String"
+      }
+    }
+  },
+  "pesoSustituirPregunta": "Ya hay un peso del {fecha}. ¿Sustituirlo?",
+  "@pesoSustituirPregunta": {
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "pesoSustituir": "Sustituir",
+  "pesoBorrarPregunta": "¿Borrar el peso del {fecha}?",
+  "@pesoBorrarPregunta": {
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "pesoBorrar": "Borrar",
+  "pesoObjetivo": "Peso objetivo",
+  "pesoQuitarObjetivo": "Quitar objetivo",
+  "pesoVacio": "Aún no has registrado tu peso. Toca Añadir peso para empezar."
 }
