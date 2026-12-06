@@ -1,5 +1,5 @@
 # Spec 005 — Peso corporal
-Estado: aprobada
+Estado: implementada
 
 ## Contexto y objetivo
 
