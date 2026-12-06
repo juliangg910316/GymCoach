@@ -112,7 +112,9 @@ class _DialogoObjetivoState extends State<DialogoObjetivo> {
       actions: [
         if (widget.objetivoKg != null)
           TextButton(
-            onPressed: () => Navigator.of(context).pop((kg: null, texto: '')),
+            // Se devuelve lo escrito por si falla y hay que volver a abrirlo.
+            onPressed: () =>
+                Navigator.of(context).pop((kg: null, texto: _peso.text)),
             child: Text(l10n.pesoQuitarObjetivo),
           ),
         TextButton(

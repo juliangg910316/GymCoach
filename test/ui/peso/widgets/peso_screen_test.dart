@@ -324,6 +324,26 @@ void main() {
       expect(pesos.guardados, hasLength(5));
     });
 
+    testWidgets('si falla el borrado, aviso y el diálogo vuelve a abrirse', (
+      tester,
+    ) async {
+      await abrir(tester);
+      pesos.fallarBorrar = true;
+      await tester.tap(find.widgetWithText(ListTile, '20 ene'));
+      await tester.pumpAndSettle();
+      await tester.tap(enDialogo('Borrar'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Borrar').last);
+      await tester.pumpAndSettle();
+      expect(
+        find.text('No se pudo guardar. Inténtalo de nuevo.'),
+        findsOneWidget,
+      );
+      expect(enDialogo('Editar peso'), findsOneWidget);
+      expect(enDialogo('78,6'), findsOneWidget);
+      expect(pesos.guardados, hasLength(6));
+    });
+
     testWidgets('no se puede borrar al añadir', (tester) async {
       await abrir(tester);
       await tester.tap(find.text('Añadir peso'));
@@ -444,6 +464,22 @@ void main() {
         findsOneWidget,
       );
       expect(enDialogo('72'), findsOneWidget);
+      expect(preferencias.preferencias.pesoObjetivoKg, 75);
+    });
+
+    testWidgets('si falla al quitarlo, el diálogo vuelve con el objetivo', (
+      tester,
+    ) async {
+      await abrir(tester);
+      preferencias.fallarGuardar = true;
+      await abrirObjetivo(tester);
+      await tester.tap(enDialogo('Quitar objetivo'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('No se pudo guardar. Inténtalo de nuevo.'),
+        findsOneWidget,
+      );
+      expect(enDialogo('75'), findsOneWidget);
       expect(preferencias.preferencias.pesoObjetivoKg, 75);
     });
 

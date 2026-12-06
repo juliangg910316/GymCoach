@@ -135,7 +135,9 @@ Future<void> _editarPeso(
       );
     case BorrarPeso():
       if (original == null || await cubit.borrar(original.dia)) return;
-      if (context.mounted) _avisarErrorGuardar(context);
+      if (!context.mounted) return;
+      _avisarErrorGuardar(context);
+      await _editarPeso(context, original: original);
   }
 }
 
