@@ -1,5 +1,5 @@
 # Spec 006 — Medidas corporales
-Estado: aprobada
+Estado: implementada
 
 ## Contexto y objetivo
 
