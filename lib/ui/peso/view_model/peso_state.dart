@@ -6,7 +6,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import '../../../domain/models/registro_peso.dart';
 import '../../../domain/models/unidades.dart';
 import '../../../domain/peso_corporal.dart' as reglas;
-import '../../../domain/peso_corporal.dart' show PeriodoPeso;
+import '../../../domain/peso_corporal.dart' show PeriodoGrafica;
 
 part 'peso_state.freezed.dart';
 
@@ -34,7 +34,7 @@ abstract class PesoState with _$PesoState {
     double? objetivoKg,
 
     /// Periodo de la gráfica (RF-5; por defecto, 90 días).
-    @Default(PeriodoPeso.dias90) PeriodoPeso periodo,
+    @Default(PeriodoGrafica.dias90) PeriodoGrafica periodo,
   }) = _PesoState;
 
   /// El registro más reciente (RF-2).

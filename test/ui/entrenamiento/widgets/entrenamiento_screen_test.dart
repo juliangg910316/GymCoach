@@ -106,9 +106,9 @@ void main() {
               );
             },
           ),
-          RouteNames.pesoCorporal => MaterialPageRoute<void>(
+          RouteNames.cuerpo => MaterialPageRoute<void>(
             settings: settings,
-            builder: (_) => const Scaffold(body: Text('Pantalla de peso')),
+            builder: (_) => const Scaffold(body: Text('Pantalla Cuerpo')),
           ),
           // Selector de prueba: un botón que devuelve [alElegir].
           _ => MaterialPageRoute<Ejercicio>(
@@ -523,16 +523,17 @@ void main() {
       expect(find.text('miércoles 14 de enero'), findsOneWidget);
     });
 
-    testWidgets('el botón Peso corporal abre su pantalla', (tester) async {
+    testWidgets('el botón Cuerpo abre su pantalla', (tester) async {
       await abrir(tester);
-      await tester.tap(find.byTooltip('Peso corporal'));
+      await tester.tap(find.byTooltip('Cuerpo'));
       await tester.pumpAndSettle();
-      expect(find.text('Pantalla de peso'), findsOneWidget);
+      expect(find.text('Pantalla Cuerpo'), findsOneWidget);
     });
 
-    testWidgets('el botón tiene su nombre en inglés', (tester) async {
+    testWidgets('los botones tienen su nombre en inglés', (tester) async {
       await abrir(tester, locale: const Locale('en'));
       expect(find.byTooltip('Attendance'), findsOneWidget);
+      expect(find.byTooltip('Body'), findsOneWidget);
     });
   });
 }

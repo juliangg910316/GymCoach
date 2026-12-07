@@ -18,6 +18,7 @@ import '../../../domain/models/grupo_muscular.dart';
 import '../../../domain/models/idioma.dart';
 import '../../../domain/models/tipo_rutina.dart';
 import '../../../domain/models/unidades.dart';
+import '../../../domain/models/zona_medida.dart';
 
 part 'app_database.g.dart';
 
@@ -158,6 +159,28 @@ class RegistrosPeso extends Table {
   List<String> get customConstraints => ['CHECK (peso_kg > 0)'];
 }
 
+/// Medidas corporales: una por zona y día (spec 006, D-1). El rango lo
+/// valida el dominio; aquí solo se exige que sea positiva.
+@DataClassName('MedidaRow')
+class Medidas extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  TextColumn get zona => textEnum<ZonaMedida>()();
+
+  /// Fecha local como texto `yyyy-MM-dd`.
+  TextColumn get dia => text()();
+
+  RealColumn get valorCm => real()();
+
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+    {zona, dia},
+  ];
+
+  @override
+  List<String> get customConstraints => ['CHECK (valor_cm > 0)'];
+}
+
 /// Ejercicios de cada entrenamiento, en orden.
 @DataClassName('EjercicioRealizadoRow')
 class EjerciciosRealizados extends Table {
@@ -214,13 +237,14 @@ class SeriesRealizadas extends Table {
     EjerciciosRealizados,
     SeriesRealizadas,
     RegistrosPeso,
+    Medidas,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -248,6 +272,10 @@ class AppDatabase extends _$AppDatabase {
         // preferencias existentes quedan sin objetivo.
         await m.createTable(registrosPeso);
         await m.addColumn(tablaPreferencias, tablaPreferencias.pesoObjetivoKg);
+      }
+      if (from < 6) {
+        // Spec 006: medidas corporales. No toca nada anterior.
+        await m.createTable(medidas);
       }
     },
     beforeOpen: (details) async {

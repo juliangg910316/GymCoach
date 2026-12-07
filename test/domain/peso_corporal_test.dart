@@ -86,24 +86,27 @@ void main() {
   group('periodos y lista', () {
     test('30 días: 5 registros; 90 días y todo: 6', () {
       expect(
-        registrosDelPeriodo(registros, PeriodoPeso.dias30, hoy: hoy),
+        registrosDelPeriodo(registros, PeriodoGrafica.dias30, hoy: hoy),
         registros.sublist(1),
       );
       expect(
-        registrosDelPeriodo(registros, PeriodoPeso.dias90, hoy: hoy),
+        registrosDelPeriodo(registros, PeriodoGrafica.dias90, hoy: hoy),
         registros,
       );
       expect(
-        registrosDelPeriodo(registros, PeriodoPeso.todo, hoy: hoy),
+        registrosDelPeriodo(registros, PeriodoGrafica.todo, hoy: hoy),
         registros,
       );
       // El primer día del periodo de 30 es el 24 de diciembre.
       final limite = [RegistroPeso(dia: DateTime(2025, 12, 24), pesoKg: 80)];
-      expect(registrosDelPeriodo(limite, PeriodoPeso.dias30, hoy: hoy), limite);
+      expect(
+        registrosDelPeriodo(limite, PeriodoGrafica.dias30, hoy: hoy),
+        limite,
+      );
       expect(
         registrosDelPeriodo(
           [RegistroPeso(dia: DateTime(2025, 12, 23), pesoKg: 80)],
-          PeriodoPeso.dias30,
+          PeriodoGrafica.dias30,
           hoy: hoy,
         ),
         isEmpty,

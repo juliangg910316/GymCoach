@@ -22,6 +22,9 @@ abstract final class RouteNames {
   /// día tocado o `null`.
   static const asistencia = '/asistencia';
 
-  /// Peso corporal (spec 005). Sin argumentos.
-  static const pesoCorporal = '/peso';
+  /// Cuerpo: pestañas Peso y Medidas (specs 005 y 006). Sin argumentos.
+  static const cuerpo = '/cuerpo';
+
+  /// Detalle de una zona de medidas (spec 006). Argumento: `ZonaMedida`.
+  static const zonaMedida = '/medidas/zona';
 }

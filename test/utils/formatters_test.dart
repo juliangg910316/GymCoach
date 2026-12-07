@@ -77,4 +77,16 @@ void main() {
     expect(formatearPesoEditable(60, UnidadPeso.kg, 'en'), '60');
     expect(formatearPesoEditable(22.5, UnidadPeso.kg, 'en'), '22.5');
   });
+
+  test('medidas: en la unidad, con signo y editables', () {
+    expect(formatearMedidaEnUnidad(33.3, UnidadMedida.inch, 'es'), '33,3 in');
+    expect(simboloMedida(UnidadMedida.cm), 'cm');
+    expect(simboloMedida(UnidadMedida.inch), 'in');
+    expect(formatearCambioMedida(-0.7, UnidadMedida.cm, 'es'), '−0,7 cm');
+    expect(formatearCambioMedida(1, UnidadMedida.cm, 'en'), '+1 cm');
+    expect(formatearCambioMedida(0.01, UnidadMedida.cm, 'es'), '0 cm');
+    expect(formatearCambioMedida(-2.54, UnidadMedida.inch, 'es'), '−1 in');
+    expect(formatearMedidaEditable(84.5, UnidadMedida.cm, 'es'), '84,5');
+    expect(formatearMedidaEditable(84.5, UnidadMedida.inch, 'en'), '33.3');
+  });
 }

@@ -19,7 +19,7 @@ mixin _$PesoState {
  DateTime? get hoy;/// Todos los registros, del más antiguo al más reciente.
  List<RegistroPeso> get registros; UnidadPeso get unidad;/// Peso objetivo en kg; `null` si no hay.
  double? get objetivoKg;/// Periodo de la gráfica (RF-5; por defecto, 90 días).
- reglas.PeriodoPeso get periodo;
+ reglas.PeriodoGrafica get periodo;
 /// Create a copy of PesoState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -55,7 +55,7 @@ abstract mixin class $PesoStateCopyWith<$Res>  {
   factory $PesoStateCopyWith(PesoState value, $Res Function(PesoState) _then) = _$PesoStateCopyWithImpl;
 @useResult
 $Res call({
- PesoStatus status, DateTime? hoy, List<RegistroPeso> registros, UnidadPeso unidad, double? objetivoKg, reglas.PeriodoPeso periodo
+ PesoStatus status, DateTime? hoy, List<RegistroPeso> registros, UnidadPeso unidad, double? objetivoKg, reglas.PeriodoGrafica periodo
 });
 
 
@@ -80,7 +80,7 @@ as DateTime?,registros: null == registros ? _self.registros : registros // ignor
 as List<RegistroPeso>,unidad: null == unidad ? _self.unidad : unidad // ignore: cast_nullable_to_non_nullable
 as UnidadPeso,objetivoKg: freezed == objetivoKg ? _self.objetivoKg : objetivoKg // ignore: cast_nullable_to_non_nullable
 as double?,periodo: null == periodo ? _self.periodo : periodo // ignore: cast_nullable_to_non_nullable
-as reglas.PeriodoPeso,
+as reglas.PeriodoGrafica,
   ));
 }
 
@@ -165,7 +165,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( PesoStatus status,  DateTime? hoy,  List<RegistroPeso> registros,  UnidadPeso unidad,  double? objetivoKg,  reglas.PeriodoPeso periodo)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( PesoStatus status,  DateTime? hoy,  List<RegistroPeso> registros,  UnidadPeso unidad,  double? objetivoKg,  reglas.PeriodoGrafica periodo)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PesoState() when $default != null:
 return $default(_that.status,_that.hoy,_that.registros,_that.unidad,_that.objetivoKg,_that.periodo);case _:
@@ -186,7 +186,7 @@ return $default(_that.status,_that.hoy,_that.registros,_that.unidad,_that.objeti
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( PesoStatus status,  DateTime? hoy,  List<RegistroPeso> registros,  UnidadPeso unidad,  double? objetivoKg,  reglas.PeriodoPeso periodo)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( PesoStatus status,  DateTime? hoy,  List<RegistroPeso> registros,  UnidadPeso unidad,  double? objetivoKg,  reglas.PeriodoGrafica periodo)  $default,) {final _that = this;
 switch (_that) {
 case _PesoState():
 return $default(_that.status,_that.hoy,_that.registros,_that.unidad,_that.objetivoKg,_that.periodo);case _:
@@ -206,7 +206,7 @@ return $default(_that.status,_that.hoy,_that.registros,_that.unidad,_that.objeti
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( PesoStatus status,  DateTime? hoy,  List<RegistroPeso> registros,  UnidadPeso unidad,  double? objetivoKg,  reglas.PeriodoPeso periodo)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( PesoStatus status,  DateTime? hoy,  List<RegistroPeso> registros,  UnidadPeso unidad,  double? objetivoKg,  reglas.PeriodoGrafica periodo)?  $default,) {final _that = this;
 switch (_that) {
 case _PesoState() when $default != null:
 return $default(_that.status,_that.hoy,_that.registros,_that.unidad,_that.objetivoKg,_that.periodo);case _:
@@ -221,7 +221,7 @@ return $default(_that.status,_that.hoy,_that.registros,_that.unidad,_that.objeti
 
 
 class _PesoState extends PesoState {
-  const _PesoState({this.status = PesoStatus.cargando, this.hoy,  List<RegistroPeso> registros = const [], this.unidad = UnidadPeso.kg, this.objetivoKg, this.periodo = PeriodoPeso.dias90}): _registros = registros,super._();
+  const _PesoState({this.status = PesoStatus.cargando, this.hoy,  List<RegistroPeso> registros = const [], this.unidad = UnidadPeso.kg, this.objetivoKg, this.periodo = PeriodoGrafica.dias90}): _registros = registros,super._();
   
 
 @override@JsonKey() final  PesoStatus status;
@@ -240,7 +240,7 @@ class _PesoState extends PesoState {
 /// Peso objetivo en kg; `null` si no hay.
 @override final  double? objetivoKg;
 /// Periodo de la gráfica (RF-5; por defecto, 90 días).
-@override@JsonKey() final  reglas.PeriodoPeso periodo;
+@override@JsonKey() final  reglas.PeriodoGrafica periodo;
 
 /// Create a copy of PesoState
 /// with the given fields replaced by the non-null parameter values.
@@ -274,7 +274,7 @@ abstract mixin class _$PesoStateCopyWith<$Res> implements $PesoStateCopyWith<$Re
   factory _$PesoStateCopyWith(_PesoState value, $Res Function(_PesoState) _then) = __$PesoStateCopyWithImpl;
 @override @useResult
 $Res call({
- PesoStatus status, DateTime? hoy, List<RegistroPeso> registros, UnidadPeso unidad, double? objetivoKg, reglas.PeriodoPeso periodo
+ PesoStatus status, DateTime? hoy, List<RegistroPeso> registros, UnidadPeso unidad, double? objetivoKg, reglas.PeriodoGrafica periodo
 });
 
 
@@ -299,7 +299,7 @@ as DateTime?,registros: null == registros ? _self._registros : registros // igno
 as List<RegistroPeso>,unidad: null == unidad ? _self.unidad : unidad // ignore: cast_nullable_to_non_nullable
 as UnidadPeso,objetivoKg: freezed == objetivoKg ? _self.objetivoKg : objetivoKg // ignore: cast_nullable_to_non_nullable
 as double?,periodo: null == periodo ? _self.periodo : periodo // ignore: cast_nullable_to_non_nullable
-as reglas.PeriodoPeso,
+as reglas.PeriodoGrafica,
   ));
 }
 

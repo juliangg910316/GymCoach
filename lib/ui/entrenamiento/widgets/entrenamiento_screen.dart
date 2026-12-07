@@ -109,10 +109,9 @@ class _BarraDia extends StatelessWidget implements PreferredSizeWidget {
           onPressed: dia == null ? null : () => _abrirAsistencia(context, dia),
         ),
         IconButton(
-          tooltip: l10n.pesoTitulo,
+          tooltip: l10n.cuerpoTitulo,
           icon: const Icon(Icons.monitor_weight),
-          onPressed: () =>
-              Navigator.of(context).pushNamed(RouteNames.pesoCorporal),
+          onPressed: () => Navigator.of(context).pushNamed(RouteNames.cuerpo),
         ),
         if (!state.esHoy && hoy != null)
           TextButton(

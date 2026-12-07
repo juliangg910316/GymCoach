@@ -49,7 +49,7 @@ void main() {
     expect(s.cambio7, closeTo(-0.8, 1e-9));
     expect(s.cambio30, closeTo(-2.8, 1e-9));
     expect(s.distancia, (distancia: 3.2, alcanzado: false));
-    expect(s.periodo, PeriodoPeso.dias90);
+    expect(s.periodo, PeriodoGrafica.dias90);
     expect(s.delPeriodo, registros);
     expect(s.lista.first.registro, registros.last);
     expect(s.unidad, UnidadPeso.kg);
@@ -70,9 +70,9 @@ void main() {
   test('cambiar el periodo no vuelve a leer', () async {
     final cubit = nuevo();
     await cubit.cargar();
-    cubit.cambiarPeriodo(PeriodoPeso.dias30);
+    cubit.cambiarPeriodo(PeriodoGrafica.dias30);
     expect(cubit.state.delPeriodo, hasLength(5));
-    cubit.cambiarPeriodo(PeriodoPeso.todo);
+    cubit.cambiarPeriodo(PeriodoGrafica.todo);
     expect(cubit.state.delPeriodo, hasLength(6));
     expect(pesos.llamadasListar, 1);
     await cubit.close();
@@ -81,14 +81,14 @@ void main() {
   test('guardar y borrar recargan y conservan el periodo', () async {
     final cubit = nuevo();
     await cubit.cargar();
-    cubit.cambiarPeriodo(PeriodoPeso.dias30);
+    cubit.cambiarPeriodo(PeriodoGrafica.dias30);
 
     expect(
       await cubit.guardar(RegistroPeso(dia: ene(21), pesoKg: 78.4)),
       isTrue,
     );
     expect(cubit.state.registros, hasLength(7));
-    expect(cubit.state.periodo, PeriodoPeso.dias30);
+    expect(cubit.state.periodo, PeriodoGrafica.dias30);
 
     expect(
       await cubit.guardar(

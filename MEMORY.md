@@ -13,6 +13,7 @@
 - Spec 003: 2 bloques (5 + 4 tareas), ninguna parada antes del ⏸ y 0 fallos en los puntos de control.
 - Spec 004: 1 bloque (5 tareas), ninguna parada antes del ⏸ y 0 fallos en el punto de control.
 - Spec 005: 1 bloque (7 tareas), ninguna parada antes del ⏸ y 1 fallo en el punto de control (diálogo desbordado con el teclado), que ningún test cubría.
+- Spec 006: 1 bloque (9 tareas), ninguna parada antes del ⏸ y 0 fallos en el punto de control.
 - En este proyecto se prueba implementar varias tareas seguidas y parar solo en los puntos de control `⏸` (prueba manual o acción del autor). Registro de cada bloque en `docs/experimento-bloques.md`.
 - Pregunta que debe responder: ¿se gana tiempo sin perder calidad (tests, analyze, desvíos del plan detectados a tiempo)?
 
@@ -28,18 +29,16 @@
 ## Errores a evitar
 - Tests de Cubit con `cubit.stream.listen`: esperar `Future.delayed(Duration.zero)` antes de cancelar, o se pierde el último estado.
 - En widget tests, `tester.pageBack()` no encuentra el botón de volver en Flutter 3.47: usar `tester.binding.handlePopRoute()` (botón atrás del sistema).
-- `dart format` reindenta los tests: aplicar los reemplazos de texto después de formatear, no antes.
-- Drift: `real().check(pesoKg…)` da el aviso `recursive_getters`; usar `customConstraints` con el CHECK en SQL.
+- Drift: `.check(...)` dentro del getter de una columna da el aviso `recursive_getters`; usar `customConstraints` con el CHECK en SQL.
 - Diálogos con campos de texto: `AlertDialog(scrollable: true)`; probar con `tester.view.viewInsets` (teclado) tras abrirlos.
+- `Dialog.fullscreen` con su propio `Scaffold`: un `SnackBar` se pinta en todos los `Scaffold` del `ScaffoldMessenger`; en los tests, buscarlo dentro del diálogo.
 - `find.bySemanticsLabel` no encuentra un `Semantics` sin acciones: se fusiona con el padre; usar `container: true`.
 - `valor(await repo.obtener())!` con `Result<T?>`: Dart infiere mal el genérico y da `null`; escribir `valor<Rutina?>(...)`.
-- drift: `.check(columna.isBetweenValues(...))` dentro del getter da el lint `recursive_getters`; usar `customConstraints` de la tabla.
 - Al subir `schemaVersion`, los tests de migración deben migrar a la versión actual (`migrateAndValidate(db, <actual>)`), no a la de cuando se escribieron.
-- Tests de error de BD: borrar una tabla solo falla si la operación la toca de verdad (guardar datos antes de `DROP TABLE`).
+- Tests de error de BD: usar `DROP TABLE` (una BD cerrada se reabre sola); solo falla si la operación toca la tabla.
 - Dart: `cond ? [...] : x` se lee como `?[` (acceso nulo): poner la lista entre paréntesis. En tests con fakes que esperan, el fake lee su configuración al ejecutarse (en un microtask), no al llamar.
 - Widget tests: tras `enterText`, `tester.pump()` antes de `handlePopRoute()`, o `PopScope` aún no tiene el `canPop` nuevo. No volver a montar la app en el mismo test (el navegador conserva la ruta abierta).
 - `ReorderableListView`: la fila que se arrastra se dibuja en el Overlay, fuera del `BlocProvider`; no hacer `context.read` en la fila, pasarle callbacks. Probar el arrastre en un widget test (`startGesture` + `kLongPressTimeout`).
-- Widget tests con listas largas: la pantalla de prueba es 800×600; agrandar `tester.view.physicalSize` (y `addTearDown(tester.view.reset)`).
 - (Heredado de Rueda Viva) RC-3 incluye los textos propios de Flutter/Material: hace falta `flutter_localizations`, no solo `intl`.
 - (Heredado de Rueda Viva) No controlar el móvil con `adb shell input`; las comprobaciones interactivas las hace el autor.
 
@@ -47,5 +46,9 @@
 - [x] Aprobar `docs/constitution.md` y `docs/ESPECIFICACION.md` (2026-12-04).
 - [x] Spec 001 — ejercicios y ajustes, implementada (2026-12-04).
 - [x] Spec 002 — spec, plan y tareas **aprobados** (2026-12-04/05). **Bloque A (T1–T7) implementado** (2026-12-05): 197 tests en verde, analyze limpio, APK debug compila; ⏸ de T7 confirmado por el autor (migración v1→v2 correcta en su móvil). **Bloque B (T8–T10) implementado** (2026-12-05): 228 tests en verde, analyze limpio, APK debug compila; ⏸ final de T10 confirmado por el autor tras corregir el arrastre (229 tests). **Spec 002 implementada** (validada el 2026-12-05; recorrido es/pt/en aprobado). `_usado()` ya consulta `ejercicios_planificados` (archivado real de RF-23 de la 001, con test). Desvíos menores del plan: `TipoRutina` en `domain/models/tipo_rutina.dart`; `semanaInicialDelSelector(inicio, tipo, hoy)`; `sumarDias` en `fechas.dart`; CHECK de las tablas como `customConstraints`; errores de nombre de rutina y de día reutilizan `ejercicioFormErrorNombre*`; nuevas ayudas `nombreEjercicio` (textos_dominio) y `formatearPesoEditable` (2 decimales, para el diálogo); `CatalogoEjercicios` con `tocarPredefinidos`.
-- [ ] Specs 003–009 (ver `docs/ESPECIFICACION.md`, sección 7). **Spec 003 implementada** (`specs/003-entrenamientos/`, validada el 2026-12-05, 330 tests; recorrido es/pt/en aprobado): pestaña Hoy inicial, series precargadas del plan, entrenado = ≥1 serie hecha, guardado automático, línea «la última vez»; schemaVersion 4. Observación abierta: al reanudar la app otro día sin que se cierre, Hoy sigue en el día anterior (igual que Rutina); cambiarlo sería `/sdd-change`. `docs/ESPECIFICACION.md` actualizada el 2026-12-05 con lo decidido en 001–004. **Spec 004** (`specs/004-asistencia/`): spec, plan y tareas **aprobados** (2026-12-05); sin tablas nuevas. Pantalla Asistencia desde Hoy, faltas con la rutina actual desde su inicio, adherencia del mes y de 4 semanas, extras aparte y racha de semanas. **Bloque único (T1–T5) implementado** (2026-12-05): 373 tests, analyze limpio, APK compila; ⏸ de T5 confirmado. **Spec 004 implementada** (validada el 2026-12-05, 373 tests; recorrido es/pt/en aprobado en el ⏸). Huecos menores de tests, opcionales: cambio de hora, racha que cruza de mes, «Racha: 1 semana» y volumen de 2 años (RNF-3). Spec 005 (`specs/005-peso-corporal/`): spec **aprobada** (2026-12-06); plan **aprobado** (2026-12-06; el autor aprobó `fl_chart ^1.3.2`, la tabla `registros_peso` y la columna `peso_objetivo_kg` con schemaVersion 5; tareas **aprobadas**). **Bloque único (T1–T7) implementado** (2026-12-06): 425 tests, analyze limpio, APK compila; schemaVersion 5; ⏸ de T7 confirmado (tras corregir un desbordamiento del diálogo con el teclado). **Spec 005 implementada** (validada el 2026-12-06, 430 tests; recorrido es/pt/en y kg/lb aprobado en el ⏸). En la validación se corrigió RF-22: tras un borrado fallido el diálogo vuelve a abrirse, y al fallar «Quitar objetivo» conserva el valor. Hueco abierto: RNF-4 (1100 registros) sin medir. Siguiente: spec 006 (medidas): pantalla desde un botón en la barra de Hoy, un peso por día (pasados sí), gráfica con librería externa (**fl_chart aprobado por el autor**, 2026-12-06), cambios a 7 y 30 días y peso objetivo.
+- [ ] Specs 003–009 (ver `docs/ESPECIFICACION.md`, sección 7).
+  - **003 implementada** (2026-12-05): pestaña Hoy, series precargadas, entrenado = ≥1 serie hecha; schemaVersion 4. Observación abierta: al reanudar la app otro día, Hoy sigue en el día anterior (sería `/sdd-change`).
+  - **004 implementada** (2026-12-05): Asistencia desde Hoy, adherencia, extras y racha; sin tablas. Huecos menores de tests: cambio de hora, racha que cruza de mes, volumen de 2 años.
+  - **005 implementada** (2026-12-06, 430 tests): peso corporal con `fl_chart ^1.3.2` (aprobado), objetivo y schemaVersion 5. Hueco abierto: RNF-4 (1100 registros) sin medir.
+  - **006** (`specs/006-medidas/`): spec, plan y tareas **aprobados** (2026-12-06). **Bloque único (T1–T9) implementado** (2026-12-06): 498 tests, analyze limpio, APK compila; schemaVersion 6 (tabla `medidas`). La pantalla de peso pasa a **Cuerpo** (`/cuerpo`) con pestañas Peso | Medidas; comunes nuevos en `ui/core/ui/`: `GraficaSerie`, `SelectorPeriodo` y `confirmar`; `PeriodoGrafica` + `enPeriodo` en `domain/periodo_grafica.dart`. ⏸ de T9 confirmado (2026-12-07). Siguiente: `/sdd-validate 006-medidas`.
 - [ ] Antes de la 008: crear el proyecto de Supabase y la API key de Claude (y de Gemini) siguiendo `docs/setup/supabase-y-ia.md`.

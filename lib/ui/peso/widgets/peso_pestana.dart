@@ -1,6 +1,7 @@
-/// Pantalla de peso corporal (spec 005): resumen con el peso actual, los
-/// cambios y el objetivo; periodo y gráfica; lista de registros. Abre los
-/// diálogos de peso y de objetivo y guarda con el Cubit.
+/// Pestaña Peso de la pantalla Cuerpo (spec 005; spec 006, RF-3): resumen
+/// con el peso actual, los cambios y el objetivo; periodo y gráfica; lista
+/// de registros. Abre los diálogos de peso y de objetivo y guarda con el
+/// Cubit.
 library;
 
 import 'package:flutter/material.dart';
@@ -8,88 +9,80 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../domain/models/registro_peso.dart';
 import '../../../domain/peso_corporal.dart';
+import '../../../domain/unidades.dart' show desdeKg;
 import '../../../l10n/app_localizations.dart';
 import '../../../utils/formatters.dart';
 import '../../core/themes/dimens.dart';
 import '../../core/ui/estado_error.dart';
 import '../../core/ui/estado_vacio.dart';
+import '../../core/ui/grafica_serie.dart';
+import '../../core/ui/selector_periodo.dart';
 import '../view_model/peso_cubit.dart';
 import '../view_model/peso_state.dart';
 import 'dialogo_objetivo.dart';
 import 'dialogo_peso.dart';
-import 'grafica_peso.dart';
 
-/// Pantalla de peso corporal (RF-2 a RF-22).
-class PesoScreen extends StatelessWidget {
-  const PesoScreen({super.key});
+/// Pestaña Peso de la pantalla Cuerpo (spec 005, RF-2 a RF-22; spec 006,
+/// RF-3). El botón **Añadir peso** y el menú del objetivo están en la
+/// pantalla Cuerpo, que llama a [editarPeso] y [editarObjetivo].
+class PesoPestana extends StatelessWidget {
+  const PesoPestana({super.key});
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final idioma = Localizations.localeOf(context).languageCode;
     return BlocBuilder<PesoCubit, PesoState>(
-      builder: (context, state) => Scaffold(
-        appBar: AppBar(
-          title: Text(l10n.pesoTitulo),
-          actions: [
-            if (state.status == PesoStatus.listo)
-              PopupMenuButton<void>(
-                itemBuilder: (_) => [
-                  PopupMenuItem(
-                    onTap: () => _editarObjetivo(context),
-                    child: Text(l10n.pesoObjetivo),
-                  ),
+      builder: (context, state) => switch (state) {
+        PesoState(status: PesoStatus.cargando) => const Center(
+          child: CircularProgressIndicator(),
+        ),
+        PesoState(status: PesoStatus.error) => EstadoError(
+          onReintentar: context.read<PesoCubit>().cargar,
+        ),
+        PesoState(registros: []) => _Vacio(state: state),
+        _ => ListView(
+          padding: const EdgeInsets.fromLTRB(
+            Dimens.margen,
+            Dimens.margen,
+            Dimens.margen,
+            // Espacio para el botón flotante.
+            96,
+          ),
+          children: [
+            _Resumen(state: state),
+            const SizedBox(height: Dimens.margen),
+            SelectorPeriodo(
+              periodo: state.periodo,
+              onCambiar: context.read<PesoCubit>().cambiarPeriodo,
+            ),
+            const SizedBox(height: Dimens.margen),
+            if (state.delPeriodo.length >= 2)
+              GraficaSerie(
+                puntos: [
+                  for (final r in state.delPeriodo)
+                    (dia: r.dia, valor: desdeKg(r.pesoKg, state.unidad)),
                 ],
+                formatear: (valor) =>
+                    formatearPesoEnUnidad(valor, state.unidad, idioma),
+                objetivo: switch (state.objetivoKg) {
+                  final kg? => desdeKg(kg, state.unidad),
+                  null => null,
+                },
+              )
+            else
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: Dimens.margen),
+                child: Text(
+                  l10n.pesoGraficaSinDatos,
+                  textAlign: TextAlign.center,
+                ),
               ),
+            const SizedBox(height: Dimens.margen),
+            _Lista(state: state),
           ],
         ),
-        floatingActionButton: state.status == PesoStatus.listo
-            ? FloatingActionButton.extended(
-                onPressed: () => _editarPeso(context),
-                icon: const Icon(Icons.add),
-                label: Text(l10n.pesoAnadir),
-              )
-            : null,
-        body: switch (state) {
-          PesoState(status: PesoStatus.cargando) => const Center(
-            child: CircularProgressIndicator(),
-          ),
-          PesoState(status: PesoStatus.error) => EstadoError(
-            onReintentar: context.read<PesoCubit>().cargar,
-          ),
-          PesoState(registros: []) => _Vacio(state: state),
-          _ => ListView(
-            padding: const EdgeInsets.fromLTRB(
-              Dimens.margen,
-              Dimens.margen,
-              Dimens.margen,
-              // Espacio para el botón flotante.
-              96,
-            ),
-            children: [
-              _Resumen(state: state),
-              const SizedBox(height: Dimens.margen),
-              _Periodo(state: state),
-              const SizedBox(height: Dimens.margen),
-              if (state.delPeriodo.length >= 2)
-                GraficaPeso(
-                  registros: state.delPeriodo,
-                  unidad: state.unidad,
-                  objetivoKg: state.objetivoKg,
-                )
-              else
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: Dimens.margen),
-                  child: Text(
-                    l10n.pesoGraficaSinDatos,
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              const SizedBox(height: Dimens.margen),
-              _Lista(state: state),
-            ],
-          ),
-        },
-      ),
+      },
     );
   }
 }
@@ -97,7 +90,7 @@ class PesoScreen extends StatelessWidget {
 /// Abre el diálogo de peso (para añadir, o para editar [original]) y
 /// guarda o borra con el Cubit. Si falla, avisa y vuelve a abrir el diálogo
 /// con lo escrito (RF-22; plan §10, D-3).
-Future<void> _editarPeso(
+Future<void> editarPeso(
   BuildContext context, {
   RegistroPeso? original,
   DateTime? dia,
@@ -127,7 +120,7 @@ Future<void> _editarPeso(
       if (await cubit.guardar(registro, sustituye: original?.dia)) return;
       if (!context.mounted) return;
       _avisarErrorGuardar(context);
-      await _editarPeso(
+      await editarPeso(
         context,
         original: original,
         dia: registro.dia,
@@ -137,13 +130,13 @@ Future<void> _editarPeso(
       if (original == null || await cubit.borrar(original.dia)) return;
       if (!context.mounted) return;
       _avisarErrorGuardar(context);
-      await _editarPeso(context, original: original);
+      await editarPeso(context, original: original);
   }
 }
 
 /// Abre el diálogo del objetivo y lo guarda (o lo quita) con el Cubit. Si
 /// falla, avisa y lo vuelve a abrir con lo escrito (RF-17, RF-18, RF-22).
-Future<void> _editarObjetivo(BuildContext context, {String? texto}) async {
+Future<void> editarObjetivo(BuildContext context, {String? texto}) async {
   final cubit = context.read<PesoCubit>();
   final elegido = await DialogoObjetivo.mostrar(
     context,
@@ -157,7 +150,7 @@ Future<void> _editarObjetivo(BuildContext context, {String? texto}) async {
   if (await cubit.guardarObjetivo(elegido.kg)) return;
   if (!context.mounted) return;
   _avisarErrorGuardar(context);
-  await _editarObjetivo(context, texto: elegido.texto);
+  await editarObjetivo(context, texto: elegido.texto);
 }
 
 void _avisarErrorGuardar(BuildContext context) => ScaffoldMessenger.of(context)
@@ -252,38 +245,6 @@ class _Resumen extends StatelessWidget {
   }
 }
 
-/// Selector de periodo de la gráfica (RF-5).
-class _Periodo extends StatelessWidget {
-  const _Periodo({required this.state});
-
-  final PesoState state;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return SegmentedButton<PeriodoPeso>(
-      showSelectedIcon: false,
-      segments: [
-        ButtonSegment(
-          value: PeriodoPeso.dias30,
-          label: Text(l10n.pesoPeriodo30),
-        ),
-        ButtonSegment(
-          value: PeriodoPeso.dias90,
-          label: Text(l10n.pesoPeriodo90),
-        ),
-        ButtonSegment(
-          value: PeriodoPeso.todo,
-          label: Text(l10n.pesoPeriodoTodo),
-        ),
-      ],
-      selected: {state.periodo},
-      onSelectionChanged: (elegido) =>
-          context.read<PesoCubit>().cambiarPeriodo(elegido.single),
-    );
-  }
-}
-
 /// Registros del más reciente al más antiguo con la diferencia (RF-9).
 class _Lista extends StatelessWidget {
   const _Lista({required this.state});
@@ -310,7 +271,7 @@ class _Lista extends StatelessWidget {
               formatearPeso(registro.pesoKg, state.unidad, idioma),
               style: Theme.of(context).textTheme.titleMedium,
             ),
-            onTap: () => _editarPeso(context, original: registro),
+            onTap: () => editarPeso(context, original: registro),
           ),
       ],
     );

@@ -57,7 +57,7 @@ class PesoCubit extends Cubit<PesoState> {
   }
 
   /// Cambia el periodo de la gráfica sin volver a leer (RF-5, D-7).
-  void cambiarPeriodo(PeriodoPeso periodo) =>
+  void cambiarPeriodo(PeriodoGrafica periodo) =>
       emit(state.copyWith(periodo: periodo));
 
   /// Guarda [registro]; [sustituye] es el día original si se editó la fecha

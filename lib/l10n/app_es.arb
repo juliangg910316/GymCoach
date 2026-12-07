@@ -377,7 +377,6 @@
       }
     }
   },
-  "pesoTitulo": "Peso corporal",
   "pesoActual": "{peso} · {fecha}",
   "@pesoActual": {
     "description": "Peso ya formateado con su unidad y fecha corta.",
@@ -471,5 +470,87 @@
   "pesoBorrar": "Borrar",
   "pesoObjetivo": "Peso objetivo",
   "pesoQuitarObjetivo": "Quitar objetivo",
-  "pesoVacio": "Aún no has registrado tu peso. Toca Añadir peso para empezar."
+  "pesoVacio": "Aún no has registrado tu peso. Toca Añadir peso para empezar.",
+  "cuerpoTitulo": "Cuerpo",
+  "cuerpoPestanaPeso": "Peso",
+  "cuerpoPestanaMedidas": "Medidas",
+  "medidasAnadir": "Añadir medidas",
+  "medidasVacio": "Aún no has registrado medidas. Toca Añadir medidas para empezar.",
+  "zonaCuello": "Cuello",
+  "zonaHombros": "Hombros",
+  "zonaPecho": "Pecho",
+  "zonaCintura": "Cintura",
+  "zonaCadera": "Cadera",
+  "zonaBrazoIzquierdo": "Brazo izquierdo",
+  "zonaBrazoDerecho": "Brazo derecho",
+  "zonaAntebrazo": "Antebrazo",
+  "zonaMusloIzquierdo": "Muslo izquierdo",
+  "zonaMusloDerecho": "Muslo derecho",
+  "zonaGemelo": "Gemelo",
+  "medidasUltima": "{medida} · {fecha}",
+  "@medidasUltima": {
+    "description": "Última medida ya formateada con su unidad y fecha corta.",
+    "placeholders": {
+      "medida": {
+        "type": "String"
+      },
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "medidasDesdePrimera": "{cambio} desde {fecha}",
+  "@medidasDesdePrimera": {
+    "description": "Cambio con signo y unidad desde la primera medida, y su fecha corta.",
+    "placeholders": {
+      "cambio": {
+        "type": "String"
+      },
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "medidasErrorRango": "Entre {min} y {max} {unidad}",
+  "@medidasErrorRango": {
+    "description": "Límites de una medida ya formateados y símbolo de la unidad.",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      },
+      "unidad": {
+        "type": "String"
+      }
+    }
+  },
+  "medidasNingunaEscrita": "Escribe al menos una medida.",
+  "medidasSustituirPregunta": "Ya hay medidas del {fecha} en: {zonas}. ¿Sustituirlas?",
+  "@medidasSustituirPregunta": {
+    "description": "Fecha corta y nombres de las zonas que ya tienen medida, separados por comas.",
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      },
+      "zonas": {
+        "type": "String"
+      }
+    }
+  },
+  "medidasGraficaSinDatos": "Registra al menos 2 medidas en este periodo para ver la gráfica.",
+  "medidasEditar": "Editar medida",
+  "medidasBorrarPregunta": "¿Borrar la medida de {zona} del {fecha}?",
+  "@medidasBorrarPregunta": {
+    "description": "Nombre de la zona y fecha corta de la medida.",
+    "placeholders": {
+      "zona": {
+        "type": "String"
+      },
+      "fecha": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -587,9 +587,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get pesoTitulo => 'Peso corporal';
-
-  @override
   String pesoActual(String peso, String fecha) {
     return '$peso · $fecha';
   }
@@ -672,4 +669,88 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get pesoVacio =>
       'Aún no has registrado tu peso. Toca Añadir peso para empezar.';
+
+  @override
+  String get cuerpoTitulo => 'Cuerpo';
+
+  @override
+  String get cuerpoPestanaPeso => 'Peso';
+
+  @override
+  String get cuerpoPestanaMedidas => 'Medidas';
+
+  @override
+  String get medidasAnadir => 'Añadir medidas';
+
+  @override
+  String get medidasVacio =>
+      'Aún no has registrado medidas. Toca Añadir medidas para empezar.';
+
+  @override
+  String get zonaCuello => 'Cuello';
+
+  @override
+  String get zonaHombros => 'Hombros';
+
+  @override
+  String get zonaPecho => 'Pecho';
+
+  @override
+  String get zonaCintura => 'Cintura';
+
+  @override
+  String get zonaCadera => 'Cadera';
+
+  @override
+  String get zonaBrazoIzquierdo => 'Brazo izquierdo';
+
+  @override
+  String get zonaBrazoDerecho => 'Brazo derecho';
+
+  @override
+  String get zonaAntebrazo => 'Antebrazo';
+
+  @override
+  String get zonaMusloIzquierdo => 'Muslo izquierdo';
+
+  @override
+  String get zonaMusloDerecho => 'Muslo derecho';
+
+  @override
+  String get zonaGemelo => 'Gemelo';
+
+  @override
+  String medidasUltima(String medida, String fecha) {
+    return '$medida · $fecha';
+  }
+
+  @override
+  String medidasDesdePrimera(String cambio, String fecha) {
+    return '$cambio desde $fecha';
+  }
+
+  @override
+  String medidasErrorRango(String min, String max, String unidad) {
+    return 'Entre $min y $max $unidad';
+  }
+
+  @override
+  String get medidasNingunaEscrita => 'Escribe al menos una medida.';
+
+  @override
+  String medidasSustituirPregunta(String fecha, String zonas) {
+    return 'Ya hay medidas del $fecha en: $zonas. ¿Sustituirlas?';
+  }
+
+  @override
+  String get medidasGraficaSinDatos =>
+      'Registra al menos 2 medidas en este periodo para ver la gráfica.';
+
+  @override
+  String get medidasEditar => 'Editar medida';
+
+  @override
+  String medidasBorrarPregunta(String zona, String fecha) {
+    return '¿Borrar la medida de $zona del $fecha?';
+  }
 }

@@ -3,6 +3,7 @@ import 'package:drift_dev/api/migrations_native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_coach/data/repositories/ejercicio_repository_drift.dart';
 import 'package:gym_coach/data/repositories/entrenamiento_repository_drift.dart';
+import 'package:gym_coach/data/repositories/peso_repository_drift.dart';
 import 'package:gym_coach/data/repositories/preferencias_repository_drift.dart';
 import 'package:gym_coach/data/repositories/rutina_repository_drift.dart';
 import 'package:gym_coach/data/services/database/app_database.dart';
@@ -12,6 +13,7 @@ import 'package:gym_coach/domain/models/grupo_muscular.dart';
 import 'package:gym_coach/domain/models/idioma.dart';
 import 'package:gym_coach/domain/models/tipo_rutina.dart';
 import 'package:gym_coach/domain/models/preferencias.dart';
+import 'package:gym_coach/domain/models/registro_peso.dart';
 import 'package:gym_coach/domain/models/unidades.dart';
 import 'package:gym_coach/utils/result.dart';
 
@@ -20,6 +22,7 @@ import '../../../generated_migrations/schema_v1.dart' as v1;
 import '../../../generated_migrations/schema_v2.dart' as v2;
 import '../../../generated_migrations/schema_v3.dart' as v3;
 import '../../../generated_migrations/schema_v4.dart' as v4;
+import '../../../generated_migrations/schema_v5.dart' as v5;
 
 T valor<T>(Result<T> resultado) => switch (resultado) {
   Ok(:final value) => value,
@@ -32,7 +35,7 @@ void main() {
 
   setUpAll(() => verificador = SchemaVerifier(GeneratedHelper()));
 
-  test('v1 → v5 conserva los ejercicios propios y las preferencias', () async {
+  test('v1 → v6 conserva los ejercicios propios y las preferencias', () async {
     final esquema = await verificador.schemaAt(1);
 
     // Datos de la versión 1 (spec 001).
@@ -50,7 +53,7 @@ void main() {
 
     // Migración a la versión actual y comprobación del esquema.
     final db = AppDatabase(esquema.newConnection());
-    await verificador.migrateAndValidate(db, 5);
+    await verificador.migrateAndValidate(db, 6);
 
     final ejercicios = valor(
       await EjercicioRepositoryDrift(database: db).listar(),
@@ -83,7 +86,7 @@ void main() {
     await db.close();
   });
 
-  test('v2 → v5 conserva la rutina, los ejercicios y las unidades', () async {
+  test('v2 → v6 conserva la rutina, los ejercicios y las unidades', () async {
     final esquema = await verificador.schemaAt(2);
 
     // Datos de la versión 2 (spec 002).
@@ -100,7 +103,7 @@ void main() {
     await antigua.close();
 
     final db = AppDatabase(esquema.newConnection());
-    await verificador.migrateAndValidate(db, 5);
+    await verificador.migrateAndValidate(db, 6);
 
     expect(
       valor(await PreferenciasRepositoryDrift(database: db).obtener()),
@@ -121,7 +124,7 @@ void main() {
     await db.close();
   });
 
-  test('v3 → v5 conserva todo y crea los entrenamientos vacíos', () async {
+  test('v3 → v6 conserva todo y crea los entrenamientos vacíos', () async {
     final esquema = await verificador.schemaAt(3);
 
     // Datos de la versión 3 (cambio de idioma de la spec 001).
@@ -138,7 +141,7 @@ void main() {
     await antigua.close();
 
     final db = AppDatabase(esquema.newConnection());
-    await verificador.migrateAndValidate(db, 5);
+    await verificador.migrateAndValidate(db, 6);
 
     expect(
       valor(await PreferenciasRepositoryDrift(database: db).obtener()),
@@ -158,7 +161,7 @@ void main() {
     await db.close();
   });
 
-  test('v4 → v5 conserva todo y crea el peso vacío sin objetivo', () async {
+  test('v4 → v6 conserva todo y crea el peso vacío sin objetivo', () async {
     final esquema = await verificador.schemaAt(4);
 
     // Datos de la versión 4 (spec 003).
@@ -178,7 +181,7 @@ void main() {
     await antigua.close();
 
     final db = AppDatabase(esquema.newConnection());
-    await verificador.migrateAndValidate(db, 5);
+    await verificador.migrateAndValidate(db, 6);
 
     expect(
       valor(await PreferenciasRepositoryDrift(database: db).obtener()),
@@ -201,4 +204,57 @@ void main() {
     expect(pesos.read<int>('n'), 0);
     await db.close();
   });
+
+  test(
+    'v5 → v6 conserva el peso y lo anterior, y crea las medidas vacías',
+    () async {
+      final esquema = await verificador.schemaAt(5);
+
+      // Datos de la versión 5 (spec 005).
+      final antigua = v5.DatabaseAtV5(esquema.newConnection());
+      for (final sql in [
+        "INSERT INTO ejercicios (id, nombre, grupo, archivado) VALUES (100, 'Remo T', 'espalda', 0)",
+        "INSERT INTO preferencias (id, unidad_peso, unidad_medida, idioma, peso_objetivo_kg) VALUES (1, 'kg', 'inch', 'pt', 75)",
+        "INSERT INTO rutinas (id, nombre, tipo, fecha_inicio) VALUES (1, 'Fuerza', 'semanal', '2025-12-29')",
+        "INSERT INTO dias_rutina (id, rutina_id, semana, dia_semana, nombre) VALUES (1, 1, 1, 4, 'Espalda')",
+        "INSERT INTO entrenamientos (id, dia) VALUES (1, '2026-01-22')",
+        'INSERT INTO ejercicios_realizados (id, entrenamiento_id, ejercicio_id, orden) VALUES (1, 1, 100, 0)',
+        'INSERT INTO series (ejercicio_realizado_id, orden, peso_kg, reps, hecha) VALUES (1, 0, 60, 8, 1)',
+        "INSERT INTO registros_peso (dia, peso_kg) VALUES ('2026-01-22', 78.2)",
+      ]) {
+        await antigua.customStatement(sql);
+      }
+      await antigua.close();
+
+      final db = AppDatabase(esquema.newConnection());
+      await verificador.migrateAndValidate(db, 6);
+
+      expect(
+        valor(await PreferenciasRepositoryDrift(database: db).obtener()),
+        const Preferencias(
+          unidadMedida: UnidadMedida.inch,
+          idioma: Idioma.pt,
+          pesoObjetivoKg: 75,
+        ),
+      );
+      final rutina = valor(await RutinaRepositoryDrift(database: db).obtener());
+      expect(rutina?.dia(1, 4).nombre, 'Espalda');
+      final entrenamiento = valor<Entrenamiento?>(
+        await EntrenamientoRepositoryDrift(database: db)
+            .obtener(DateTime(2026, 1, 22)),
+      );
+      expect(
+        entrenamiento?.ejercicios.single.series.single,
+        const Serie(pesoKg: 60, reps: 8, hecha: true),
+      );
+      expect(valor(await PesoRepositoryDrift(database: db).listar()), [
+        RegistroPeso(dia: DateTime(2026, 1, 22), pesoKg: 78.2),
+      ]);
+      final medidas = await db
+          .customSelect('SELECT COUNT(*) AS n FROM medidas')
+          .getSingle();
+      expect(medidas.read<int>('n'), 0);
+      await db.close();
+    },
+  );
 }

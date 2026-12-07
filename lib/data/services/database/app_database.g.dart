@@ -3064,6 +3064,312 @@ class RegistrosPesoCompanion extends UpdateCompanion<RegistroPesoRow> {
   }
 }
 
+class $MedidasTable extends Medidas with TableInfo<$MedidasTable, MedidaRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MedidasTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<ZonaMedida, String> zona =
+      GeneratedColumn<String>(
+        'zona',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<ZonaMedida>($MedidasTable.$converterzona);
+  static const VerificationMeta _diaMeta = const VerificationMeta('dia');
+  @override
+  late final GeneratedColumn<String> dia = GeneratedColumn<String>(
+    'dia',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _valorCmMeta = const VerificationMeta(
+    'valorCm',
+  );
+  @override
+  late final GeneratedColumn<double> valorCm = GeneratedColumn<double>(
+    'valor_cm',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, zona, dia, valorCm];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'medidas';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MedidaRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('dia')) {
+      context.handle(
+        _diaMeta,
+        dia.isAcceptableOrUnknown(data['dia']!, _diaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_diaMeta);
+    }
+    if (data.containsKey('valor_cm')) {
+      context.handle(
+        _valorCmMeta,
+        valorCm.isAcceptableOrUnknown(data['valor_cm']!, _valorCmMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_valorCmMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {zona, dia},
+  ];
+  @override
+  MedidaRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MedidaRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      zona: $MedidasTable.$converterzona.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}zona'],
+        )!,
+      ),
+      dia: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}dia'],
+      )!,
+      valorCm: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}valor_cm'],
+      )!,
+    );
+  }
+
+  @override
+  $MedidasTable createAlias(String alias) {
+    return $MedidasTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<ZonaMedida, String, String> $converterzona =
+      const EnumNameConverter<ZonaMedida>(ZonaMedida.values);
+}
+
+class MedidaRow extends DataClass implements Insertable<MedidaRow> {
+  final int id;
+  final ZonaMedida zona;
+
+  /// Fecha local como texto `yyyy-MM-dd`.
+  final String dia;
+  final double valorCm;
+  const MedidaRow({
+    required this.id,
+    required this.zona,
+    required this.dia,
+    required this.valorCm,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    {
+      map['zona'] = Variable<String>($MedidasTable.$converterzona.toSql(zona));
+    }
+    map['dia'] = Variable<String>(dia);
+    map['valor_cm'] = Variable<double>(valorCm);
+    return map;
+  }
+
+  MedidasCompanion toCompanion(bool nullToAbsent) {
+    return MedidasCompanion(
+      id: Value(id),
+      zona: Value(zona),
+      dia: Value(dia),
+      valorCm: Value(valorCm),
+    );
+  }
+
+  factory MedidaRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MedidaRow(
+      id: serializer.fromJson<int>(json['id']),
+      zona: $MedidasTable.$converterzona.fromJson(
+        serializer.fromJson<String>(json['zona']),
+      ),
+      dia: serializer.fromJson<String>(json['dia']),
+      valorCm: serializer.fromJson<double>(json['valorCm']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'zona': serializer.toJson<String>(
+        $MedidasTable.$converterzona.toJson(zona),
+      ),
+      'dia': serializer.toJson<String>(dia),
+      'valorCm': serializer.toJson<double>(valorCm),
+    };
+  }
+
+  MedidaRow copyWith({
+    int? id,
+    ZonaMedida? zona,
+    String? dia,
+    double? valorCm,
+  }) => MedidaRow(
+    id: id ?? this.id,
+    zona: zona ?? this.zona,
+    dia: dia ?? this.dia,
+    valorCm: valorCm ?? this.valorCm,
+  );
+  MedidaRow copyWithCompanion(MedidasCompanion data) {
+    return MedidaRow(
+      id: data.id.present ? data.id.value : this.id,
+      zona: data.zona.present ? data.zona.value : this.zona,
+      dia: data.dia.present ? data.dia.value : this.dia,
+      valorCm: data.valorCm.present ? data.valorCm.value : this.valorCm,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedidaRow(')
+          ..write('id: $id, ')
+          ..write('zona: $zona, ')
+          ..write('dia: $dia, ')
+          ..write('valorCm: $valorCm')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, zona, dia, valorCm);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MedidaRow &&
+          other.id == this.id &&
+          other.zona == this.zona &&
+          other.dia == this.dia &&
+          other.valorCm == this.valorCm);
+}
+
+class MedidasCompanion extends UpdateCompanion<MedidaRow> {
+  final Value<int> id;
+  final Value<ZonaMedida> zona;
+  final Value<String> dia;
+  final Value<double> valorCm;
+  const MedidasCompanion({
+    this.id = const Value.absent(),
+    this.zona = const Value.absent(),
+    this.dia = const Value.absent(),
+    this.valorCm = const Value.absent(),
+  });
+  MedidasCompanion.insert({
+    this.id = const Value.absent(),
+    required ZonaMedida zona,
+    required String dia,
+    required double valorCm,
+  }) : zona = Value(zona),
+       dia = Value(dia),
+       valorCm = Value(valorCm);
+  static Insertable<MedidaRow> custom({
+    Expression<int>? id,
+    Expression<String>? zona,
+    Expression<String>? dia,
+    Expression<double>? valorCm,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (zona != null) 'zona': zona,
+      if (dia != null) 'dia': dia,
+      if (valorCm != null) 'valor_cm': valorCm,
+    });
+  }
+
+  MedidasCompanion copyWith({
+    Value<int>? id,
+    Value<ZonaMedida>? zona,
+    Value<String>? dia,
+    Value<double>? valorCm,
+  }) {
+    return MedidasCompanion(
+      id: id ?? this.id,
+      zona: zona ?? this.zona,
+      dia: dia ?? this.dia,
+      valorCm: valorCm ?? this.valorCm,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (zona.present) {
+      map['zona'] = Variable<String>(
+        $MedidasTable.$converterzona.toSql(zona.value),
+      );
+    }
+    if (dia.present) {
+      map['dia'] = Variable<String>(dia.value);
+    }
+    if (valorCm.present) {
+      map['valor_cm'] = Variable<double>(valorCm.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedidasCompanion(')
+          ..write('id: $id, ')
+          ..write('zona: $zona, ')
+          ..write('dia: $dia, ')
+          ..write('valorCm: $valorCm')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3081,6 +3387,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $RegistrosPesoTable registrosPeso = $RegistrosPesoTable(this);
+  late final $MedidasTable medidas = $MedidasTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3095,6 +3402,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     ejerciciosRealizados,
     seriesRealizadas,
     registrosPeso,
+    medidas,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -6158,6 +6466,183 @@ typedef $$RegistrosPesoTableProcessedTableManager =
       RegistroPesoRow,
       PrefetchHooks Function()
     >;
+typedef $$MedidasTableCreateCompanionBuilder = MedidasCompanion Function({
+  Value<int> id,
+  required ZonaMedida zona,
+  required String dia,
+  required double valorCm,
+});
+typedef $$MedidasTableUpdateCompanionBuilder = MedidasCompanion Function({
+  Value<int> id,
+  Value<ZonaMedida> zona,
+  Value<String> dia,
+  Value<double> valorCm,
+});
+
+class $$MedidasTableFilterComposer
+    extends Composer<_$AppDatabase, $MedidasTable> {
+  $$MedidasTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<ZonaMedida, ZonaMedida, String> get zona =>
+      $composableBuilder(
+        column: $table.zona,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<String> get dia => $composableBuilder(
+    column: $table.dia,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get valorCm => $composableBuilder(
+    column: $table.valorCm,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$MedidasTableOrderingComposer
+    extends Composer<_$AppDatabase, $MedidasTable> {
+  $$MedidasTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get zona => $composableBuilder(
+    column: $table.zona,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dia => $composableBuilder(
+    column: $table.dia,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get valorCm => $composableBuilder(
+    column: $table.valorCm,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$MedidasTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MedidasTable> {
+  $$MedidasTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<ZonaMedida, String> get zona =>
+      $composableBuilder(column: $table.zona, builder: (column) => column);
+
+  GeneratedColumn<String> get dia =>
+      $composableBuilder(column: $table.dia, builder: (column) => column);
+
+  GeneratedColumn<double> get valorCm =>
+      $composableBuilder(column: $table.valorCm, builder: (column) => column);
+}
+
+class $$MedidasTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MedidasTable,
+          MedidaRow,
+          $$MedidasTableFilterComposer,
+          $$MedidasTableOrderingComposer,
+          $$MedidasTableAnnotationComposer,
+          $$MedidasTableCreateCompanionBuilder,
+          $$MedidasTableUpdateCompanionBuilder,
+          (MedidaRow, BaseReferences<_$AppDatabase, $MedidasTable, MedidaRow>),
+          MedidaRow,
+          PrefetchHooks Function()
+        > {
+  $$MedidasTableTableManager(_$AppDatabase db, $MedidasTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MedidasTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MedidasTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MedidasTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<ZonaMedida> zona = const Value.absent(),
+                Value<String> dia = const Value.absent(),
+                Value<double> valorCm = const Value.absent(),
+              }) => MedidasCompanion(
+                id: id,
+                zona: zona,
+                dia: dia,
+                valorCm: valorCm,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required ZonaMedida zona,
+                required String dia,
+                required double valorCm,
+              }) => MedidasCompanion.insert(
+                id: id,
+                zona: zona,
+                dia: dia,
+                valorCm: valorCm,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MedidasTable, MedidaRow>(table),
+                  BaseReferences<_$AppDatabase, $MedidasTable, MedidaRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$MedidasTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MedidasTable,
+      MedidaRow,
+      $$MedidasTableFilterComposer,
+      $$MedidasTableOrderingComposer,
+      $$MedidasTableAnnotationComposer,
+      $$MedidasTableCreateCompanionBuilder,
+      $$MedidasTableUpdateCompanionBuilder,
+      (MedidaRow, BaseReferences<_$AppDatabase, $MedidasTable, MedidaRow>),
+      MedidaRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -6183,4 +6668,6 @@ class $AppDatabaseManager {
       $$SeriesRealizadasTableTableManager(_db, _db.seriesRealizadas);
   $$RegistrosPesoTableTableManager get registrosPeso =>
       $$RegistrosPesoTableTableManager(_db, _db.registrosPeso);
+  $$MedidasTableTableManager get medidas =>
+      $$MedidasTableTableManager(_db, _db.medidas);
 }

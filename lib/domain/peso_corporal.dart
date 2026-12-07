@@ -11,7 +11,10 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'fechas.dart';
 import 'models/registro_peso.dart';
 import 'models/unidades.dart';
+import 'periodo_grafica.dart';
 import 'unidades.dart';
+
+export 'periodo_grafica.dart' show PeriodoGrafica;
 
 part 'peso_corporal.freezed.dart';
 
@@ -87,27 +90,13 @@ double? cambioEnDias(List<RegistroPeso> registros, int dias) {
   return (distancia: distancia, alcanzado: distancia == 0);
 }
 
-/// Periodo de la gráfica (RF-5).
-enum PeriodoPeso { dias30, dias90, todo }
-
-/// Los registros de [periodo]: los 30 o 90 días que terminan [hoy], o todos.
+/// Los registros de [periodo]: los 30 o 90 días que terminan [hoy], o todos
+/// (RF-5).
 List<RegistroPeso> registrosDelPeriodo(
   List<RegistroPeso> registros,
-  PeriodoPeso periodo, {
+  PeriodoGrafica periodo, {
   required DateTime hoy,
-}) {
-  final dias = switch (periodo) {
-    PeriodoPeso.dias30 => 30,
-    PeriodoPeso.dias90 => 90,
-    PeriodoPeso.todo => null,
-  };
-  if (dias == null) return registros;
-  final desde = sumarDias(hoy, -(dias - 1));
-  return [
-    for (final r in registros)
-      if (diasEntre(desde, r.dia) >= 0) r,
-  ];
-}
+}) => enPeriodo(registros, (r) => r.dia, periodo, hoy: hoy);
 
 /// Los registros del más reciente al más antiguo, cada uno con su
 /// diferencia en kg con el anterior en el tiempo (`null` en el primero,

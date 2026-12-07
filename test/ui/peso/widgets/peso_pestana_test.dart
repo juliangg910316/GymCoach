@@ -6,8 +6,10 @@ import 'package:gym_coach/domain/models/preferencias.dart';
 import 'package:gym_coach/domain/models/registro_peso.dart';
 import 'package:gym_coach/domain/models/unidades.dart';
 import 'package:gym_coach/ui/peso/view_model/peso_cubit.dart';
-import 'package:gym_coach/ui/peso/widgets/peso_screen.dart';
+import 'package:gym_coach/ui/cuerpo/widgets/cuerpo_screen.dart';
+import 'package:gym_coach/ui/medidas/view_model/medidas_cubit.dart';
 
+import '../../../fakes/fake_medida_repository.dart';
 import '../../../fakes/fake_peso_repository.dart';
 import '../../../fakes/fake_preferencias_repository.dart';
 import '../../../helpers/app_de_prueba.dart';
@@ -45,13 +47,25 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       appDePrueba(
-        BlocProvider(
-          create: (_) => PesoCubit(
-            pesoRepository: pesos,
-            preferenciasRepository: preferencias,
-            ahora: ahora,
-          )..cargar(),
-          child: const PesoScreen(),
+        // La pestaña Peso dentro de la pantalla Cuerpo (spec 006).
+        MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              create: (_) => PesoCubit(
+                pesoRepository: pesos,
+                preferenciasRepository: preferencias,
+                ahora: ahora,
+              )..cargar(),
+            ),
+            BlocProvider(
+              create: (_) => MedidasCubit(
+                medidaRepository: FakeMedidaRepository(),
+                preferenciasRepository: preferencias,
+                ahora: ahora,
+              )..cargar(),
+            ),
+          ],
+          child: const CuerpoScreen(),
         ),
         locale: locale,
       ),
@@ -62,7 +76,7 @@ void main() {
   group('pantalla', () {
     testWidgets('resumen, gráfica y lista (es)', (tester) async {
       await abrir(tester);
-      expect(find.text('Peso corporal'), findsOneWidget);
+      expect(find.text('Cuerpo'), findsOneWidget);
       expect(find.text('78,2 kg · 22 ene'), findsOneWidget);
       expect(find.text('−0,8 kg en 7 días'), findsOneWidget);
       expect(find.text('−2,8 kg en 30 días'), findsOneWidget);
@@ -143,7 +157,7 @@ void main() {
 
     testWidgets('en inglés', (tester) async {
       await abrir(tester, locale: const Locale('en'));
-      expect(find.text('Body weight'), findsOneWidget);
+      expect(find.text('Body'), findsOneWidget);
       expect(find.text('78.2 kg · Jan 22'), findsOneWidget);
       expect(find.text('−0.8 kg in 7 days'), findsOneWidget);
       expect(find.text('3.2 kg to goal (75 kg)'), findsOneWidget);

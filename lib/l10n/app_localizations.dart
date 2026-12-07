@@ -1084,12 +1084,6 @@ abstract class AppLocalizations {
   /// **'{dia}: {estado}'**
   String asistenciaDiaEstado(String dia, String estado);
 
-  /// No description provided for @pesoTitulo.
-  ///
-  /// In es, this message translates to:
-  /// **'Peso corporal'**
-  String get pesoTitulo;
-
   /// Peso ya formateado con su unidad y fecha corta.
   ///
   /// In es, this message translates to:
@@ -1221,6 +1215,150 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Aún no has registrado tu peso. Toca Añadir peso para empezar.'**
   String get pesoVacio;
+
+  /// No description provided for @cuerpoTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuerpo'**
+  String get cuerpoTitulo;
+
+  /// No description provided for @cuerpoPestanaPeso.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso'**
+  String get cuerpoPestanaPeso;
+
+  /// No description provided for @cuerpoPestanaMedidas.
+  ///
+  /// In es, this message translates to:
+  /// **'Medidas'**
+  String get cuerpoPestanaMedidas;
+
+  /// No description provided for @medidasAnadir.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir medidas'**
+  String get medidasAnadir;
+
+  /// No description provided for @medidasVacio.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no has registrado medidas. Toca Añadir medidas para empezar.'**
+  String get medidasVacio;
+
+  /// No description provided for @zonaCuello.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuello'**
+  String get zonaCuello;
+
+  /// No description provided for @zonaHombros.
+  ///
+  /// In es, this message translates to:
+  /// **'Hombros'**
+  String get zonaHombros;
+
+  /// No description provided for @zonaPecho.
+  ///
+  /// In es, this message translates to:
+  /// **'Pecho'**
+  String get zonaPecho;
+
+  /// No description provided for @zonaCintura.
+  ///
+  /// In es, this message translates to:
+  /// **'Cintura'**
+  String get zonaCintura;
+
+  /// No description provided for @zonaCadera.
+  ///
+  /// In es, this message translates to:
+  /// **'Cadera'**
+  String get zonaCadera;
+
+  /// No description provided for @zonaBrazoIzquierdo.
+  ///
+  /// In es, this message translates to:
+  /// **'Brazo izquierdo'**
+  String get zonaBrazoIzquierdo;
+
+  /// No description provided for @zonaBrazoDerecho.
+  ///
+  /// In es, this message translates to:
+  /// **'Brazo derecho'**
+  String get zonaBrazoDerecho;
+
+  /// No description provided for @zonaAntebrazo.
+  ///
+  /// In es, this message translates to:
+  /// **'Antebrazo'**
+  String get zonaAntebrazo;
+
+  /// No description provided for @zonaMusloIzquierdo.
+  ///
+  /// In es, this message translates to:
+  /// **'Muslo izquierdo'**
+  String get zonaMusloIzquierdo;
+
+  /// No description provided for @zonaMusloDerecho.
+  ///
+  /// In es, this message translates to:
+  /// **'Muslo derecho'**
+  String get zonaMusloDerecho;
+
+  /// No description provided for @zonaGemelo.
+  ///
+  /// In es, this message translates to:
+  /// **'Gemelo'**
+  String get zonaGemelo;
+
+  /// Última medida ya formateada con su unidad y fecha corta.
+  ///
+  /// In es, this message translates to:
+  /// **'{medida} · {fecha}'**
+  String medidasUltima(String medida, String fecha);
+
+  /// Cambio con signo y unidad desde la primera medida, y su fecha corta.
+  ///
+  /// In es, this message translates to:
+  /// **'{cambio} desde {fecha}'**
+  String medidasDesdePrimera(String cambio, String fecha);
+
+  /// Límites de una medida ya formateados y símbolo de la unidad.
+  ///
+  /// In es, this message translates to:
+  /// **'Entre {min} y {max} {unidad}'**
+  String medidasErrorRango(String min, String max, String unidad);
+
+  /// No description provided for @medidasNingunaEscrita.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe al menos una medida.'**
+  String get medidasNingunaEscrita;
+
+  /// Fecha corta y nombres de las zonas que ya tienen medida, separados por comas.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya hay medidas del {fecha} en: {zonas}. ¿Sustituirlas?'**
+  String medidasSustituirPregunta(String fecha, String zonas);
+
+  /// No description provided for @medidasGraficaSinDatos.
+  ///
+  /// In es, this message translates to:
+  /// **'Registra al menos 2 medidas en este periodo para ver la gráfica.'**
+  String get medidasGraficaSinDatos;
+
+  /// No description provided for @medidasEditar.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar medida'**
+  String get medidasEditar;
+
+  /// Nombre de la zona y fecha corta de la medida.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Borrar la medida de {zona} del {fecha}?'**
+  String medidasBorrarPregunta(String zona, String fecha);
 }
 
 class _AppLocalizationsDelegate

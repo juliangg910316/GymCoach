@@ -26,13 +26,26 @@ String formatearPesoEnUnidad(double valor, UnidadPeso unidad, String locale) =>
     '${_numero(valor, locale)} ${_simboloPeso(unidad)}';
 
 /// Medida guardada en [cm] mostrada en [unidad] (`92,6 cm`, `15 in`).
-String formatearMedida(double cm, UnidadMedida unidad, String locale) {
-  final simbolo = switch (unidad) {
-    UnidadMedida.cm => 'cm',
-    UnidadMedida.inch => 'in',
-  };
-  return '${_numero(desdeCm(cm, unidad), locale)} $simbolo';
-}
+String formatearMedida(double cm, UnidadMedida unidad, String locale) =>
+    formatearMedidaEnUnidad(desdeCm(cm, unidad), unidad, locale);
+
+/// Medida ya expresada en [unidad] (no en cm) con su símbolo (spec 006).
+String formatearMedidaEnUnidad(
+  double valor,
+  UnidadMedida unidad,
+  String locale,
+) => '${_numero(valor, locale)} ${simboloMedida(unidad)}';
+
+/// Símbolo de la unidad de medida (`cm`, `in`).
+String simboloMedida(UnidadMedida unidad) => switch (unidad) {
+  UnidadMedida.cm => 'cm',
+  UnidadMedida.inch => 'in',
+};
+
+/// Medida guardada en [cm] como número en [unidad], sin símbolo y con 1
+/// decimal como máximo, para rellenar un campo editable (spec 006).
+String formatearMedidaEditable(double cm, UnidadMedida unidad, String locale) =>
+    _numero(desdeCm(cm, unidad), locale);
 
 /// Peso guardado en [kg] como número en [unidad], sin símbolo y con hasta
 /// 2 decimales, para rellenar un campo editable (`45,36`, `100`).
@@ -113,4 +126,16 @@ String formatearCambioPeso(double kg, UnidadPeso unidad, String locale) {
       ? '−'
       : '';
   return '$signo${formatearPesoEnUnidad(valor.abs(), unidad, locale)}';
+}
+
+/// Cambio de una medida guardada en [cm] mostrado en [unidad] con su signo
+/// (`−0,7 cm`, `+1 in`, `0 cm`; spec 006, RF-5 y RF-9).
+String formatearCambioMedida(double cm, UnidadMedida unidad, String locale) {
+  final valor = redondear(desdeCm(cm, unidad), 1);
+  final signo = valor > 0
+      ? '+'
+      : valor < 0
+      ? '−'
+      : '';
+  return '$signo${formatearMedidaEnUnidad(valor.abs(), unidad, locale)}';
 }

@@ -1,5 +1,5 @@
-/// Gráfica de línea del peso corporal (spec 005, RF-4, RF-6 y RF-7), con
-/// `fl_chart` (dependencia aprobada por el autor).
+/// Gráfica de línea de una serie en el tiempo (peso corporal, spec 005;
+/// medidas, spec 006), con `fl_chart` (dependencia aprobada por el autor).
 library;
 
 import 'dart:math' as math;
@@ -8,45 +8,43 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
 import '../../../domain/fechas.dart';
-import '../../../domain/models/registro_peso.dart';
-import '../../../domain/models/unidades.dart';
-import '../../../domain/unidades.dart' show desdeKg;
 import '../../../utils/formatters.dart';
 
-/// Un punto por registro: el eje X son los días reales desde el primero
-/// (huecos proporcionales al tiempo, plan §10, D-6) y el eje Y, el peso en
-/// [unidad]. El objetivo, si hay, es una línea horizontal discontinua.
-/// Necesita al menos 2 registros.
-class GraficaPeso extends StatelessWidget {
-  const GraficaPeso({
-    required this.registros,
-    required this.unidad,
-    required this.objetivoKg,
+/// Un punto por día: el eje X son los días reales desde el primero
+/// (huecos proporcionales al tiempo) y el eje Y, el valor ya en la unidad
+/// mostrada. [objetivo], si hay, es una línea horizontal discontinua.
+/// [formatear] pone el valor con su unidad en el tooltip y en la línea del
+/// objetivo. Necesita al menos 2 puntos.
+class GraficaSerie extends StatelessWidget {
+  const GraficaSerie({
+    required this.puntos,
+    required this.formatear,
+    this.objetivo,
     super.key,
   });
 
-  final List<RegistroPeso> registros;
-  final UnidadPeso unidad;
-  final double? objetivoKg;
+  /// Los puntos, del más antiguo al más reciente.
+  final List<({DateTime dia, double valor})> puntos;
+
+  final String Function(double valor) formatear;
+
+  final double? objetivo;
 
   @override
   Widget build(BuildContext context) {
     final idioma = Localizations.localeOf(context).languageCode;
     final colores = Theme.of(context).colorScheme;
     final estilo = Theme.of(context).textTheme.labelSmall;
-    final primero = registros.first.dia;
-    final puntos = [
-      for (final r in registros)
-        FlSpot(diasEntre(primero, r.dia).toDouble(), desdeKg(r.pesoKg, unidad)),
+    final primero = puntos.first.dia;
+    final spots = [
+      for (final p in puntos)
+        FlSpot(diasEntre(primero, p.dia).toDouble(), p.valor),
     ];
-    final objetivo = switch (objetivoKg) {
-      final kg? => desdeKg(kg, unidad),
-      null => null,
-    };
-    final valores = [for (final p in puntos) p.y, ?objetivo];
+    final objetivo = this.objetivo;
+    final valores = [for (final p in spots) p.y, ?objetivo];
     final minY = (valores.reduce(math.min) - 1).floorToDouble();
     final maxY = (valores.reduce(math.max) + 1).ceilToDouble();
-    final maxX = math.max(puntos.last.x, 1).toDouble();
+    final maxX = math.max(spots.last.x, 1).toDouble();
 
     String fecha(double x) =>
         formatearFechaCorta(sumarDias(primero, x.round()), idioma);
@@ -61,7 +59,7 @@ class GraficaPeso extends StatelessWidget {
           maxY: maxY,
           lineBarsData: [
             LineChartBarData(
-              spots: puntos,
+              spots: spots,
               color: colores.primary,
               barWidth: 3,
               dotData: const FlDotData(),
@@ -78,8 +76,7 @@ class GraficaPeso extends StatelessWidget {
                     show: true,
                     alignment: Alignment.topRight,
                     style: estilo?.copyWith(color: colores.tertiary),
-                    labelResolver: (_) =>
-                        formatearPesoEnUnidad(objetivo, unidad, idioma),
+                    labelResolver: (_) => formatear(objetivo),
                   ),
                 ),
             ],
@@ -90,8 +87,7 @@ class GraficaPeso extends StatelessWidget {
               getTooltipItems: (tocados) => [
                 for (final t in tocados)
                   LineTooltipItem(
-                    '${fecha(t.x)}\n'
-                    '${formatearPesoEnUnidad(t.y, unidad, idioma)}',
+                    '${fecha(t.x)}\n${formatear(t.y)}',
                     TextStyle(color: colores.onInverseSurface),
                   ),
               ],

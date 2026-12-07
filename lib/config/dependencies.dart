@@ -10,6 +10,8 @@ import '../data/repositories/ejercicio_repository.dart';
 import '../data/repositories/ejercicio_repository_drift.dart';
 import '../data/repositories/entrenamiento_repository.dart';
 import '../data/repositories/entrenamiento_repository_drift.dart';
+import '../data/repositories/medida_repository.dart';
+import '../data/repositories/medida_repository_drift.dart';
 import '../data/repositories/peso_repository.dart';
 import '../data/repositories/peso_repository_drift.dart';
 import '../data/repositories/preferencias_repository.dart';
@@ -24,9 +26,11 @@ import '../ui/dia_rutina/view_model/dia_rutina_cubit.dart';
 import '../ui/ejercicio_form/view_model/ejercicio_form_cubit.dart';
 import '../ui/ejercicios/view_model/ejercicios_cubit.dart';
 import '../ui/entrenamiento/view_model/entrenamiento_cubit.dart';
+import '../ui/medidas/view_model/medidas_cubit.dart';
 import '../ui/peso/view_model/peso_cubit.dart';
 import '../ui/rutina/view_model/rutina_cubit.dart';
 import '../ui/rutina_form/view_model/rutina_form_cubit.dart';
+import '../ui/zona_medida/view_model/zona_medida_cubit.dart';
 
 /// Contenedor de dependencias de la app.
 final getIt = GetIt.instance;
@@ -54,6 +58,9 @@ void setupDependencies() {
     )
     ..registerLazySingleton<PesoRepository>(
       () => PesoRepositoryDrift(database: getIt()),
+    )
+    ..registerLazySingleton<MedidaRepository>(
+      () => MedidaRepositoryDrift(database: getIt()),
     );
 
   // Cubits (uno nuevo por pantalla; IdiomaCubit, uno para toda la app)
@@ -86,6 +93,18 @@ void setupDependencies() {
     )
     ..registerFactory<PesoCubit>(
       () => PesoCubit(pesoRepository: getIt(), preferenciasRepository: getIt()),
+    )
+    ..registerFactory<MedidasCubit>(
+      () => MedidasCubit(
+        medidaRepository: getIt(),
+        preferenciasRepository: getIt(),
+      ),
+    )
+    ..registerFactory<ZonaMedidaCubit>(
+      () => ZonaMedidaCubit(
+        medidaRepository: getIt(),
+        preferenciasRepository: getIt(),
+      ),
     )
     ..registerFactory<RutinaFormCubit>(
       () => RutinaFormCubit(rutinaRepository: getIt()),
