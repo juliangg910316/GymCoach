@@ -15,6 +15,7 @@ import '../../../domain/entrenamiento_del_dia.dart';
 import '../../../domain/fechas.dart';
 import '../../../domain/models/ejercicio.dart';
 import '../../../domain/models/entrenamiento.dart';
+import '../../../domain/models/sesion_ejercicio.dart';
 import '../../../domain/validaciones_entrenamiento.dart';
 import '../../../utils/result.dart';
 import 'entrenamiento_state.dart';
@@ -73,6 +74,7 @@ class EntrenamientoCubit extends Cubit<EntrenamientoState> {
                 ? <EjercicioRealizado>[]
                 : desdePrevisto(previsto));
         final ultimasVeces = await _ultimasVeces(ejercicios, dia);
+        final sesiones = await _sesiones(ejercicios);
         if (isClosed) return;
         emit(
           EntrenamientoState(
@@ -89,6 +91,8 @@ class EntrenamientoCubit extends Cubit<EntrenamientoState> {
             guardado: guardado != null,
             ejercicios: ejercicios,
             ultimasVeces: ultimasVeces,
+            historialRecords: sesiones ?? const {},
+            conRecords: sesiones != null,
             unidadPeso: preferencias.unidadPeso,
           ),
         );
@@ -119,6 +123,21 @@ class EntrenamientoCubit extends Cubit<EntrenamientoState> {
     return switch (resultado) {
       Ok(:final value) => value,
       Error() => const {},
+    };
+  }
+
+  /// Las sesiones de [ejercicios] para los récords, o `null` si fallan: no
+  /// impiden registrar (spec 007, RF-19).
+  Future<Map<int, List<SesionEjercicio>>?> _sesiones(
+    List<EjercicioRealizado> ejercicios,
+  ) async {
+    if (ejercicios.isEmpty) return const {};
+    final resultado = await _entrenamientos.sesiones(
+      ejercicioIds: [for (final e in ejercicios) e.ejercicio.id],
+    );
+    return switch (resultado) {
+      Ok(:final value) => value,
+      Error() => null,
     };
   }
 
@@ -259,6 +278,18 @@ class EntrenamientoCubit extends Cubit<EntrenamientoState> {
       ], dia);
       if (!isClosed && state.dia == dia && ultimas.isNotEmpty) {
         emit(state.copyWith(ultimasVeces: {...state.ultimasVeces, ...ultimas}));
+      }
+    }
+    if (state.conRecords && !state.historialRecords.containsKey(ejercicio.id)) {
+      final sesiones = await _sesiones([
+        EjercicioRealizado(ejercicio: ejercicio),
+      ]);
+      if (!isClosed && state.dia == dia && sesiones != null) {
+        emit(
+          state.copyWith(
+            historialRecords: {...state.historialRecords, ...sesiones},
+          ),
+        );
       }
     }
     await guardado;

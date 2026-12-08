@@ -431,4 +431,77 @@ void main() {
       expect(cubit.state.guardado, isTrue);
     });
   });
+
+  group('récords (spec 007)', () {
+    // 15 ene: 50 kg × 8 hecha. Hoy: 4 series previstas de 45,36 kg × 8.
+    void historial() => entrenamientos.guardados['2026-01-15'] = Entrenamiento(
+      dia: DateTime(2026, 1, 15),
+      ejercicios: const [
+        EjercicioRealizado(
+          ejercicio: banca,
+          series: [Serie(pesoKg: 50, reps: 8, hecha: true)],
+        ),
+      ],
+    );
+
+    test('carga las sesiones de los ejercicios del día', () async {
+      crear(rutina);
+      historial();
+      await cubit.cargar();
+      expect(cubit.state.conRecords, isTrue);
+      expect(cubit.state.historialRecords[banca.id], hasLength(1));
+      expect(cubit.state.seriesConRecord, isEmpty);
+    });
+
+    test('marcar, superar y desmarcar mueven el distintivo', () async {
+      crear(rutina);
+      historial();
+      await cubit.cargar();
+      await cubit.marcar(0, 0, hecha: true);
+      // 45,36 × 8 no supera a 50 × 8.
+      expect(cubit.state.seriesConRecord, isEmpty);
+
+      await cubit.cambiarValores(0, 1, peso: '60', reps: '8');
+      await cubit.marcar(0, 1, hecha: true);
+      expect(cubit.state.seriesConRecord, {(ejercicio: 0, serie: 1)});
+
+      await cubit.cambiarValores(0, 2, peso: '60', reps: '10');
+      await cubit.marcar(0, 2, hecha: true);
+      expect(cubit.state.seriesConRecord, {(ejercicio: 0, serie: 2)});
+
+      await cubit.marcar(0, 2, hecha: false);
+      expect(cubit.state.seriesConRecord, {(ejercicio: 0, serie: 1)});
+    });
+
+    test(
+      'si fallan las sesiones, sin distintivos y se sigue marcando',
+      () async {
+        crear(rutina);
+        entrenamientos.fallarSesiones = true;
+        await cubit.cargar();
+        expect(cubit.state.status, EntrenamientoStatus.listo);
+        expect(cubit.state.conRecords, isFalse);
+        await cubit.marcar(0, 0, hecha: true);
+        expect(cubit.state.ejercicios.single.series.first.hecha, isTrue);
+        expect(cubit.state.seriesConRecord, isEmpty);
+      },
+    );
+
+    test('añadir un ejercicio pide sus sesiones', () async {
+      crear(rutina);
+      entrenamientos.guardados['2026-01-12'] = Entrenamiento(
+        dia: DateTime(2026, 1, 12),
+        ejercicios: const [
+          EjercicioRealizado(
+            ejercicio: sentadilla,
+            series: [Serie(pesoKg: 100, reps: 5, hecha: true)],
+          ),
+        ],
+      );
+      await cubit.cargar();
+      expect(cubit.state.historialRecords.containsKey(sentadilla.id), isFalse);
+      await cubit.anadirEjercicio(sentadilla);
+      expect(cubit.state.historialRecords[sentadilla.id], hasLength(1));
+    });
+  });
 }

@@ -209,5 +209,17 @@
   "medidasSustituirPregunta": "There are already measurements for {fecha} in: {zonas}. Replace them?",
   "medidasGraficaSinDatos": "Log at least 2 measurements in this period to see the chart.",
   "medidasEditar": "Edit measurement",
-  "medidasBorrarPregunta": "Delete the {zona} measurement for {fecha}?"
+  "medidasBorrarPregunta": "Delete the {zona} measurement for {fecha}?",
+  "progresoRecords": "Records",
+  "progresoPesoMaximo": "Heaviest weight",
+  "progresoMejor1Rm": "Best estimated 1RM",
+  "progresoMayorVolumen": "Highest volume",
+  "progresoMaxReps": "Most reps",
+  "progresoRepsSesion": "Most reps in a session",
+  "progresoReps": "{n} reps",
+  "progresoHistorial": "History",
+  "progresoRecord": "Record",
+  "progresoGraficaSinDatos": "Train this exercise on at least 2 days in this period to see the chart.",
+  "progresoVacio": "No completed sets for this exercise yet. Mark them as done in Today to see your progress.",
+  "hoyVerProgreso": "View progress"
 }

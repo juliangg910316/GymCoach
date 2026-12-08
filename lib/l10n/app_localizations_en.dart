@@ -749,4 +749,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String medidasBorrarPregunta(String zona, String fecha) {
     return 'Delete the $zona measurement for $fecha?';
   }
+
+  @override
+  String get progresoRecords => 'Records';
+
+  @override
+  String get progresoPesoMaximo => 'Heaviest weight';
+
+  @override
+  String get progresoMejor1Rm => 'Best estimated 1RM';
+
+  @override
+  String get progresoMayorVolumen => 'Highest volume';
+
+  @override
+  String get progresoMaxReps => 'Most reps';
+
+  @override
+  String get progresoRepsSesion => 'Most reps in a session';
+
+  @override
+  String progresoReps(int n) {
+    return '$n reps';
+  }
+
+  @override
+  String get progresoHistorial => 'History';
+
+  @override
+  String get progresoRecord => 'Record';
+
+  @override
+  String get progresoGraficaSinDatos =>
+      'Train this exercise on at least 2 days in this period to see the chart.';
+
+  @override
+  String get progresoVacio =>
+      'No completed sets for this exercise yet. Mark them as done in Today to see your progress.';
+
+  @override
+  String get hoyVerProgreso => 'View progress';
 }

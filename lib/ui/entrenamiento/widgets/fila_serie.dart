@@ -24,6 +24,7 @@ class FilaSerie extends StatefulWidget {
     required this.onHecha,
     required this.onQuitar,
     this.errores,
+    this.record = false,
     super.key,
   });
 
@@ -43,6 +44,10 @@ class FilaSerie extends StatefulWidget {
 
   /// Quita la serie; solo se ofrece si no está hecha (RF-19).
   final VoidCallback onQuitar;
+
+  /// `true` si la serie tiene un récord vigente de su ejercicio (spec 007,
+  /// RF-14). Solo se muestra si está hecha.
+  final bool record;
 
   @override
   State<FilaSerie> createState() => _FilaSerieState();
@@ -149,9 +154,10 @@ class _FilaSerieState extends State<FilaSerie> {
         ),
         SizedBox(
           width: Dimens.zonaTactilMinima,
-          // Una serie hecha no se quita: primero se desmarca (RF-19).
+          // Una serie hecha no se quita: primero se desmarca (RF-19). Su
+          // hueco lleva el distintivo de récord (spec 007, D-5).
           child: hecha
-              ? null
+              ? (widget.record ? const _Record() : null)
               : IconButton(
                   tooltip: l10n.hoyQuitarSerie(widget.numero),
                   icon: const Icon(Icons.remove_circle_outline),
@@ -159,6 +165,34 @@ class _FilaSerieState extends State<FilaSerie> {
                 ),
         ),
       ],
+    );
+  }
+}
+
+/// Distintivo 🏆 de la serie con un récord vigente: icono con «Récord» en
+/// el tooltip y en la semántica (D-5). El color no es la única pista.
+class _Record extends StatelessWidget {
+  const _Record();
+
+  @override
+  Widget build(BuildContext context) {
+    final texto = AppLocalizations.of(context).progresoRecord;
+    return SizedBox(
+      height: Dimens.zonaTactilMinima,
+      child: Tooltip(
+        message: texto,
+        excludeFromSemantics: true,
+        child: Semantics(
+          container: true,
+          label: texto,
+          child: ExcludeSemantics(
+            child: Icon(
+              Icons.emoji_events,
+              color: Theme.of(context).colorScheme.tertiary,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

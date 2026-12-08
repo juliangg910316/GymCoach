@@ -10,6 +10,7 @@ import 'package:gym_coach/domain/models/ejercicio.dart';
 import 'package:gym_coach/domain/models/entrenamiento.dart';
 import 'package:gym_coach/domain/models/grupo_muscular.dart';
 import 'package:gym_coach/domain/models/rutina.dart';
+import 'package:gym_coach/domain/models/sesion_ejercicio.dart';
 import 'package:gym_coach/domain/models/tipo_rutina.dart';
 import 'package:gym_coach/utils/result.dart';
 
@@ -246,6 +247,110 @@ void main() {
     });
   });
 
+  group('sesiones (spec 007)', () {
+    DateTime ene(int d) => DateTime(2026, 1, d);
+
+    test('agrupa por ejercicio y día, en orden, solo las hechas', () async {
+      await guardar(ene(15), [
+        EjercicioRealizado(
+          ejercicio: banca,
+          series: const [
+            Serie(pesoKg: 62.5, reps: 6, hecha: true),
+            Serie(pesoKg: 60, reps: 8, hecha: true),
+            Serie(pesoKg: 65, reps: 5),
+          ],
+        ),
+      ]);
+      await guardar(ene(8), [
+        EjercicioRealizado(
+          ejercicio: banca,
+          series: const [Serie(pesoKg: 60, reps: 8, hecha: true)],
+        ),
+        EjercicioRealizado(
+          ejercicio: sentadilla,
+          series: const [Serie(pesoKg: 100, reps: 5, hecha: true)],
+        ),
+      ]);
+      // Sin series hechas: no es sesión.
+      await guardar(ene(20), [
+        EjercicioRealizado(ejercicio: banca, series: const [Serie(reps: 8)]),
+      ]);
+
+      final sesiones = valor(
+        await repo.sesiones(ejercicioIds: [banca.id, sentadilla.id]),
+      );
+      expect(sesiones[banca.id], [
+        SesionEjercicio(
+          dia: ene(8),
+          series: const [Serie(pesoKg: 60, reps: 8, hecha: true)],
+        ),
+        SesionEjercicio(
+          dia: ene(15),
+          series: const [
+            Serie(pesoKg: 62.5, reps: 6, hecha: true),
+            Serie(pesoKg: 60, reps: 8, hecha: true),
+          ],
+        ),
+      ]);
+      expect(sesiones[sentadilla.id], [
+        SesionEjercicio(
+          dia: ene(8),
+          series: const [Serie(pesoKg: 100, reps: 5, hecha: true)],
+        ),
+      ]);
+    });
+
+    test('une el mismo ejercicio repetido en un día', () async {
+      await guardar(ene(22), [
+        EjercicioRealizado(
+          ejercicio: banca,
+          series: const [Serie(pesoKg: 65, reps: 3, hecha: true)],
+        ),
+        EjercicioRealizado(
+          ejercicio: sentadilla,
+          series: const [Serie(pesoKg: 100, reps: 5, hecha: true)],
+        ),
+        EjercicioRealizado(
+          ejercicio: banca,
+          series: const [Serie(pesoKg: 60, reps: 10, hecha: true)],
+        ),
+      ]);
+      final sesiones = valor(await repo.sesiones(ejercicioIds: [banca.id]));
+      expect(sesiones[banca.id], [
+        SesionEjercicio(
+          dia: ene(22),
+          series: const [
+            Serie(pesoKg: 65, reps: 3, hecha: true),
+            Serie(pesoKg: 60, reps: 10, hecha: true),
+          ],
+        ),
+      ]);
+      expect(sesiones.containsKey(sentadilla.id), isFalse);
+    });
+
+    test('omite los ids sin sesiones e incluye los archivados', () async {
+      final propio = valor(
+        await ejercicios.crear(nombre: 'Remo T', grupo: GrupoMuscular.espalda),
+      );
+      await guardar(ene(22), [
+        EjercicioRealizado(
+          ejercicio: propio,
+          series: const [Serie(pesoKg: 40, reps: 10, hecha: true)],
+        ),
+      ]);
+      valor(await ejercicios.borrar(propio.id));
+      final sesiones = valor(
+        await repo.sesiones(ejercicioIds: [propio.id, banca.id]),
+      );
+      expect(sesiones.keys, [propio.id]);
+      expect(sesiones[propio.id]!.single.dia, ene(22));
+    });
+
+    test('lista vacía: mapa vacío', () async {
+      expect(valor(await repo.sesiones(ejercicioIds: const [])), isEmpty);
+    });
+  });
+
   test('sustituir o borrar la rutina no toca los entrenamientos', () async {
     final rutinas = RutinaRepositoryDrift(database: db);
     await rutinas.crear(
@@ -296,6 +401,10 @@ void main() {
     expect(
       await repo.diasEntrenados(hasta: jueves),
       isA<Error<Set<DateTime>>>(),
+    );
+    expect(
+      await repo.sesiones(ejercicioIds: [banca.id]),
+      isA<Error<Map<int, List<SesionEjercicio>>>>(),
     );
   });
 }

@@ -552,5 +552,28 @@
         "type": "String"
       }
     }
-  }
+  },
+  "progresoRecords": "Récords",
+  "progresoPesoMaximo": "Peso máximo",
+  "progresoMejor1Rm": "Mejor 1RM estimado",
+  "progresoMayorVolumen": "Mayor volumen",
+  "progresoMaxReps": "Máximo de repeticiones",
+  "progresoRepsSesion": "Más repeticiones en una sesión",
+  "progresoReps": "{n} reps",
+  "@progresoReps": {
+    "description": "Repeticiones de un récord de peso corporal.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "progresoHistorial": "Historial",
+  "progresoRecord": "Récord",
+  "@progresoRecord": {
+    "description": "Distintivo de la serie que tiene un récord vigente (tooltip y semántica del icono en Hoy)."
+  },
+  "progresoGraficaSinDatos": "Entrena este ejercicio al menos 2 días en este periodo para ver la gráfica.",
+  "progresoVacio": "Aún no hay series hechas de este ejercicio. Márcalas como hechas en Hoy para ver tu progreso.",
+  "hoyVerProgreso": "Ver progreso"
 }

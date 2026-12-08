@@ -140,6 +140,7 @@ class _Contenido extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final cubit = context.read<EntrenamientoCubit>();
+    final records = state.seriesConRecord;
     final resumen = _resumen(l10n);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -195,6 +196,12 @@ class _Contenido extends StatelessWidget {
                         onQuitarSerie: (serie) => cubit.quitarSerie(i, serie),
                         onAnadirSerie: () => cubit.anadirSerie(i),
                         onQuitar: () => cubit.quitarEjercicio(i),
+                        onVerProgreso: () => Navigator.of(context).pushNamed(
+                          RouteNames.progreso,
+                          arguments: realizado.ejercicio,
+                        ),
+                        esRecord: (serie) =>
+                            records.contains((ejercicio: i, serie: serie)),
                       ),
                     const _AnadirEjercicio(),
                   ],

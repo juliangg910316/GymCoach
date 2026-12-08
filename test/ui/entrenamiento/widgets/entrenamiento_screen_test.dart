@@ -54,12 +54,14 @@ void main() {
   late FakeEntrenamientoRepository entrenamientos;
   late FakePreferenciasRepository preferencias;
   Object? argumentoAsistencia;
+  Object? argumentoProgreso;
 
   setUp(() {
     rutinas = FakeRutinaRepository(rutina);
     entrenamientos = FakeEntrenamientoRepository();
     preferencias = FakePreferenciasRepository();
     argumentoAsistencia = null;
+    argumentoProgreso = null;
   });
 
   Future<void> abrir(
@@ -109,6 +111,18 @@ void main() {
           RouteNames.cuerpo => MaterialPageRoute<void>(
             settings: settings,
             builder: (_) => const Scaffold(body: Text('Pantalla Cuerpo')),
+          ),
+          RouteNames.progreso => MaterialPageRoute<void>(
+            settings: settings,
+            builder: (context) {
+              argumentoProgreso = settings.arguments;
+              return Scaffold(
+                body: TextButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: const Text('Volver del progreso'),
+                ),
+              );
+            },
           ),
           // Selector de prueba: un botón que devuelve [alElegir].
           _ => MaterialPageRoute<Ejercicio>(
@@ -534,6 +548,125 @@ void main() {
       await abrir(tester, locale: const Locale('en'));
       expect(find.byTooltip('Attendance'), findsOneWidget);
       expect(find.byTooltip('Body'), findsOneWidget);
+    });
+  });
+
+  group('progreso y récords (spec 007)', () {
+    void miercoles() => entrenamientos.guardados['2026-01-21'] = Entrenamiento(
+      dia: DateTime(2026, 1, 21),
+      ejercicios: const [
+        EjercicioRealizado(
+          ejercicio: banca,
+          series: [Serie(pesoKg: 60, reps: 8, hecha: true)],
+        ),
+      ],
+    );
+
+    testWidgets('tocar el nombre abre el progreso y al volver sigue el día', (
+      tester,
+    ) async {
+      miercoles();
+      await abrir(tester);
+      await tester.tap(find.byTooltip('Día anterior'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Press de banca'));
+      await tester.pumpAndSettle();
+      expect(argumentoProgreso, banca);
+
+      await tester.tap(find.text('Volver del progreso'));
+      await tester.pumpAndSettle();
+      expect(find.text('miércoles 21 de enero'), findsOneWidget);
+    });
+
+    testWidgets('Ver progreso en el menú del ejercicio', (tester) async {
+      await abrir(tester);
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      expect(find.text('Quitar ejercicio'), findsOneWidget);
+      await tester.tap(find.text('Ver progreso'));
+      await tester.pumpAndSettle();
+      expect(argumentoProgreso, banca);
+    });
+
+    testWidgets('el nombre tiene una zona táctil de al menos 48', (
+      tester,
+    ) async {
+      await abrir(tester);
+      final zona = find.ancestor(
+        of: find.text('Press de banca'),
+        matching: find.byType(InkWell),
+      );
+      expect(tester.getSize(zona.first).height, greaterThanOrEqualTo(48));
+    });
+
+    testWidgets('la serie que bate el récord lleva el distintivo', (
+      tester,
+    ) async {
+      miercoles();
+      await abrir(tester);
+      expect(find.byTooltip('Récord'), findsNothing);
+
+      // 45,36 kg × 8 no supera a 60 kg × 8.
+      await tester.tap(find.byType(Checkbox).at(0));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Récord'), findsNothing);
+
+      await tester.enterText(find.byType(TextField).at(2), '70');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(Checkbox).at(1));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Récord'), findsOneWidget);
+      expect(find.bySemanticsLabel('Récord'), findsOneWidget);
+
+      await tester.tap(find.byType(Checkbox).at(1));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Récord'), findsNothing);
+    });
+
+    testWidgets('en un día pasado superado no hay distintivo', (tester) async {
+      miercoles();
+      entrenamientos.guardados['2026-01-22'] = Entrenamiento(
+        dia: jueves,
+        ejercicios: const [
+          EjercicioRealizado(
+            ejercicio: banca,
+            series: [Serie(pesoKg: 80, reps: 8, hecha: true)],
+          ),
+        ],
+      );
+      await abrir(tester);
+      expect(find.byTooltip('Récord'), findsOneWidget);
+      await tester.tap(find.byTooltip('Día anterior'));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Récord'), findsNothing);
+    });
+
+    testWidgets('en inglés', (tester) async {
+      entrenamientos.guardados['2026-01-22'] = Entrenamiento(
+        dia: jueves,
+        ejercicios: const [
+          EjercicioRealizado(
+            ejercicio: banca,
+            series: [Serie(pesoKg: 80, reps: 8, hecha: true)],
+          ),
+        ],
+      );
+      await abrir(tester, locale: const Locale('en'));
+      expect(find.byTooltip('Record'), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      expect(find.text('View progress'), findsOneWidget);
+    });
+
+    testWidgets('si fallan las sesiones, sin distintivos y se sigue marcando', (
+      tester,
+    ) async {
+      entrenamientos.fallarSesiones = true;
+      await abrir(tester);
+      await tester.tap(find.byType(Checkbox).at(0));
+      await tester.pumpAndSettle();
+      expect(find.text('Entrenado'), findsOneWidget);
+      expect(find.byTooltip('Récord'), findsNothing);
     });
   });
 }

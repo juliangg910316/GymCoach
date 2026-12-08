@@ -6,6 +6,7 @@ import 'package:drift/drift.dart';
 import '../../domain/entrenamiento_del_dia.dart';
 import '../../domain/fechas.dart';
 import '../../domain/models/entrenamiento.dart';
+import '../../domain/models/sesion_ejercicio.dart';
 import '../../utils/result.dart';
 import '../services/database/app_database.dart';
 import 'ejercicio_repository_drift.dart';
@@ -130,6 +131,54 @@ class EntrenamientoRepositoryDrift implements EntrenamientoRepository {
             .get();
         return {for (final f in filas) desdeTextoIso(f.read<String>('dia'))};
       });
+
+  @override
+  Future<Result<Map<int, List<SesionEjercicio>>>> sesiones({
+    required List<int> ejercicioIds,
+  }) => _intentar(() async {
+    final ids = ejercicioIds.toSet().toList();
+    if (ids.isEmpty) return <int, List<SesionEjercicio>>{};
+    // Una sola consulta con las series hechas, ya ordenadas (plan §4.1,
+    // D-2); los récords los calcula el dominio.
+    final filas = await _db
+        .customSelect(
+          'SELECT e.dia AS dia, r.ejercicio_id AS ejercicio, '
+          's.peso_kg AS peso, s.reps AS reps '
+          'FROM entrenamientos e '
+          'JOIN ejercicios_realizados r ON r.entrenamiento_id = e.id '
+          'JOIN series s ON s.ejercicio_realizado_id = r.id '
+          'WHERE s.hecha = 1 AND r.ejercicio_id IN '
+          '(${List.filled(ids.length, '?').join(', ')}) '
+          'ORDER BY e.dia, r.orden, s.orden',
+          variables: [for (final id in ids) Variable.withInt(id)],
+          readsFrom: {
+            _db.entrenamientos,
+            _db.ejerciciosRealizados,
+            _db.seriesRealizadas,
+          },
+        )
+        .get();
+
+    final series = <int, Map<String, List<Serie>>>{};
+    for (final fila in filas) {
+      (series[fila.read<int>('ejercicio')] ??= {})
+          .putIfAbsent(fila.read<String>('dia'), () => [])
+          .add(
+            Serie(
+              pesoKg: fila.read<double>('peso'),
+              reps: fila.read<int>('reps'),
+              hecha: true,
+            ),
+          );
+    }
+    return {
+      for (final MapEntry(key: id, value: porDia) in series.entries)
+        id: [
+          for (final MapEntry(key: dia, value: lista) in porDia.entries)
+            SesionEjercicio(dia: desdeTextoIso(dia), series: lista),
+        ],
+    };
+  });
 
   /// Lee el entrenamiento de [dia] con sus ejercicios (también los
   /// archivados) y series, en orden.

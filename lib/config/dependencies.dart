@@ -28,6 +28,7 @@ import '../ui/ejercicios/view_model/ejercicios_cubit.dart';
 import '../ui/entrenamiento/view_model/entrenamiento_cubit.dart';
 import '../ui/medidas/view_model/medidas_cubit.dart';
 import '../ui/peso/view_model/peso_cubit.dart';
+import '../ui/progreso/view_model/progreso_cubit.dart';
 import '../ui/rutina/view_model/rutina_cubit.dart';
 import '../ui/rutina_form/view_model/rutina_form_cubit.dart';
 import '../ui/zona_medida/view_model/zona_medida_cubit.dart';
@@ -82,6 +83,12 @@ void setupDependencies() {
       () => EntrenamientoCubit(
         entrenamientoRepository: getIt(),
         rutinaRepository: getIt(),
+        preferenciasRepository: getIt(),
+      ),
+    )
+    ..registerFactory<ProgresoCubit>(
+      () => ProgresoCubit(
+        entrenamientoRepository: getIt(),
         preferenciasRepository: getIt(),
       ),
     )

@@ -2,6 +2,7 @@
 library;
 
 import '../../domain/models/entrenamiento.dart';
+import '../../domain/models/sesion_ejercicio.dart';
 import '../../utils/result.dart';
 
 /// Acceso a los entrenamientos registrados.
@@ -24,4 +25,11 @@ abstract interface class EntrenamientoRepository {
   /// Los días hasta [hasta] (incluido) con al menos una serie hecha, para la
   /// asistencia (spec 004, plan §4.5).
   Future<Result<Set<DateTime>>> diasEntrenados({required DateTime hasta});
+
+  /// Las sesiones de cada ejercicio de [ejercicioIds] (spec 007): sus series
+  /// hechas agrupadas por día, de la más antigua a la más reciente. Los
+  /// ejercicios sin sesiones no aparecen.
+  Future<Result<Map<int, List<SesionEjercicio>>>> sesiones({
+    required List<int> ejercicioIds,
+  });
 }

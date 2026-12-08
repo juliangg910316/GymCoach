@@ -1,12 +1,16 @@
 /// Nombres visibles de los datos del dominio (grupos musculares y
-/// ejercicios predefinidos), sacados de los ARB del idioma activo.
+/// ejercicios predefinidos), sacados de los ARB del idioma activo, y la
+/// línea de series hechas («60 kg × 8 · × 12»).
 library;
 
 import '../../../domain/models/ejercicio.dart';
 import '../../../domain/models/ejercicio_predefinido.dart';
+import '../../../domain/models/entrenamiento.dart';
 import '../../../domain/models/grupo_muscular.dart';
 import '../../../domain/models/tipo_rutina.dart';
+import '../../../domain/models/unidades.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../utils/formatters.dart';
 
 /// Nombre del grupo muscular [grupo] en el idioma de [l10n].
 String nombreGrupo(AppLocalizations l10n, GrupoMuscular grupo) =>
@@ -102,3 +106,26 @@ String nombreEjercicio(AppLocalizations l10n, Ejercicio ejercicio) =>
       Predefinido(:final tipo) => nombrePredefinido(l10n, tipo),
       Propio(:final nombre) => nombre,
     };
+
+/// Separador de las piezas de una línea (series, valor y fecha), igual en
+/// los tres idiomas, como en «Pecho · Semana 2».
+const separadorLinea = ' · ';
+
+/// Las [series] en orden, en [unidad] y el [idioma] activo:
+/// «60 kg × 8 · 57,5 kg × 7 · × 12». Las de peso 0 van solo con sus
+/// repeticiones (RF-24 de la spec 003; historial de la spec 007).
+String lineaSeries(
+  AppLocalizations l10n,
+  List<Serie> series,
+  UnidadPeso unidad,
+  String idioma,
+) => [
+  for (final serie in series)
+    switch (serie.pesoKg ?? 0) {
+      0 => l10n.hoySerieSoloReps(serie.reps),
+      final kg => l10n.hoySerieConPeso(
+        formatearPeso(kg, unidad, idioma),
+        serie.reps,
+      ),
+    },
+].join(separadorLinea);

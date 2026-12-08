@@ -1359,6 +1359,78 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'¿Borrar la medida de {zona} del {fecha}?'**
   String medidasBorrarPregunta(String zona, String fecha);
+
+  /// No description provided for @progresoRecords.
+  ///
+  /// In es, this message translates to:
+  /// **'Récords'**
+  String get progresoRecords;
+
+  /// No description provided for @progresoPesoMaximo.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso máximo'**
+  String get progresoPesoMaximo;
+
+  /// No description provided for @progresoMejor1Rm.
+  ///
+  /// In es, this message translates to:
+  /// **'Mejor 1RM estimado'**
+  String get progresoMejor1Rm;
+
+  /// No description provided for @progresoMayorVolumen.
+  ///
+  /// In es, this message translates to:
+  /// **'Mayor volumen'**
+  String get progresoMayorVolumen;
+
+  /// No description provided for @progresoMaxReps.
+  ///
+  /// In es, this message translates to:
+  /// **'Máximo de repeticiones'**
+  String get progresoMaxReps;
+
+  /// No description provided for @progresoRepsSesion.
+  ///
+  /// In es, this message translates to:
+  /// **'Más repeticiones en una sesión'**
+  String get progresoRepsSesion;
+
+  /// Repeticiones de un récord de peso corporal.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} reps'**
+  String progresoReps(int n);
+
+  /// No description provided for @progresoHistorial.
+  ///
+  /// In es, this message translates to:
+  /// **'Historial'**
+  String get progresoHistorial;
+
+  /// Distintivo de la serie que tiene un récord vigente (tooltip y semántica del icono en Hoy).
+  ///
+  /// In es, this message translates to:
+  /// **'Récord'**
+  String get progresoRecord;
+
+  /// No description provided for @progresoGraficaSinDatos.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrena este ejercicio al menos 2 días en este periodo para ver la gráfica.'**
+  String get progresoGraficaSinDatos;
+
+  /// No description provided for @progresoVacio.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay series hechas de este ejercicio. Márcalas como hechas en Hoy para ver tu progreso.'**
+  String get progresoVacio;
+
+  /// No description provided for @hoyVerProgreso.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver progreso'**
+  String get hoyVerProgreso;
 }
 
 class _AppLocalizationsDelegate

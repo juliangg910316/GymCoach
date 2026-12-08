@@ -209,5 +209,17 @@
   "medidasSustituirPregunta": "Já existem medidas de {fecha} em: {zonas}. Substituir?",
   "medidasGraficaSinDatos": "Registre pelo menos 2 medidas neste período para ver o gráfico.",
   "medidasEditar": "Editar medida",
-  "medidasBorrarPregunta": "Apagar a medida de {zona} de {fecha}?"
+  "medidasBorrarPregunta": "Apagar a medida de {zona} de {fecha}?",
+  "progresoRecords": "Recordes",
+  "progresoPesoMaximo": "Peso máximo",
+  "progresoMejor1Rm": "Melhor 1RM estimado",
+  "progresoMayorVolumen": "Maior volume",
+  "progresoMaxReps": "Máximo de repetições",
+  "progresoRepsSesion": "Mais repetições em uma sessão",
+  "progresoReps": "{n} reps",
+  "progresoHistorial": "Histórico",
+  "progresoRecord": "Recorde",
+  "progresoGraficaSinDatos": "Treine este exercício pelo menos 2 dias neste período para ver o gráfico.",
+  "progresoVacio": "Ainda não há séries feitas deste exercício. Marque-as como feitas em Hoje para ver seu progresso.",
+  "hoyVerProgreso": "Ver progresso"
 }

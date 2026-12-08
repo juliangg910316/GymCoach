@@ -7,8 +7,10 @@ import '../../../domain/entrenamiento_del_dia.dart' as reglas;
 import '../../../domain/fechas.dart';
 import '../../../domain/models/entrenamiento.dart';
 import '../../../domain/models/rutina.dart';
+import '../../../domain/models/sesion_ejercicio.dart';
 import '../../../domain/models/tipo_rutina.dart';
 import '../../../domain/models/unidades.dart';
+import '../../../domain/progreso.dart' as progreso;
 import '../../../domain/validaciones_entrenamiento.dart';
 import '../../../domain/validaciones_rutina.dart' show maxEjerciciosPorDia;
 
@@ -46,6 +48,15 @@ abstract class EntrenamientoState with _$EntrenamientoState {
 
     /// La última vez de cada ejercicio del día, por id de ejercicio.
     @Default(<int, UltimaVez>{}) Map<int, UltimaVez> ultimasVeces,
+
+    /// Sesiones de cada ejercicio del día, por id, para los récords
+    /// (spec 007, D-3).
+    @Default(<int, List<SesionEjercicio>>{})
+    Map<int, List<SesionEjercicio>> historialRecords,
+
+    /// `false` si no se pudieron cargar las sesiones: Hoy funciona sin
+    /// distintivos (RF-19).
+    @Default(false) bool conRecords,
     @Default(UnidadPeso.kg) UnidadPeso unidadPeso,
 
     /// Clave local estable de cada ejercicio, en el orden de [ejercicios]
@@ -80,6 +91,16 @@ abstract class EntrenamientoState with _$EntrenamientoState {
 
   /// `true` si se puede añadir otro ejercicio al día (RF-20).
   bool get puedeAnadirEjercicio => ejercicios.length < maxEjerciciosPorDia;
+
+  /// Posiciones de las series que tienen un récord vigente, con lo que hay
+  /// ahora en pantalla (spec 007, RF-14 a RF-16).
+  Set<({int ejercicio, int serie})> get seriesConRecord =>
+      conRecords && dia != null
+      ? progreso.seriesConRecord(
+          historialRecords,
+          Entrenamiento(dia: dia!, ejercicios: ejercicios),
+        )
+      : const {};
 
   /// `true` si el día mostrado tiene alguna serie hecha (RF-6).
   bool get entrenado =>

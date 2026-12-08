@@ -26,13 +26,11 @@ class TarjetaEjercicio extends StatelessWidget {
     required this.onQuitarSerie,
     required this.onAnadirSerie,
     required this.onQuitar,
+    required this.onVerProgreso,
+    this.esRecord = _sinRecord,
     this.ultimaVez,
     super.key,
   });
-
-  /// Separador de las series en la línea de la última vez (igual en los
-  /// tres idiomas, como en «Pecho · Semana 2»).
-  static const _separador = ' · ';
 
   final EjercicioRealizado realizado;
   final UnidadPeso unidadPeso;
@@ -55,21 +53,21 @@ class TarjetaEjercicio extends StatelessWidget {
   /// Quita el ejercicio (la confirmación ya la pide esta tarjeta, RF-22).
   final VoidCallback onQuitar;
 
+  /// Abre el progreso del ejercicio (spec 007, RF-1, RF-2).
+  final VoidCallback onVerProgreso;
+
+  /// `true` si la serie en la posición dada tiene un récord vigente
+  /// (spec 007, RF-14).
+  final bool Function(int serie) esRecord;
+
+  static bool _sinRecord(int _) => false;
+
   /// «La última vez (12 ene): 60 kg × 8 · × 12» en el idioma y la unidad
   /// activos (RF-24).
   String _lineaUltimaVez(BuildContext context, UltimaVez ultima) {
     final l10n = AppLocalizations.of(context);
     final idioma = Localizations.localeOf(context).languageCode;
-    final series = [
-      for (final serie in ultima.series)
-        switch (serie.pesoKg ?? 0) {
-          0 => l10n.hoySerieSoloReps(serie.reps),
-          final kg => l10n.hoySerieConPeso(
-            formatearPeso(kg, unidadPeso, idioma),
-            serie.reps,
-          ),
-        },
-    ].join(_separador);
+    final series = lineaSeries(l10n, ultima.series, unidadPeso, idioma);
     return l10n.hoyUltimaVez(formatearFechaCorta(ultima.dia, idioma), series);
   }
 
@@ -113,14 +111,29 @@ class TarjetaEjercicio extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text(
-                    nombreEjercicio(l10n, realizado.ejercicio),
-                    style: estilo.titleMedium,
+                  child: InkWell(
+                    onTap: onVerProgreso,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        minHeight: Dimens.zonaTactilMinima,
+                      ),
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(
+                          nombreEjercicio(l10n, realizado.ejercicio),
+                          style: estilo.titleMedium,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
                 PopupMenuButton<void>(
                   icon: const Icon(Icons.more_vert),
                   itemBuilder: (_) => [
+                    PopupMenuItem(
+                      onTap: onVerProgreso,
+                      child: Text(l10n.hoyVerProgreso),
+                    ),
                     PopupMenuItem(
                       onTap: () => _quitar(context),
                       child: Text(l10n.hoyQuitarEjercicio),
@@ -164,6 +177,7 @@ class TarjetaEjercicio extends StatelessWidget {
                 serie: serie,
                 unidadPeso: unidadPeso,
                 errores: errorEn(i),
+                record: esRecord(i),
                 onValores: ({required peso, required reps}) =>
                     onValores(i, peso: peso, reps: reps),
                 onHecha: (hecha) => onHecha(i, hecha: hecha),

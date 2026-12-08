@@ -2,6 +2,7 @@ import 'package:gym_coach/data/repositories/entrenamiento_repository.dart';
 import 'package:gym_coach/domain/entrenamiento_del_dia.dart';
 import 'package:gym_coach/domain/fechas.dart';
 import 'package:gym_coach/domain/models/entrenamiento.dart';
+import 'package:gym_coach/domain/models/sesion_ejercicio.dart';
 import 'package:gym_coach/utils/result.dart';
 
 /// Repositorio de entrenamientos en memoria para los tests.
@@ -13,6 +14,10 @@ class FakeEntrenamientoRepository implements EntrenamientoRepository {
   bool fallarGuardar = false;
   bool fallarUltimasVeces = false;
   bool fallarDiasEntrenados = false;
+  bool fallarSesiones = false;
+
+  /// Veces que se ha llamado a [sesiones].
+  int llamadasSesiones = 0;
 
   /// Veces que se ha llamado a [diasEntrenados].
   int llamadasDiasEntrenados = 0;
@@ -82,5 +87,25 @@ class FakeEntrenamientoRepository implements EntrenamientoRepository {
       for (final e in guardados.values)
         if (diasEntre(e.dia, hasta) >= 0 && esDiaEntrenado(e)) e.dia,
     });
+  }
+
+  @override
+  Future<Result<Map<int, List<SesionEjercicio>>>> sesiones({
+    required List<int> ejercicioIds,
+  }) async {
+    llamadasSesiones++;
+    if (fallarSesiones) return Result.error(Exception('sesiones'));
+    final porFecha = guardados.values.toList()
+      ..sort((a, b) => diasEntre(b.dia, a.dia));
+    final resultado = <int, List<SesionEjercicio>>{};
+    for (final id in ejercicioIds.toSet()) {
+      final lista = [
+        for (final e in porFecha)
+          if (seriesDeUltimaVez(e, id) case final series when series.isNotEmpty)
+            SesionEjercicio(dia: e.dia, series: series),
+      ];
+      if (lista.isNotEmpty) resultado[id] = lista;
+    }
+    return Result.ok(resultado);
   }
 }

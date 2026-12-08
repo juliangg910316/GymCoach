@@ -21,6 +21,8 @@ import '../ui/entrenamiento/view_model/entrenamiento_cubit.dart';
 import '../ui/home/widgets/home_screen.dart';
 import '../ui/medidas/view_model/medidas_cubit.dart';
 import '../ui/peso/view_model/peso_cubit.dart';
+import '../ui/progreso/view_model/progreso_cubit.dart';
+import '../ui/progreso/widgets/progreso_screen.dart';
 import '../ui/rutina/view_model/rutina_cubit.dart';
 import '../ui/rutina_form/view_model/rutina_form_cubit.dart';
 import '../ui/rutina_form/widgets/rutina_form_screen.dart';
@@ -111,6 +113,16 @@ abstract final class AppRouter {
             builder: (_) => BlocProvider(
               create: (_) => getIt<ZonaMedidaCubit>()..cargar(zona),
               child: const ZonaMedidaScreen(),
+            ),
+          ),
+          _ => null,
+        },
+        RouteNames.progreso => switch (settings.arguments) {
+          final Ejercicio ejercicio => MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => BlocProvider(
+              create: (_) => getIt<ProgresoCubit>()..cargar(ejercicio),
+              child: const ProgresoScreen(),
             ),
           ),
           _ => null,

@@ -27,4 +27,7 @@ abstract final class RouteNames {
 
   /// Detalle de una zona de medidas (spec 006). Argumento: `ZonaMedida`.
   static const zonaMedida = '/medidas/zona';
+
+  /// Progreso de un ejercicio (spec 007). Argumento: `Ejercicio`.
+  static const progreso = '/progreso';
 }

@@ -8,12 +8,7 @@
 - Git: rama `main` en https://github.com/juliangg910316/GymCoach (público). Primer commit `f4c9ce4` (2026-12-04).
 
 ## Experimento: implementación por bloques
-- Spec 001: 3 bloques (8 + 2 tareas, y 2 del cambio de idioma), ninguna parada antes del ⏸ y 0 fallos en los puntos de control.
-- Spec 002: 2 bloques (7 + 3 tareas), ninguna parada antes del ⏸ y 1 fallo en un punto de control (arrastre en `ReorderableListView`), que ningún test cubría.
-- Spec 003: 2 bloques (5 + 4 tareas), ninguna parada antes del ⏸ y 0 fallos en los puntos de control.
-- Spec 004: 1 bloque (5 tareas), ninguna parada antes del ⏸ y 0 fallos en el punto de control.
-- Spec 005: 1 bloque (7 tareas), ninguna parada antes del ⏸ y 1 fallo en el punto de control (diálogo desbordado con el teclado), que ningún test cubría.
-- Spec 006: 1 bloque (9 tareas), ninguna parada antes del ⏸ y 0 fallos en el punto de control.
+- Resultados: 001 (3 bloques, 0 fallos en ⏸), 002 (2, 1 fallo: arrastre), 003 (2, 0), 004 (1, 0), 005 (1, 1 fallo: diálogo con teclado), 006 (1, 0), 007 (1, 0). Ninguna parada antes del ⏸ en ninguna spec.
 - En este proyecto se prueba implementar varias tareas seguidas y parar solo en los puntos de control `⏸` (prueba manual o acción del autor). Registro de cada bloque en `docs/experimento-bloques.md`.
 - Pregunta que debe responder: ¿se gana tiempo sin perder calidad (tests, analyze, desvíos del plan detectados a tiempo)?
 
@@ -27,6 +22,7 @@
 - Tests primero (como MeuBolso y DShaddai): además son la red de seguridad de la implementación por bloques.
 
 ## Errores a evitar
+- Widget tests con gráfica: `GraficaSerie` pinta las fechas en el eje, así que `find.text('22 ene')` puede encontrar dos; buscar dentro de un `ListTile` o por otro texto.
 - Tests de Cubit con `cubit.stream.listen`: esperar `Future.delayed(Duration.zero)` antes de cancelar, o se pierde el último estado.
 - En widget tests, `tester.pageBack()` no encuentra el botón de volver en Flutter 3.47: usar `tester.binding.handlePopRoute()` (botón atrás del sistema).
 - Drift: `.check(...)` dentro del getter de una columna da el aviso `recursive_getters`; usar `customConstraints` con el CHECK en SQL.
@@ -51,4 +47,5 @@
   - **004 implementada** (2026-12-05): Asistencia desde Hoy, adherencia, extras y racha; sin tablas. Huecos menores de tests: cambio de hora, racha que cruza de mes, volumen de 2 años.
   - **005 implementada** (2026-12-06, 430 tests): peso corporal con `fl_chart ^1.3.2` (aprobado), objetivo y schemaVersion 5. Hueco abierto: RNF-4 (1100 registros) sin medir.
   - **006** (`specs/006-medidas/`): spec, plan y tareas **aprobados** (2026-12-06). **Bloque único (T1–T9) implementado** (2026-12-06): 498 tests, analyze limpio, APK compila; schemaVersion 6 (tabla `medidas`). La pantalla de peso pasa a **Cuerpo** (`/cuerpo`) con pestañas Peso | Medidas; comunes nuevos en `ui/core/ui/`: `GraficaSerie`, `SelectorPeriodo` y `confirmar`; `PeriodoGrafica` + `enPeriodo` en `domain/periodo_grafica.dart`. ⏸ de T9 confirmado. **Spec 006 implementada** (validada el 2026-12-07, 498 tests; recorrido es/pt/en y cm/in aprobado en el ⏸). Huecos menores de tests: calendario de la sesión, RF-17 de principio a fin, cambio de hora y RNF-4 (850 medidas) sin medir. Siguiente: spec 007.
+  - **007** (`specs/007-progreso/`): spec **aprobada** (2026-12-08); `plan.md` **aprobado** (2026-12-08; sin tablas ni dependencias nuevas; D-5: distintivo como icono 🏆 con «Récord» en tooltip y semántica, aprobado); `tasks.md` **aprobado** (2026-12-08; 6 tareas, un bloque con ⏸ en T6). **Bloque único (T1–T6) implementado** (2026-12-08): 556 tests, analyze limpio, APK compila; ⏸ de T6 confirmado por el autor (2026-12-08). Nuevo: `domain/progreso.dart` (récords con empates al más antiguo, `seriesConRecord` con el día en pantalla), `EntrenamientoRepository.sesiones(ids)`, ruta `/progreso` (argumento `Ejercicio`), `lineaSeries` en `textos_dominio.dart` y `conRecords` en el estado de Hoy. Decisiones del autor: acceso solo desde Hoy (nombre del ejercicio y menú **Ver progreso**); récords (peso máximo, 1RM Epley y mayor volumen) + gráfica del peso máximo por sesión + historial; los de peso corporal se miden en repeticiones; distintivo 🏆 **Récord** en Hoy con el récord **vigente**; sin tablas nuevas.
 - [ ] Antes de la 008: crear el proyecto de Supabase y la API key de Claude (y de Gemini) siguiendo `docs/setup/supabase-y-ia.md`.
