@@ -1,5 +1,5 @@
 # Spec 007 — Progreso por ejercicio
-Estado: aprobada
+Estado: implementada
 
 ## Contexto y objetivo
 
